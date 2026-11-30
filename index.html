@@ -21,8 +21,8 @@
     --label: #8590a2;
     --faint: #586273;
     /* precision accents */
-    --signal: #ff5a1f;
-    --signal-soft: rgba(255, 90, 31, .14);
+    --signal: #22c55e;
+    --signal-soft: rgba(34, 197, 94, .14);
     --ice: #9fe8ff;
     --rec: #ff3b30;
     --steel-hi: #f2f5f9; --steel-mid: #c3ccd8; --steel-lo: #8b96a7;
@@ -70,7 +70,7 @@
     transition: box-shadow var(--fast);
   }
   .mark span:nth-child(5) { color: var(--signal); }
-  .mark:hover { box-shadow: var(--well-shadow), 0 0 0 1px rgba(255,90,31,.35); }
+  .mark:hover { box-shadow: var(--well-shadow), 0 0 0 1px rgba(203,213,225,.35); }
   .brand .word { font: 700 13px/1 var(--mono); letter-spacing: .24em; text-transform: uppercase; white-space: pre; }
   .brand .sub { font-size: 11.5px; color: var(--label); margin-top: 6px; letter-spacing: 0; }
   .brand .tag {
@@ -115,7 +115,7 @@
   .seg.big button { padding: 9px 6px; font: 600 11.5px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
   .seg.big button[aria-pressed=true]::before {            /* LED on the active mode key */
     content: ""; display: inline-block; width: 5px; height: 5px; border-radius: 50%; margin-right: 8px; vertical-align: 1px;
-    background: var(--signal); box-shadow: 0 0 6px rgba(255,90,31,.8);
+    background: var(--signal); box-shadow: 0 0 6px rgba(34,197,94,.8);
   }
   .seg.sm button { padding: 5px 4px; font-size: 11.5px; }
   .modebar { padding: 0 20px 16px; }
@@ -161,7 +161,7 @@
     border-radius: 9px; background: var(--well); box-shadow: var(--well-shadow); border: 1px dashed rgba(133,144,162,.22);
     transition: border-color var(--fast), background var(--fast);
   }
-  .drop:hover, body.dragging .drop { border-color: rgba(255,90,31,.6); background: #13171c; }
+  .drop:hover, body.dragging .drop { border-color: rgba(203,213,225,.55); background: #13171c; }
   .drop .ico {
     width: 34px; height: 34px; flex: none; display: grid; place-items: center; border-radius: 7px;
     background: var(--raise-bg); box-shadow: var(--raise-shadow); color: var(--steel-mid);
@@ -179,7 +179,7 @@
   .chip { display: inline-flex; align-items: center; gap: 7px; padding: 5px 10px; border-radius: 999px; cursor: pointer; font-size: 11.5px; }
   .chip[aria-pressed=true] { color: var(--text); box-shadow: var(--press-shadow); background: linear-gradient(180deg, #1c2026, #20252c); }
   .chip[aria-pressed=true]::before {                     /* LED */
-    content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--signal); box-shadow: 0 0 6px rgba(255,90,31,.85); flex: none;
+    content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--signal); box-shadow: 0 0 6px rgba(34,197,94,.85); flex: none;
   }
 
   /* style cards */
@@ -192,7 +192,7 @@
   .card[aria-pressed=true] .l { color: var(--text); }
   .card[aria-pressed=true] .l::before {
     content: ""; display: inline-block; width: 4px; height: 4px; border-radius: 50%; margin-right: 5px; vertical-align: 2px;
-    background: var(--signal); box-shadow: 0 0 5px rgba(255,90,31,.9);
+    background: var(--signal); box-shadow: 0 0 5px rgba(34,197,94,.9);
   }
 
   .pane { animation: paneIn var(--slow) var(--spring); }
@@ -202,14 +202,14 @@
     width: 100%; background: var(--well); border: 1px solid transparent; border-radius: 7px; padding: 8px 10px;
     box-shadow: var(--well-shadow); font-family: var(--mono); font-size: 12.5px; transition: border-color var(--fast);
   }
-  input[type=text]:focus { outline: none; border-color: rgba(255,90,31,.55); }
+  input[type=text]:focus { outline: none; border-color: rgba(203,213,225,.6); }
 
   /* swatches & palettes */
   .sw { width: 14px; height: 14px; border-radius: 50%; flex: none; display: grid; place-items: center; box-shadow: inset 0 0 0 1px rgba(255,255,255,.2), 0 1px 0 var(--deep); }
   .sw i { width: 5px; height: 5px; border-radius: 50%; display: block; }
   .pals { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
   .pal { display: flex; flex-direction: column; gap: 6px; padding: 7px; cursor: pointer; text-align: left; border-radius: 8px; font-size: 11px; color: var(--label); }
-  .pal[aria-pressed=true] { color: var(--text); box-shadow: var(--press-shadow), 0 0 0 1px rgba(255,90,31,.45); background: linear-gradient(180deg, #1b1f25, #1f242b); }
+  .pal[aria-pressed=true] { color: var(--text); box-shadow: var(--press-shadow), 0 0 0 1px rgba(203,213,225,.5); background: linear-gradient(180deg, #1b1f25, #1f242b); }
   .strip { display: flex; height: 12px; border-radius: 3px; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(0,0,0,.4); position: relative; z-index: 1; }
   .strip span { flex: 1; }
   .colors { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 10px; }
@@ -246,8 +246,8 @@
   }
   input[type=range]:hover::-webkit-slider-thumb, input[type=range]:focus-visible::-webkit-slider-thumb { box-shadow: 0 1px 2px rgba(0,0,0,.75), 0 0 0 1px rgba(0,0,0,.55), 0 0 0 5px rgba(220,232,248,.1); }
   input[type=range]:hover::-moz-range-thumb, input[type=range]:focus-visible::-moz-range-thumb { box-shadow: 0 1px 2px rgba(0,0,0,.75), 0 0 0 1px rgba(0,0,0,.55), 0 0 0 5px rgba(220,232,248,.1); }
-  input[type=range]:active::-webkit-slider-thumb { transform: scale(1.12); box-shadow: 0 1px 2px rgba(0,0,0,.75), 0 0 0 1px rgba(0,0,0,.55), 0 0 0 5px rgba(255,90,31,.28); }
-  input[type=range]:active::-moz-range-thumb { transform: scale(1.12); box-shadow: 0 1px 2px rgba(0,0,0,.75), 0 0 0 1px rgba(0,0,0,.55), 0 0 0 5px rgba(255,90,31,.28); }
+  input[type=range]:active::-webkit-slider-thumb { transform: scale(1.12); box-shadow: 0 1px 2px rgba(0,0,0,.75), 0 0 0 1px rgba(0,0,0,.55), 0 0 0 5px rgba(34,197,94,.28); }
+  input[type=range]:active::-moz-range-thumb { transform: scale(1.12); box-shadow: 0 1px 2px rgba(0,0,0,.75), 0 0 0 1px rgba(0,0,0,.55), 0 0 0 5px rgba(34,197,94,.28); }
   input[type=range]:focus-visible { outline: none; }
   input[type=range]:disabled { opacity: .35; cursor: default; }
 
@@ -262,7 +262,7 @@
     background: radial-gradient(circle at 35% 30%, #fff, var(--steel-mid) 55%, var(--steel-lo));
     box-shadow: 0 1px 2px rgba(0,0,0,.7); transition: transform var(--slow) var(--spring);
   }
-  input:checked + .tr { background: linear-gradient(180deg, #3a1c10, #4a2312); box-shadow: var(--well-shadow), inset 0 0 6px rgba(255,90,31,.45); }
+  input:checked + .tr { background: linear-gradient(180deg, #0d2a17, #12391f); box-shadow: var(--well-shadow), inset 0 0 6px rgba(34,197,94,.45); }
   input:checked + .tr::after { transform: translateX(14px); }
   input:focus-visible + .tr { outline: 1.5px solid var(--signal); outline-offset: 2px; }
 
@@ -289,7 +289,7 @@
   /* video progress */
   .prog { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
   .bar { flex: 1; height: 5px; border-radius: 3px; background: var(--well); box-shadow: var(--well-shadow); overflow: hidden; }
-  .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #c22d10, var(--signal)); box-shadow: 0 0 8px rgba(255,90,31,.6); transition: width 120ms linear; }
+  .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #15803d, var(--signal)); box-shadow: 0 0 8px rgba(34,197,94,.6); transition: width 120ms linear; }
   .prog .pct { font: 11px var(--mono); width: 38px; text-align: right; }
   .note { font-size: 11px; color: var(--faint); margin-top: 8px; }
 
@@ -392,7 +392,7 @@
   #dropOverlay { position: absolute; inset: 0; display: none; place-items: center; z-index: 5; background: rgba(8,10,13,.85); backdrop-filter: blur(4px); }
   #dropOverlay div {
     padding: 24px 34px; border-radius: 12px; color: var(--text); font: 600 12px var(--mono); letter-spacing: .16em; text-transform: uppercase;
-    background: var(--raise-bg); border: 1px solid var(--edge); box-shadow: var(--raise-shadow), 0 0 0 1px rgba(255,90,31,.4);
+    background: var(--raise-bg); border: 1px solid var(--edge); box-shadow: var(--raise-shadow), 0 0 0 1px rgba(203,213,225,.45);
   }
   body.dragging #dropOverlay { display: grid; }
   #toast {
@@ -449,7 +449,7 @@
   .iscan {
     position: absolute; top: 0; bottom: 0; left: 0; width: 1px; will-change: transform;
     background: linear-gradient(180deg, transparent, rgba(220,232,248,.7) 30%, var(--signal) 50%, rgba(220,232,248,.7) 70%, transparent);
-    box-shadow: 0 0 12px rgba(220,232,248,.35), 0 0 3px rgba(255,90,31,.8);
+    box-shadow: 0 0 12px rgba(220,232,248,.35), 0 0 3px rgba(34,197,94,.8);
   }
   .imeta {
     position: absolute; left: 50%; top: calc(50% + 52px); transform: translateX(-50%); display: flex; gap: 18px; align-items: baseline;
@@ -478,7 +478,7 @@
   .fxsw { display: inline-flex; align-items: center; gap: 9px; cursor: pointer; text-transform: none; letter-spacing: 0; }
   .fxsw input { position: absolute; opacity: 0; pointer-events: none; }
   .led { width: 7px; height: 7px; border-radius: 50%; background: #3a414c; box-shadow: inset 0 1px 1px rgba(0,0,0,.6); transition: background var(--fast), box-shadow var(--fast); }
-  .led.on { background: var(--signal); box-shadow: 0 0 8px rgba(255,90,31,.9); }
+  .led.on { background: var(--signal); box-shadow: 0 0 8px rgba(34,197,94,.9); }
   .rack {
     position: relative; padding: 14px 12px 6px; border-radius: 10px; background: var(--well); box-shadow: var(--well-shadow);
     background-image:                                      /* four machine screws */
@@ -499,15 +499,28 @@
   .lookbank .act { font: 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--faint); background: none; border: 0; padding: 0; cursor: pointer; }
   .lookbank .act:hover { color: var(--text); }
   .look.custom .x { margin-left: 2px; width: 15px; height: 15px; border-radius: 50%; display: inline-grid; place-items: center; color: var(--faint); font-size: 12px; line-height: 1; }
-  .look.custom .x:hover { color: #fff; background: rgba(255,90,31,.85); }
+  .look.custom .x:hover { color: #fff; background: rgba(34,197,94,.85); }
   .look.save { color: var(--faint); border: 1px dashed rgba(133,144,162,.35); background: transparent; box-shadow: none; padding-left: 10px; }
-  .look.save:hover { color: var(--text); border-color: rgba(255,90,31,.6); }
+  .look.save:hover { color: var(--text); border-color: rgba(203,213,225,.55); }
   .look.save .plus { color: var(--signal); font-weight: 700; margin-right: -2px; }
   .look.save.editing { padding: 2px 4px; border-style: solid; }
   .look .lookname { width: 130px; padding: 4px 8px; font-size: 11.5px; border-radius: 999px; }
   .vidctl { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 10px 0 6px; }
   .vidname { font: 10.5px var(--mono); color: var(--faint); letter-spacing: .06em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .fxtabs { margin-bottom: 12px; }
+  .filerow { display: flex; align-items: center; gap: 10px; }
+  .filerow .btn { flex: none; padding: 7px 12px; }
+  .filebadge { flex: 1; min-width: 0; font: 10.5px var(--mono); color: var(--faint); letter-spacing: .04em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .filerow .act { font: 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--faint); background: none; border: 0; padding: 0; cursor: pointer; }
+  .filerow .act:hover { color: var(--text); }
+  .argenc { margin-top: 12px; padding: 8px 10px 9px; border: 1px solid var(--hair); border-radius: 8px; background: rgba(0,0,0,.2); }
+  .argenc-h { display: flex; justify-content: space-between; align-items: center; font: 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--faint); margin-bottom: 5px; }
+  .argenc .act { font: 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--faint); background: none; border: 0; padding: 0; cursor: pointer; }
+  .argenc .act:hover { color: var(--signal); }
+  .argenc-t { font: 11px/1.45 var(--mono); color: var(--text); word-break: break-all; max-height: 66px; overflow: auto; }
+  #argPig { display: block; margin-top: 6px; max-width: 100%; }
+  #argPig.hidden { display: none; }
+  .chips.off { opacity: .4; pointer-events: none; }
   #liveCam[aria-pressed=true]::before { display: none; }          /* its own live dot replaces the chip LED */
   #liveCam .dot { width: 6px; height: 6px; }
   .colors.hudcolors { grid-template-columns: repeat(3, 1fr); margin: 4px 0 10px; }
@@ -516,7 +529,7 @@
   .fld { display: grid; grid-template-columns: 84px 1fr; align-items: center; gap: 8px; margin-bottom: 8px; }
   .fld > span { font: 10.5px var(--mono); color: var(--faint); letter-spacing: .08em; text-transform: uppercase; }
   .fld input[type=text] { width: 100%; font-family: var(--mono); font-size: 11.5px; }
-  .btn.on { color: #fff; background: linear-gradient(180deg, #ff6a33, #e14b12); box-shadow: 0 0 0 1px rgba(255,90,31,.6), 0 0 14px rgba(255,90,31,.35); }
+  .btn.on { color: #fff; background: linear-gradient(180deg, #22c55e, #15803d); box-shadow: 0 0 0 1px rgba(34,197,94,.6), 0 0 14px rgba(34,197,94,.35); }
 
   /* =====================================================================
      Round 7 — architectural refinement
@@ -560,17 +573,17 @@
   .chip:hover, .look:hover, .pal:hover, .cpick:hover, .btn:not(.primary):not(.play):hover { background: var(--matte-hi); border-color: var(--hair-2); }
   .chip:active, .look:active, .pal:active, .btn:not(.primary):not(.play):active { transform: translateY(1px); box-shadow: none; background: var(--matte-on); }
   .chip[aria-pressed=true] { background: var(--matte-on); border-color: var(--hair-3); box-shadow: inset 0 1px 0 rgba(0,0,0,.35); }
-  .pal[aria-pressed=true] { background: var(--matte-on); border-color: rgba(255,90,31,.45); box-shadow: none; }
+  .pal[aria-pressed=true] { background: var(--matte-on); border-color: rgba(203,213,225,.55); box-shadow: none; }
   .chip, .look { padding-top: 5px; padding-bottom: 5px; }
   .chips { gap: 7px; }
   .looks { gap: 7px; }
   .look .dots i { box-shadow: 0 0 0 1.5px var(--console); }
-  .btn.on { color: #fff; background: linear-gradient(180deg, #ff6a33, #e14b12); border-color: rgba(255,90,31,.8); box-shadow: 0 0 14px rgba(255,90,31,.3); }
+  .btn.on { color: #fff; background: linear-gradient(180deg, #22c55e, #15803d); border-color: rgba(34,197,94,.8); box-shadow: 0 0 14px rgba(34,197,94,.3); }
   .drop { background: rgba(0,0,0,.18); box-shadow: none; border: 1px dashed rgba(133,144,162,.2); }
   .drop .ico { background: var(--matte-hi); box-shadow: none; border: 1px solid var(--hair); }
   kbd { background: transparent; box-shadow: none; border: 1px solid var(--hair-2); }
   input[type=text], .fld input[type=text] { background: rgba(0,0,0,.22); box-shadow: none; border: 1px solid var(--hair); }
-  input[type=text]:focus { border-color: rgba(255,90,31,.55); }
+  input[type=text]:focus { border-color: rgba(203,213,225,.6); box-shadow: 0 0 0 3px rgba(203,213,225,.08); }
   .rack { background-color: rgba(0,0,0,.16); box-shadow: none; border: 1px solid var(--hair); }
   .seg.sm { background: rgba(0,0,0,.22); box-shadow: inset 0 0 0 1px var(--hair); }
   .seg.sm .ind { background: rgba(255,255,255,.075); box-shadow: inset 0 0 0 1px var(--hair-2); }
@@ -583,7 +596,7 @@
   .sl { margin-bottom: 14px; }
   .sl .h { margin-bottom: 4px; }
   .sl .v { background: transparent; box-shadow: none; border: 1px solid var(--hair); padding: 0 6px; }
-  .sl.live .v { color: #fff; border-color: rgba(255,90,31,.55); box-shadow: 0 0 10px rgba(255,90,31,.22); }
+  .sl.live .v { color: #fff; border-color: rgba(34,197,94,.55); box-shadow: 0 0 10px rgba(34,197,94,.22); }
   input[type=range] {
     height: 2px; margin: 10px 0; border-radius: 1px;
     background: linear-gradient(90deg, #aeb8c6 0, #d7dee7 var(--p), #262b33 var(--p));
@@ -605,8 +618,8 @@
   }
   input[type=range]:hover::-webkit-slider-thumb, input[type=range]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 1px rgba(0,0,0,.6), 0 1px 3px rgba(0,0,0,.6), 0 0 0 4px rgba(220,232,248,.07); }
   input[type=range]:hover::-moz-range-thumb, input[type=range]:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 1px rgba(0,0,0,.6), 0 1px 3px rgba(0,0,0,.6), 0 0 0 4px rgba(220,232,248,.07); }
-  input[type=range]:active::-webkit-slider-thumb { transform: scale(1.08); box-shadow: 0 0 0 1px rgba(0,0,0,.6), 0 0 0 4px rgba(255,90,31,.2), 0 0 12px rgba(255,90,31,.45); }
-  input[type=range]:active::-moz-range-thumb { transform: scale(1.08); box-shadow: 0 0 0 1px rgba(0,0,0,.6), 0 0 0 4px rgba(255,90,31,.2), 0 0 12px rgba(255,90,31,.45); }
+  input[type=range]:active::-webkit-slider-thumb { transform: scale(1.08); box-shadow: 0 0 0 1px rgba(0,0,0,.6), 0 0 0 4px rgba(34,197,94,.2), 0 0 12px rgba(34,197,94,.45); }
+  input[type=range]:active::-moz-range-thumb { transform: scale(1.08); box-shadow: 0 0 0 1px rgba(0,0,0,.6), 0 0 0 4px rgba(34,197,94,.2), 0 0 12px rgba(34,197,94,.45); }
 
   /* stage: optical darkroom / calibration bench */
   #stage { background: var(--graphite); }
@@ -645,7 +658,7 @@
   .hud .seg.sm .ind { top: 2px; bottom: 2px; border-radius: 5px; }
   .hud .seg.sm button { padding: 3px 10px; }
   #toast { background: rgba(18,21,26,.9); border: 1px solid var(--hair-2); box-shadow: 0 12px 34px rgba(0,0,0,.5); backdrop-filter: blur(12px); }
-  #dropOverlay div { background: rgba(18,21,26,.92); box-shadow: 0 0 0 1px rgba(255,90,31,.4); border: 0; }
+  #dropOverlay div { background: rgba(18,21,26,.92); box-shadow: 0 0 0 1px rgba(203,213,225,.4); border: 0; }
 
   /* ============ opening landing sequence (~2.45 s, 3 beats) ============ */
   #intro .sh {
@@ -683,13 +696,13 @@
   .iscan { opacity: 0; }
   #intro.b2 .iscan { opacity: 1; }
   .iscan.s2 {
-    width: 1px; background: linear-gradient(180deg, transparent, rgba(255,90,31,.25) 25%, var(--signal) 50%, rgba(255,90,31,.25) 75%, transparent);
-    box-shadow: 0 0 8px rgba(255,90,31,.55); opacity: 0;
+    width: 1px; background: linear-gradient(180deg, transparent, rgba(34,197,94,.25) 25%, var(--signal) 50%, rgba(34,197,94,.25) 75%, transparent);
+    box-shadow: 0 0 8px rgba(34,197,94,.55); opacity: 0;
   }
   .imeta { top: calc(50% + 56px); gap: 14px; align-items: center; }
   .iphase { min-width: 15ch; text-align: left; white-space: pre; }
   .iled { width: 6px; height: 6px; border-radius: 50%; background: #2c323b; box-shadow: inset 0 1px 1px rgba(0,0,0,.6); }
-  #intro.ready .iled { background: var(--signal); box-shadow: 0 0 10px rgba(255,90,31,.95); animation: ledFlash 140ms ease-out; }
+  #intro.ready .iled { background: var(--signal); box-shadow: 0 0 10px rgba(34,197,94,.95); animation: ledFlash 140ms ease-out; }
   #intro.ready .iphase, #intro.ready .icount { color: var(--text); }
   @keyframes ledFlash { 0% { transform: scale(1.8); } 100% { transform: none; } }
 
@@ -726,7 +739,7 @@
       <div class="word" id="word">ASCII STUDIO</div>
       <div class="sub">Images, video &amp; 3D models, drawn in type</div>
     </div>
-    <span class="tag">R8</span>
+    <span class="tag">R10</span>
   </div>
 
   <div class="modebar">
@@ -848,6 +861,15 @@
       <div class="colors" style="margin-top:0"><label class="cpick"><input id="bgColor" type="color" value="#0a0a0c"> Background</label></div>
     </div>
     <div id="paletteBox" class="pane hidden" style="margin-top:12px"><div class="pals" id="palettes"></div></div>
+    <div class="sublabel" style="margin-top:18px">Backdrop</div>
+    <div class="seg sm" id="bdModeSeg"><span class="ind"></span><button data-v="solid">Solid</button><button data-v="image">Image</button></div>
+    <div id="bdBox" class="hidden" style="margin-top:10px">
+      <div class="filerow"><button class="btn" id="bdUpload">Upload backdrop</button><span class="filebadge" id="bdName">No image</span><button class="act" id="bdClear" title="Remove the backdrop image">Clear</button></div>
+      <input id="bdFile" type="file" accept="image/*" hidden>
+      <div class="seg sm" id="bdFitSeg" style="margin-top:10px"><span class="ind"></span><button data-v="cover">Cover</button><button data-v="contain">Contain</button><button data-v="tile">Tile</button></div>
+      <div class="sl" style="margin-top:10px"><div class="h"><span>Backdrop opacity</span><span class="v" id="bdOpacityVal"></span></div><input id="bdOpacity" type="range" min="10" max="100" step="1"></div>
+      <div class="note">Glyphs draw over the image; in Raw the picture composites over it. Transparent BG exports leave it out.</div>
+    </div>
   </div>
 
   <!-- 04 ADJUST -->
@@ -902,6 +924,12 @@
           <div class="sl"><div class="h"><span>Phosphor bloom</span><span class="v" id="crtBloomVal"></span></div><input id="crtBloom" type="range" min="0" max="100" step="1"></div>
           <div class="sl"><div class="h"><span>Aperture grille</span><span class="v" id="crtMaskVal"></span></div><input id="crtMask" type="range" min="0" max="100" step="1"></div>
         </div>
+        <div class="sublabel" style="margin-top:14px">Screen motion</div>
+        <div class="rack">
+          <div class="sl"><div class="h"><span>H-sync jitter</span><span class="v" id="crtJitterVal"></span></div><input id="crtJitter" type="range" min="0" max="100" step="1"></div>
+          <div class="sl"><div class="h"><span>Rolling scan bar</span><span class="v" id="crtRollVal"></span></div><input id="crtRoll" type="range" min="0" max="100" step="1"></div>
+          <div class="sl"><div class="h"><span>Phosphor flicker / drift</span><span class="v" id="crtFlickerVal"></span></div><input id="crtFlicker" type="range" min="0" max="100" step="1"></div>
+        </div>
         <label class="sw-row" style="margin-top:8px">Diegetic overlay<input id="hudOn" type="checkbox"><span class="tr"></span></label>
         <div id="hudFields" class="hidden" style="margin-top:8px">
           <div class="fld"><span>Top-left</span><input id="hudTl" type="text" spellcheck="false" autocomplete="off" maxlength="40"></div>
@@ -911,7 +939,7 @@
           <label class="sw-row">Auto (match theme)<input id="hudAuto" type="checkbox" checked><span class="tr"></span></label>
           <div class="colors hudcolors" id="hudColorRow">
             <label class="cpick" title="Brackets, ticks and telemetry text"><input id="hudInk" type="color" value="#e8edf5">Ink</label>
-            <label class="cpick" title="Status square, warning tag and meter alerts"><input id="hudAccent" type="color" value="#ff5a1f">Accent</label>
+            <label class="cpick" title="Status square, warning tag and meter alerts"><input id="hudAccent" type="color" value="#22c55e">Accent</label>
             <label class="cpick" title="REC badge and LED"><input id="hudRec" type="color" value="#ff3b30">REC</label>
           </div>
           <div class="note">Top-right is the REC badge: a pulsing LED and an HH:MM:SS:FF timecode follow your text. The bottom-right signal meter drops as the Glitch rack hits harder. Everything renders into the stage, .png, sprite sheets and video.</div>
@@ -921,8 +949,30 @@
         <label class="sw-row">Embed hidden clue<input id="argOn" type="checkbox"><span class="tr"></span></label>
         <div id="argFields" class="hidden" style="margin-top:8px">
           <div class="fld"><span>Clue</span><input id="argText" type="text" spellcheck="false" autocomplete="off" maxlength="80"></div>
-          <div class="sublabel">Stealth method</div>
-          <div class="seg sm" id="argMethodSeg"><span class="ind"></span><button data-v="channel" title="Hide the text in one colour channel">Channel</button><button data-v="levels" title="Ultra-low-contrast text that appears when inverted or brightened">Levels / Invert</button><button data-v="inject" title="Weave the text into the ASCII characters">ASCII Inject</button></div>
+          <div class="sublabel">Font</div>
+          <div class="chips" id="argFontSeg"><button class="chip" data-v="mono">Mono</button><button class="chip" data-v="stencil">Stencil</button><button class="chip" data-v="serif">Serif</button><button class="chip" data-v="custom">Custom</button></div>
+          <div class="filerow" style="margin-top:8px"><button class="btn" id="argFontUpload">Upload font (.ttf / .otf / .woff)</button></div>
+          <div class="filerow hidden" id="argFontBadge" style="margin-top:6px"><span class="filebadge" id="argFontName"></span><button class="act" id="argFontClear" title="Remove the custom font">Clear</button></div>
+          <input id="argFontFile" type="file" accept=".ttf,.otf,.woff,.woff2,font/ttf,font/otf,font/woff,font/woff2" hidden>
+          <div class="sublabel">Cipher</div>
+          <div class="chips" id="argCipherSeg">
+            <button class="chip" data-v="plain">Plain</button><button class="chip" data-v="caesar">Caesar / ROT</button><button class="chip" data-v="atbash">Atbash</button>
+            <button class="chip" data-v="hexbin">Hex / Binary</button><button class="chip" data-v="morse">Morse</button><button class="chip" data-v="a1z26">A1Z26</button><button class="chip" data-v="pigpen">Pigpen</button>
+          </div>
+          <div class="sl hidden" id="argShiftWrap" style="margin-top:12px"><div class="h"><span>Shift</span><span class="v" id="argShiftVal"></span></div><input id="argShift" type="range" min="1" max="25" step="1"></div>
+          <div class="hidden" id="argHexWrap" style="margin-top:10px"><div class="seg sm" id="argHexSeg"><span class="ind"></span><button data-v="hex">Hex</button><button data-v="bin">8-bit binary</button></div></div>
+          <div class="argenc"><div class="argenc-h"><span id="argEncLbl">Encoded</span><button class="act" id="argCopyKey" title="Copy plaintext, cipher and encoded text for your puzzle notes">Copy key</button></div>
+            <div class="argenc-t" id="argEnc"></div><canvas id="argPig" class="hidden"></canvas></div>
+          <div class="sublabel">Layout</div>
+          <div class="chips" id="argLayoutSeg">
+            <button class="chip" data-v="center">Centered</button><button class="chip" data-v="stencil">Editorial Stencil</button><button class="chip" data-v="dossier">Classified Dossier</button>
+            <button class="chip" data-v="tiled">Tiled Watermark</button><button class="chip" data-v="pigpen">Pigpen Vector</button>
+          </div>
+          <div class="sublabel">Stealth &amp; illusion</div>
+          <div class="chips" id="argMethodSeg">
+            <button class="chip" data-v="channel" title="Hide the text in one colour channel">Channel</button><button class="chip" data-v="levels" title="Ultra-low-contrast text that appears when inverted or brightened">Levels / Invert</button><button class="chip" data-v="inject" title="Weave the text into the ASCII characters">ASCII Inject</button>
+            <button class="chip" data-v="squint" title="Static up close; squint, blur or step back to read it">Squint</button><button class="chip" data-v="slit" title="Looks like a barcode; tilt the screen almost flat to read it">Anamorphic Slit</button><button class="chip" data-v="iso" title="Hue-only contrast: vanishes in greyscale">Isoluminant</button>
+          </div>
           <div id="argChanWrap" style="margin-top:10px"><div class="seg sm" id="argChanSeg"><span class="ind"></span><button data-v="r">Red channel</button><button data-v="b">Blue channel</button></div></div>
           <div class="sl" id="argAmtWrap" style="margin-top:10px"><div class="h"><span id="argAmtLbl">Stealth delta</span><span class="v" id="argAmtVal"></span></div><input id="argAmt" type="range" min="2" max="24" step="1"></div>
           <button class="btn sheen" id="argReveal" style="width:100%;margin-top:4px"><span id="argRevealLbl">Preview clue (reveal)</span></button>
@@ -1079,8 +1129,10 @@ const state = {
   glitch: { enabled: false, animate: false, seed: 1, rgb: 0, angle: 0, tear: 0, sort: 0, vhs: 0, scan: 0, noise: 0 },
   // Round 6
   vSpeed: 1, fxTab: "glitch", camMirror: true,
-  crt: { curve: 0, bloom: 0, mask: 0, hud: false, hudAuto: true, hudInk: "#e8edf5", hudAccent: "#ff5a1f", hudRec: "#ff3b30", tl: "CAM_03 // BAD_SECTOR", tr: "REC", bl: "ERR://SECTOR_04F CORRUPTED" },
-  arg: { enabled: false, text: "THE KEY IS UNDER SECTOR 7", method: "channel", channel: "b", delta: 6, lift: 5, reveal: false },
+  crt: { curve: 0, bloom: 0, mask: 0, jitter: 0, roll: 0, flicker: 0, hud: false, hudAuto: true, hudInk: "#e8edf5", hudAccent: "#22c55e", hudRec: "#ff3b30", tl: "CAM_03 // BAD_SECTOR", tr: "REC", bl: "ERR://SECTOR_04F CORRUPTED" },
+  arg: { enabled: false, text: "THE KEY IS UNDER SECTOR 7", method: "channel", channel: "b", delta: 6, lift: 5, reveal: false,
+         cipher: "plain", shift: 13, hexMode: "hex", layout: "center", strength: 55, font: "mono" },
+  backdrop: { mode: "solid", fit: "cover", opacity: 100 },
   transparent: false, sheetFrames: 16, sheetCols: 4
 };
 let source = null;          // { canvas, w, h, id } : what gets converted to ASCII
@@ -1614,7 +1666,7 @@ function drawArt(canvas, art, px, scale, transparent) {
   if (canvas.height !== h) canvas.height = h;
   const ctx = canvas.getContext("2d");
   if (transparent) ctx.clearRect(0, 0, w, h);
-  else { ctx.fillStyle = art.bg; ctx.fillRect(0, 0, w, h); }
+  else { ctx.fillStyle = art.bg; ctx.fillRect(0, 0, w, h); drawBackdrop(ctx, 0, 0, w, h); }
   paintArt(ctx, art, px, scale, 0, 0);
 }
 
@@ -2266,12 +2318,18 @@ function paintRaw(canvas, w, h, adjust = true, transparent = false) {
   const img = ctx.getImageData(0, 0, w, h), d = img.data;
   const k = adjust ? contrastFactor(state.contrast) : 1, b = adjust ? state.brightness / 200 : 0, inv = adjust && state.invert;
   const [br, bgc, bb] = hexToRgb(colorContext().bg);
+  let plate = null;                                    // backdrop: composite the processed foreground over it
+  if (!transparent && backdropActive()) {
+    const pc = makeCanvas(w, h), px = pc.getContext("2d", { willReadFrequently: true });
+    px.fillStyle = colorContext().bg; px.fillRect(0, 0, w, h); drawBackdrop(px, 0, 0, w, h);
+    plate = px.getImageData(0, 0, w, h).data;
+  }
   for (let o = 0; o < d.length; o += 4) {
     const a = d[o + 3] / 255;
     for (let c = 0; c < 3; c++) {
       let v = clamp01((d[o + c] / 255 - 0.5) * k + 0.5 + b);
       if (inv) v = 1 - v;
-      const bgv = c === 0 ? br : c === 1 ? bgc : bb;
+      const bgv = plate ? plate[o + c] : c === 0 ? br : c === 1 ? bgc : bb;
       d[o + c] = transparent ? v * 255 : v * 255 * a + bgv * (1 - a);
     }
     if (!transparent) d[o + 3] = 255;
@@ -2506,7 +2564,7 @@ window.addEventListener("pagehide", stopCam);
    The same chain runs on the stage, .png, sprite sheets and video frames.
    The master switch (state.glitch.enabled) bypasses all of it.
    ===================================================================== */
-function crtActive() { const c = state.crt; return state.glitch.enabled && (c.curve > 0 || c.bloom > 0 || c.mask > 0); }
+function crtActive() { const c = state.crt; return state.glitch.enabled && (c.curve > 0 || c.bloom > 0 || c.mask > 0 || c.jitter > 0 || c.roll > 0 || c.flicker > 0); }
 function hudActive() { return state.glitch.enabled && state.crt.hud; }
 function argActive() { return state.glitch.enabled && state.arg.enabled && state.arg.text.trim().length > 0; }
 function argCanvasActive() { return argActive() && state.arg.method !== "inject"; }
@@ -2521,7 +2579,7 @@ function liveClock() {
 function applyPost(canvas, t, o = {}) {
   if (glitchActive()) applyGlitch(canvas, glitchParams(t));
   if (hudActive()) drawHud(canvas, o.clock || 0, o);              // telemetry sits under the glass, so it curves and glows with it
-  if (crtActive()) applyCrt(canvas, !!o.transparent);
+  if (crtActive()) applyCrt(canvas, !!o.transparent, o.clock || 0);
   if (argCanvasActive()) applyArg(canvas, !!o.reveal);
   else if (o.reveal && o.art && argInjectActive()) revealInject(canvas, o.art);
 }
@@ -2550,7 +2608,8 @@ function barrelMap(W, H, k) {
   barrelCache.key = key; barrelCache.map = map;
   return map;
 }
-function applyCrt(canvas, transparent) {
+function applyCrt(canvas, transparent, clock = 0) {
+  if (crtMotionActive()) applyScreenMotion(canvas, clock);                  // the picture moves; the glass and bezel stay put
   const W = canvas.width, H = canvas.height, ctx = canvas.getContext("2d", { willReadFrequently: true });
   const c = state.crt, k = c.curve / 100, m = Math.min(W, H);
   // 1) barrel warp (cached remap)
@@ -2658,7 +2717,7 @@ function autoHudColors() {
     const cands = cx.inks.filter((x) => x !== ink && contrastRatio(x, bg) > 1.6).sort((a, b) => hexSat(b) - hexSat(a));
     accent = cands[0] || mixHex(ink, light ? "#000000" : "#ffffff", 0.35);
   } else if (hexSat(ink) > 0.35) accent = mixHex(ink, light ? "#000000" : "#ffffff", 0.4);   // phosphor / amber: same hue, brighter
-  else accent = light ? "#d2400b" : "#ff5a1f";                                                // neutral themes keep signal orange
+  else accent = light ? "#15803d" : "#22c55e";                                                // neutral themes use green
   rec = cx.mode === "palette" || hexSat(ink) > 0.35 ? accent : light ? "#cc1f17" : "#ff3b30";
   return { ink, accent, rec, bg };
 }
@@ -2725,7 +2784,7 @@ function drawHud(canvas, clock, o = {}) {
   if (on) { ctx.shadowColor = P.recGlow; ctx.shadowBlur = led * 2.2; }
   ctx.beginPath(); ctx.arc(lx, top + th / 2, led, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0;
   ctx.font = `600 ${fp}px ${FONT}`; ctx.fillStyle = INK; ctx.fillText(tc, lx + led + pad, top + th / 2 + 0.5);
-  // bottom-left status tag: orange bar + warning triangle + message
+  // bottom-left status tag: green bar + warning triangle + message
   if (c.bl) {
     const tri = fp * 0.8, w = ctx.measureText(c.bl).width + pad * 3 + tri + u * 0.5;
     const x = S + 1.6 * u;
@@ -2757,45 +2816,390 @@ function drawHud(canvas, clock, o = {}) {
   ctx.restore();
 }
 
-/* ARG clue: a text mask, cached per canvas size and text. */
-const clueCache = { key: "", mask: null };
-function clueLines(text) {
-  const words = text.trim().split(/\s+/), lines = []; let cur = "";
-  for (const w of words) { if ((cur + " " + w).trim().length > 22 && cur) { lines.push(cur); cur = w; } else cur = (cur + " " + w).trim(); }
-  if (cur) lines.push(cur);
-  return lines.slice(0, 4);
+/* =====================================================================
+   Round 10 — backdrop image, ARG fonts, CRT screen motion
+   ===================================================================== */
+let bdImage = null, bdName = "";                       // backdrop bitmap (kept in memory, not in looks)
+function backdropActive() { return state.backdrop.mode === "image" && !!bdImage; }
+/* Draws the backdrop into (x, y, w, h) at the chosen fit and opacity. */
+function drawBackdrop(ctx, x, y, w, h) {
+  if (!backdropActive()) return;
+  const b = state.backdrop, iw = bdImage.width, ih = bdImage.height;
+  ctx.save();
+  ctx.globalAlpha = b.opacity / 100;
+  ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
+  if (b.fit === "tile") {
+    const s = Math.min(w, h) / 2 / ih;                   // two tiles per short side, at any resolution
+    const pat = ctx.createPattern(bdImage, "repeat");
+    pat.setTransform(new DOMMatrix().translateSelf(x, y).scaleSelf(s, s));
+    ctx.fillStyle = pat; ctx.fillRect(x, y, w, h);
+  } else {
+    const s = b.fit === "cover" ? Math.max(w / iw, h / ih) : Math.min(w / iw, h / ih);
+    const dw = iw * s, dh = ih * s;
+    ctx.drawImage(bdImage, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+  }
+  ctx.restore();
 }
+async function loadBackdrop(file) {
+  if (!file || !isImageFile(file)) { toast("Use an image for the backdrop (PNG, JPG, WebP…)"); return; }
+  try {
+    const bmp = await createImageBitmap(file);
+    const s = Math.min(1, 2048 / Math.max(bmp.width, bmp.height));
+    const c = makeCanvas(Math.max(1, Math.round(bmp.width * s)), Math.max(1, Math.round(bmp.height * s)));
+    c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+    bdImage = c; bdName = file.name || "backdrop";
+    state.backdrop.mode = "image";
+    syncUi(); requestRender(); toast(`Backdrop · ${bdName}`);
+  } catch { toast("Couldn't read that image"); }
+}
+function clearBackdrop() { bdImage = null; bdName = ""; state.backdrop.mode = "solid"; syncUi(); requestRender(); }
+
+/* ARG clue fonts: Mono (FONT), Stencil, Serif, or an uploaded .ttf/.otf/.woff via FontFace. */
+const SERIF_FONT = '"Georgia", "Times New Roman", serif';
+let customFont = null, fontSerial = 0;
+function clueFontFamily(layout) {
+  const f = state.arg.font;
+  if (f === "custom" && customFont) return `"${customFont.family}", ${FONT}`;
+  if (f === "stencil") return STENCIL_FONT;
+  if (f === "serif") return SERIF_FONT;
+  return layout === "stencil" ? STENCIL_FONT : FONT;   // Mono keeps each layout's Round 9 look
+}
+async function loadClueFont(file) {
+  if (!file) return;
+  if (!/\.(ttf|otf|woff2?)$/i.test(file.name || "") && !/font/.test(file.type || "")) { toast("Use a .ttf, .otf or .woff font file"); return; }
+  if (typeof FontFace !== "function") { toast("This browser can't load custom fonts"); return; }
+  try {
+    const family = `ArgClueFont${++fontSerial}`;
+    const face = new FontFace(family, await file.arrayBuffer());
+    await face.load();
+    document.fonts.add(face);
+    if (customFont) document.fonts.delete(customFont.face);
+    customFont = { family, face, name: file.name };
+    state.arg.font = "custom"; clueCache.key = "";
+    syncUi(); requestRender(); toast(`Font loaded · ${file.name}`);
+  } catch { toast("Couldn't read that font file"); }
+}
+function clearClueFont() {
+  if (customFont) document.fonts.delete(customFont.face);
+  customFont = null; if (state.arg.font === "custom") state.arg.font = "mono";
+  clueCache.key = ""; syncUi(); requestRender();
+}
+
+/* CRT screen motion: H-sync jitter, rolling scan bar, phosphor flicker / drift.
+   Deterministic in the clock, so video and sprite sheets bake identically. */
+function crtMotionActive() { const c = state.crt; return state.glitch.enabled && (c.jitter > 0 || c.roll > 0 || c.flicker > 0); }
+function applyScreenMotion(canvas, clock) {
+  const W = canvas.width, H = canvas.height, ctx = canvas.getContext("2d", { willReadFrequently: true }), c = state.crt;
+  const j = c.jitter / 100, r = c.roll / 100, f = c.flicker / 100, frame = Math.floor(clock * 30);
+  const src = ctx.getImageData(0, 0, W, H), s32 = new Uint32Array(src.data.buffer);
+  const out = new ImageData(W, H), o32 = new Uint32Array(out.data.buffer), d = out.data;
+  const rnd = mulberry32(frame * 7919 + 17);
+  const burst = j > 0 && rnd() < 0.12 + 0.3 * j ? { y: rnd() * H, h: H * (0.015 + 0.07 * rnd()), dx: (rnd() - 0.5) * W * 0.07 * j } : null;
+  const dy = Math.round(f * H * 0.006 * Math.sin(clock * 1.7));                       // slow vertical drift
+  const rollY = ((clock * 0.22) % 1) * H * 1.3 - H * 0.15, rollH = H * 0.1;
+  const flick = 1 + f * (0.05 * Math.sin(clock * Math.PI * 2 * 7.3) + 0.07 * (rnd() - 0.5));
+  for (let y = 0; y < H; y++) {
+    const sy = Math.min(H - 1, Math.max(0, y - dy));
+    let dx = j * W * 0.004 * NOISE_TABLE[(y * 131 + frame * 977) & 65535] * 2;
+    if (burst) { const k = 1 - Math.abs(y - burst.y) / burst.h; if (k > 0) dx += burst.dx * k; }
+    const row = y * W, srow = sy * W, sh = Math.round(dx);
+    if (sh === 0) o32.set(s32.subarray(srow, srow + W), row);
+    else if (sh > 0) { o32.set(s32.subarray(srow, srow + W - Math.min(W, sh)), row + Math.min(W, sh)); o32.fill(s32[srow], row, row + Math.min(W, sh)); }
+    else { const k = Math.min(W, -sh); o32.set(s32.subarray(srow + k, srow + W), row); o32.fill(s32[srow + W - 1], row + W - k, row + W); }
+    let g = flick;
+    if (r > 0) {
+      const t = (y - rollY) / rollH; g *= 1 + r * 0.3 * Math.exp(-t * t);
+      if (Math.abs(y - (rollY - rollH * 1.2)) < Math.max(1, H / 360)) g *= 1 - 0.4 * r;      // dark leading edge
+    }
+    if (g !== 1) for (let o = row * 4, e = o + W * 4; o < e; o += 4) { d[o] *= g; d[o + 1] *= g; d[o + 2] *= g; }
+  }
+  ctx.putImageData(out, 0, 0);
+}
+
+/* =====================================================================
+   ARG Clue studio (Round 9): cipher → layout → stealth / illusion.
+   encodeClue() turns the plaintext into the published puzzle text;
+   clueMask() lays it out (or draws Pigpen glyphs) into a 0/1 mask that
+   every stealth and illusion method reads.
+   ===================================================================== */
+const CIPHERS = { plain: "Plain", caesar: "Caesar / ROT", atbash: "Atbash", hexbin: "Hex / Binary", morse: "Morse", a1z26: "A1Z26", pigpen: "Pigpen" };
+const CLUE_LAYOUTS = { center: "Centered", stencil: "Editorial Stencil", dossier: "Classified Dossier", tiled: "Tiled Watermark", pigpen: "Pigpen Vector" };
+const CLUE_METHODS = { channel: "Channel Stealth", levels: "Levels / Invert", inject: "ASCII Inject", squint: "Squint / Low-Pass", slit: "Anamorphic Slit", iso: "Isoluminant Chroma" };
+const MORSE = {
+  A: "·−", B: "−···", C: "−·−·", D: "−··", E: "·", F: "··−·", G: "−−·", H: "····", I: "··", J: "·−−−", K: "−·−", L: "·−··", M: "−−",
+  N: "−·", O: "−−−", P: "·−−·", Q: "−−·−", R: "·−·", S: "···", T: "−", U: "··−", V: "···−", W: "·−−", X: "−··−", Y: "−·−−", Z: "−−··",
+  0: "−−−−−", 1: "·−−−−", 2: "··−−−", 3: "···−−", 4: "····−", 5: "·····", 6: "−····", 7: "−−···", 8: "−−−··", 9: "−−−−·",
+  ".": "·−·−·−", ",": "−−··−−", "?": "··−−··", "!": "−·−·−−", "/": "−··−·", "-": "−····−", ":": "−−−···", "'": "·−−−−·", "@": "·−−·−·", "&": "·−···", "=": "−···−",
+};
+function encodeClue(text, a = state.arg) {
+  const t = text.replace(/\s+/g, " ").trim();
+  switch (a.cipher) {
+    case "caesar": {
+      const k = ((a.shift % 26) + 26) % 26;
+      return t.replace(/[a-z]/gi, (ch) => { const base = ch <= "Z" ? 65 : 97; return String.fromCharCode(((ch.charCodeAt(0) - base + k) % 26) + base); });
+    }
+    case "atbash":
+      return t.replace(/[a-z0-9]/gi, (ch) => {
+        if (/\d/.test(ch)) return String(9 - +ch);
+        const base = ch <= "Z" ? 65 : 97; return String.fromCharCode(25 - (ch.charCodeAt(0) - base) + base);
+      });
+    case "hexbin": {
+      const bytes = Array.from(new TextEncoder().encode(t));
+      return a.hexMode === "bin" ? bytes.map((b) => b.toString(2).padStart(8, "0")).join(" ") : bytes.map((b) => b.toString(16).toUpperCase().padStart(2, "0")).join(" ");
+    }
+    case "morse":
+      return t.toUpperCase().split(" ").map((w) => Array.from(w).map((ch) => MORSE[ch] || "").filter(Boolean).join(" ")).filter(Boolean).join(" / ");
+    case "a1z26":
+      return t.toUpperCase().split(" ").map((w) => Array.from(w).map((ch) => (/[A-Z]/.test(ch) ? String(ch.charCodeAt(0) - 64).padStart(2, "0") : /\d/.test(ch) ? ch : "")).filter(Boolean).join("-")).filter(Boolean).join(" // ");
+    case "pigpen":
+      return t.toUpperCase().replace(/[^A-Z0-9 ]/g, "");
+    default:
+      return t;
+  }
+}
+function cipherLabel(a = state.arg) {
+  return a.cipher === "caesar" ? `Caesar / ROT${a.shift}` : a.cipher === "hexbin" ? (a.hexMode === "bin" ? "Binary (8-bit UTF-8)" : "Hexadecimal (UTF-8)") : CIPHERS[a.cipher];
+}
+function clueKeyText() {
+  const a = state.arg, enc = encodeClue(a.text);
+  const lines = [
+    "ASCII Studio // ARG key",
+    `Plaintext: ${a.text.trim()}`,
+    `Cipher:    ${cipherLabel()}`,
+    `Encoded:   ${a.cipher === "pigpen" ? enc + "  (drawn as Pigpen glyphs: A–I grid, J–R grid + dot, S–V X, W–Z X + dot)" : enc}`,
+  ];
+  if (a.cipher === "morse") lines.push(`ASCII Morse: ${enc.replace(/·/g, ".").replace(/−/g, "-")}`);
+  lines.push(`Layout:    ${CLUE_LAYOUTS[a.layout]}`, `Method:    ${CLUE_METHODS[a.method]}` +
+    (a.method === "channel" ? ` (${a.channel === "r" ? "red" : "blue"}, +${a.delta})` : a.method === "levels" ? ` (+${a.lift})` : ["squint", "slit", "iso"].includes(a.method) ? ` (strength ${a.strength})` : ""));
+  return lines.join("\n");
+}
+/* Pigpen: a–i in the # grid, j–r the same with a dot, s–v the X, w–z the X with a dot.
+   Digits 0–9 use an architectural tick glyph: a baseline with n ticks (0 = crossed box). */
+function drawPigpen(x, ch, cx, cy, s, lw) {
+  const h = s / 2, L = cx - h, R = cx + h, T = cy - h, B = cy + h;
+  x.lineWidth = lw; x.lineCap = "square"; x.lineJoin = "miter";
+  const seg = (pts) => { x.beginPath(); x.moveTo(pts[0], pts[1]); for (let i = 2; i < pts.length; i += 2) x.lineTo(pts[i], pts[i + 1]); x.stroke(); };
+  const dot = () => { x.beginPath(); x.arc(cx, cy, s * 0.09, 0, Math.PI * 2); x.fill(); };
+  const code = ch.charCodeAt(0);
+  if (code >= 65 && code <= 82) {                                         // A..R: tic-tac-toe cells
+    const i = (code - 65) % 9, r = Math.floor(i / 3), c = i % 3;
+    const top = r > 0, bottom = r < 2, left = c > 0, right = c < 2;
+    x.beginPath();
+    if (top) { x.moveTo(L, T); x.lineTo(R, T); }
+    if (right) { x.moveTo(R, T); x.lineTo(R, B); }
+    if (bottom) { x.moveTo(L, B); x.lineTo(R, B); }
+    if (left) { x.moveTo(L, T); x.lineTo(L, B); }
+    x.stroke();
+    if (code >= 74) dot();
+  } else if (code >= 83 && code <= 90) {                                  // S..Z: X-grid wedges
+    const q = (code - 83) % 4;                                            // 0 top, 1 left, 2 right, 3 bottom
+    if (q === 0) seg([L, T, cx, B, R, T]);                                 // V
+    if (q === 1) seg([L, T, R, cy, L, B]);                                 // >
+    if (q === 2) seg([R, T, L, cy, R, B]);                                 // <
+    if (q === 3) seg([L, B, cx, T, R, B]);                                 // Λ
+    if (code >= 87) { x.beginPath(); x.arc(cx + (q === 1 ? -s * 0.15 : q === 2 ? s * 0.15 : 0), cy + (q === 0 ? -s * 0.15 : q === 3 ? s * 0.15 : 0), s * 0.09, 0, Math.PI * 2); x.fill(); }
+  } else if (code >= 48 && code <= 57) {                                  // digits: tick glyphs
+    const n = code - 48;
+    seg([L, B, R, B]);
+    if (n === 0) { x.strokeRect(L, T, s, s); seg([L, T, R, B]); }
+    else for (let k = 0; k < n; k++) { const tx = L + (s * (k + 0.5)) / n, th = k % 5 === 4 ? s : s * 0.6; seg([tx, B, tx, B - th]); }
+  }
+}
+function clueHash(str) { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+function wrapLines(text, max, maxLines) {
+  const words = text.split(/\s+/).filter(Boolean), lines = []; let cur = "";
+  for (const w of words) {
+    if (Array.from(w).length > max) { if (cur) { lines.push(cur); cur = ""; } for (let i = 0; i < w.length; i += max) lines.push(w.slice(i, i + max)); continue; }
+    if ((cur + " " + w).trim().length > max && cur) { lines.push(cur); cur = w; } else cur = (cur + " " + w).trim();
+  }
+  if (cur) lines.push(cur);
+  return lines.slice(0, maxLines);
+}
+function clueLines(text) { return wrapLines(text, 22, 4); }               // kept for the Centered layout
+const STENCIL_FONT = '"Arial Narrow", "Helvetica Neue Condensed", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif';
+const clueCache = { key: "", mask: null, alpha: null, bbox: null };
 function clueMask(W, H) {
-  const key = `${W}x${H}:${state.arg.text}`;
+  const a = state.arg, enc = encodeClue(a.text), layout = a.cipher === "pigpen" ? "pigpen" : a.layout;
+  const F = clueFontFamily(layout);
+  const key = [W, H, enc, layout, a.method === "slit" ? "slit" : "", a.text, F].join("|");
+  const fit = (x, lines, fp, maxW, weight, fam, sx = 1) => {   // shrink proportional fonts that run wider than mono
+    x.font = `${weight} ${fp}px ${fam}`;
+    const w = Math.max(...lines.map((l) => x.measureText(l).width)) * sx;
+    return w > maxW ? Math.max(8, fp * maxW / w) : fp;
+  };
   if (clueCache.key === key) return clueCache.mask;
-  const lines = clueLines(state.arg.text), longest = Math.max(...lines.map((l) => Array.from(l).length), 1);
-  const fp = Math.max(8, Math.floor(Math.min(H * 0.6 / (lines.length * 1.25), W * 0.84 / (longest * 0.62))));
-  const c = makeCanvas(W, H), x = c.getContext("2d", { willReadFrequently: true });
-  x.fillStyle = "#fff"; x.font = `700 ${fp}px ${FONT}`; x.textAlign = "center"; x.textBaseline = "middle";
-  const y0 = H / 2 - ((lines.length - 1) * fp * 1.25) / 2;
-  lines.forEach((l, i) => x.fillText(l, W / 2, y0 + i * fp * 1.25));
-  const a = x.getImageData(0, 0, W, H).data, mask = new Uint8Array(W * H);
-  for (let i = 0; i < mask.length; i++) mask[i] = a[i * 4 + 3] > 110 ? 1 : 0;
-  clueCache.key = key; clueCache.mask = mask;
+  const c = makeCanvas(W, H), x = c.getContext("2d", { willReadFrequently: true }), m = Math.min(W, H);
+  x.fillStyle = x.strokeStyle = "#fff"; x.textAlign = "center"; x.textBaseline = "middle";
+  const tag = "// ARG_" + (clueHash(a.text) & 0xfff).toString(16).toUpperCase().padStart(3, "0");
+  if (a.method === "slit") {
+    // Anamorphic: letters stretched ~6× tall across the frame; tilt the screen until it reads
+    const lines = wrapLines(enc, 18, 1), txt = lines[0] || "", n = Math.max(1, Array.from(txt).length);
+    let fp = Math.min((W * 0.9) / (n * 0.62), (H * 0.86) / 6);
+    fp = fit(x, [txt], fp, W * 0.9, 700, F);
+    x.save(); x.translate(W / 2, H / 2); x.scale(1, 6);
+    x.font = `700 ${fp}px ${F}`; x.fillText(txt, 0, 0); x.restore();
+  } else if (layout === "pigpen") {
+    const glyphs = Array.from(enc), perRow = Math.min(10, Math.max(1, glyphs.length));
+    const rows = wrapLines(enc, perRow, 4), cols = Math.max(...rows.map((r) => Array.from(r).length), 1);
+    const s = Math.min((W * 0.8) / (cols * 1.45), (H * 0.62) / (rows.length * 1.6)), lw = Math.max(1.5, s * 0.09);
+    const y0 = H / 2 - ((rows.length - 1) * s * 1.6) / 2;
+    rows.forEach((r, ri) => {
+      const arr = Array.from(r), x0 = W / 2 - ((arr.length - 1) * s * 1.45) / 2;
+      arr.forEach((ch, k) => { if (ch !== " ") drawPigpen(x, ch, x0 + k * s * 1.45, y0 + ri * s * 1.6, s, lw); });
+    });
+    const fw = cols * s * 1.45 + s * 0.6, fh = rows.length * s * 1.6 + s * 0.4;
+    x.lineWidth = Math.max(1, m * 0.002);
+    x.strokeRect(W / 2 - fw / 2, H / 2 - fh / 2, fw, fh);
+    x.font = `600 ${Math.max(8, s * 0.22)}px ${FONT}`; x.textAlign = "left";
+    x.fillText(tag + " // PIGPEN", W / 2 - fw / 2, H / 2 - fh / 2 - s * 0.25);
+  } else if (layout === "stencil") {
+    const lines = wrapLines(enc.toUpperCase(), 16, 3), longest = Math.max(...lines.map((l) => Array.from(l).length), 1);
+    let fp = Math.max(10, Math.min((H * 0.56) / (lines.length * 1.02), (W * 0.82) / (longest * 0.47)));
+    fp = fit(x, lines, fp, W * 0.86, 900, F, 0.82);
+    x.font = `900 ${fp}px ${F}`;
+    const blockH = lines.length * fp * 1.02, y0 = H / 2 - blockH / 2 + fp * 0.51;
+    lines.forEach((l, i) => { x.save(); x.translate(W / 2, y0 + i * fp * 1.02); x.scale(0.82, 1); x.fillText(l, 0, 0); x.restore(); });
+    x.globalCompositeOperation = "destination-out";                       // stencil bridges: two horizontal cuts per line
+    lines.forEach((l, i) => { const cy = y0 + i * fp * 1.02; for (const f of [-0.12, 0.16]) x.fillRect(0, cy + f * fp, W, Math.max(1.5, fp * 0.045)); });
+    x.globalCompositeOperation = "source-over";
+    const bw = Math.min(W * 0.9, longest * fp * 0.5), top = H / 2 - blockH / 2 - fp * 0.18, bot = H / 2 + blockH / 2 + fp * 0.1;
+    x.lineWidth = Math.max(1, m * 0.0018);
+    for (const yy of [top, bot]) { x.beginPath(); x.moveTo(W / 2 - bw / 2 - fp * 0.3, yy); x.lineTo(W / 2 + bw / 2 + fp * 0.3, yy); x.stroke(); }
+    for (const [xx, yy, dy] of [[W / 2 - bw / 2 - fp * 0.3, top, -1], [W / 2 + bw / 2 + fp * 0.3, top, -1], [W / 2 - bw / 2 - fp * 0.3, bot, 1], [W / 2 + bw / 2 + fp * 0.3, bot, 1]]) {
+      x.beginPath(); x.moveTo(xx, yy); x.lineTo(xx, yy + dy * fp * 0.14); x.stroke();                     // registration ticks
+    }
+    x.font = `600 ${Math.max(8, fp * 0.13)}px ${FONT}`; x.textAlign = "left";
+    x.fillText(tag, W / 2 - bw / 2 - fp * 0.3, top - fp * 0.13);
+  } else if (layout === "dossier") {
+    const lines = wrapLines(enc, 26, 4), longest = Math.max(...lines.map((l) => Array.from(l).length), 1);
+    let fp = Math.max(8, Math.min((H * 0.34) / (lines.length * 1.3), (W * 0.7) / (longest * 0.62)));
+    fp = fit(x, lines, fp, W * 0.7, 700, F);
+    const bw = Math.max(longest * fp * 0.62 + fp * 1.6, W * 0.46), bh = lines.length * fp * 1.3 + fp * 1.2;
+    const bx = W / 2 - bw / 2, by = H / 2 - bh / 2 + fp * 0.4;
+    const hf = Math.max(8, fp * 0.42), lw = Math.max(1, m * 0.0022);
+    x.lineWidth = lw; x.font = `700 ${hf}px ${FONT}`; x.textAlign = "left";
+    const head = "[CLASSIFIED // SECTOR " + ((clueHash(a.text) % 9) + 1) + "]";
+    x.fillText(head, bx, by - hf * 1.9);
+    const hw = x.measureText(head).width;
+    x.beginPath(); x.moveTo(bx + hw + hf * 0.6, by - hf * 1.9); x.lineTo(bx + bw, by - hf * 1.9); x.stroke();
+    x.textAlign = "right"; x.font = `600 ${hf * 0.8}px ${FONT}`; x.fillText(tag.replace("// ", ""), bx + bw, by - hf * 0.75); x.textAlign = "left";
+    x.strokeRect(bx, by, bw, bh); x.strokeRect(bx + lw * 3, by + lw * 3, bw - lw * 6, bh - lw * 6);
+    x.font = `700 ${fp}px ${F}`; x.textAlign = "center";
+    lines.forEach((l, i) => x.fillText(l, W / 2, by + fp * 1.25 + i * fp * 1.3));
+    // barcode + telemetry micro-strip
+    let hsh = clueHash(enc), bxp = bx; const barY = by + bh + hf * 0.9, barH = hf * 1.6;
+    while (bxp < bx + bw * 0.62) { hsh = Math.imul(hsh ^ (hsh >>> 13), 1274126177) >>> 0; const w = (1 + (hsh % 3)) * lw * 1.4; if ((hsh >>> 5) & 1) x.fillRect(bxp, barY, w, barH); bxp += w + lw * 1.4; }
+    x.font = `600 ${hf * 0.8}px ${FONT}`; x.textAlign = "right"; x.textBaseline = "middle";
+    x.fillText(`REF 0x${(clueHash(enc) & 0xffffff).toString(16).toUpperCase().padStart(6, "0")} // PG 01/01`, bx + bw, barY + barH / 2);
+  } else if (layout === "tiled") {
+    const txt = enc + "   ", fp = Math.max(8, Math.round(m * 0.045));
+    x.font = `700 ${fp}px ${F}`; x.textAlign = "left";
+    const tw = Math.max(fp * 4, x.measureText(txt).width), D = Math.hypot(W, H);
+    x.save(); x.translate(W / 2, H / 2); x.rotate((-28 * Math.PI) / 180);
+    let row = 0;
+    for (let yy = -D / 2; yy < D / 2; yy += fp * 2.4, row++) for (let xx = -D / 2 - (row % 2) * tw / 2; xx < D / 2; xx += tw) x.fillText(txt, xx, yy);
+    x.restore();
+  } else {                                                                // Centered (Round 6 layout)
+    const lines = wrapLines(enc, 22, 6), longest = Math.max(...lines.map((l) => Array.from(l).length), 1);
+    let fp = Math.max(8, Math.floor(Math.min(H * 0.6 / (lines.length * 1.25), W * 0.84 / (longest * 0.62))));
+    fp = fit(x, lines, fp, W * 0.84, 700, F);
+    x.font = `700 ${fp}px ${F}`;
+    const y0 = H / 2 - ((lines.length - 1) * fp * 1.25) / 2;
+    lines.forEach((l, i) => x.fillText(l, W / 2, y0 + i * fp * 1.25));
+  }
+  const px = x.getImageData(0, 0, W, H).data, mask = new Uint8Array(W * H), alpha = new Float32Array(W * H);
+  for (let i = 0; i < alpha.length; i++) alpha[i] = px[i * 4 + 3] / 255;      // anti-aliased coverage (used by Isoluminant)
+  let x0 = W, y0b = H, x1 = -1, y1 = -1;
+  for (let i = 0; i < mask.length; i++) if (px[i * 4 + 3] > 110) {
+    mask[i] = 1; const xx = i % W, yy = (i / W) | 0;
+    if (xx < x0) x0 = xx; if (xx > x1) x1 = xx; if (yy < y0b) y0b = yy; if (yy > y1) y1 = yy;
+  }
+  clueCache.key = key; clueCache.mask = mask; clueCache.alpha = alpha; clueCache.bbox = x1 < 0 ? null : [x0, y0b, x1, y1];
   return mask;
+}
+/* separable box blur of the 0/1 mask → 0..1 (used by the squint illusion) */
+function blurMask(mask, W, H, r) {
+  const tmp = new Float32Array(W * H), out = new Float32Array(W * H), n = 2 * r + 1;
+  for (let y = 0; y < H; y++) { let s = 0; const row = y * W; for (let x = -r; x <= r; x++) s += mask[row + Math.min(W - 1, Math.max(0, x))];
+    for (let x = 0; x < W; x++) { tmp[row + x] = s / n; s += mask[row + Math.min(W - 1, x + r + 1)] - mask[row + Math.max(0, x - r)]; } }
+  for (let x = 0; x < W; x++) { let s = 0; for (let y = -r; y <= r; y++) s += tmp[Math.min(H - 1, Math.max(0, y)) * W + x];
+    for (let y = 0; y < H; y++) { out[y * W + x] = s / n; s += tmp[Math.min(H - 1, y + r + 1) * W + x] - tmp[Math.max(0, y - r) * W + x]; } }
+  return out;
 }
 function applyArg(canvas, reveal) {
   const W = canvas.width, H = canvas.height, ctx = canvas.getContext("2d", { willReadFrequently: true });
   const mask = clueMask(W, H), img = ctx.getImageData(0, 0, W, H), d = img.data, a = state.arg;
+  const bb = clueCache.bbox;
+  if (reveal || !bb) {
+    if (reveal) for (let i = 0, n = W * H; i < n; i++) if (mask[i]) { const o = i * 4; d[o] = 34; d[o + 1] = 197; d[o + 2] = 94; d[o + 3] = 255; }
+    ctx.putImageData(img, 0, 0); return;
+  }
   const nudge = (o, v) => { const x = d[o]; d[o] = x + v <= 255 ? x + v : x - v; };
-  for (let i = 0, n = W * H; i < n; i++) {
-    if (!mask[i]) continue;
-    const o = i * 4;
-    if (reveal) { d[o] = 255; d[o + 1] = 90; d[o + 2] = 31; d[o + 3] = 255; continue; }
-    if (a.method === "channel") nudge(o + (a.channel === "r" ? 0 : 2), a.delta);
-    else { nudge(o, a.lift); nudge(o + 1, a.lift); nudge(o + 2, a.lift); }
+  const st = a.strength / 100, m = Math.min(W, H);
+  if (a.method === "channel" || a.method === "levels") {
+    for (let i = 0, n = W * H; i < n; i++) {
+      if (!mask[i]) continue;
+      const o = i * 4;
+      if (a.method === "channel") nudge(o + (a.channel === "r" ? 0 : 2), a.delta);
+      else { nudge(o, a.lift); nudge(o + 1, a.lift); nudge(o + 2, a.lift); }
+    }
+  } else if (a.method === "squint") {
+    // Up close: a hard checker/noise texture. Blurred or squinted: a soft luminance lift in the word's shape.
+    const pad = Math.round(m * 0.06), X0 = Math.max(0, bb[0] - pad), X1 = Math.min(W - 1, bb[2] + pad), Y0 = Math.max(0, bb[1] - pad), Y1 = Math.min(H - 1, bb[3] + pad);
+    const soft = blurMask(mask, W, H, Math.max(2, Math.round(m * 0.012)));
+    const cell = Math.max(1, Math.round(m / 360)), lo = 26 + 46 * st, hi = 52 + 70 * st;
+    for (let y = Y0; y <= Y1; y++) for (let xx = X0; xx <= X1; xx++) {
+      const i = y * W + xx, o = i * 4, chk = (((xx / cell) | 0) + ((y / cell) | 0)) & 1 ? 1 : -1;
+      const nz = NOISE_TABLE[(i * 7 + 911) & 65535] * 2;                 // -1..1, fixed per pixel
+      const fade = Math.min(1, Math.min(xx - X0, X1 - xx, y - Y0, Y1 - y) / pad);
+      const v = fade * (chk * hi * 0.75 + nz * hi * 0.45 + (soft[i] - 0.5) * lo * 2 * 0.9);
+      d[o] = d[o] + v; d[o + 1] = d[o + 1] + v; d[o + 2] = d[o + 2] + v;
+    }
+  } else if (a.method === "slit") {
+    // Barcode-like: the stretched mask interlaced with fine horizontal lines, plus seeded decoy dashes
+    const period = Math.max(3, Math.round(H / 140)), alpha = 0.35 + 0.6 * st;
+    const ink = colorContext().mode === "mono" ? hexToRgb(colorContext().fg) : [232, 237, 245];
+    let h = clueHash(state.arg.text);
+    const decoy = new Uint8Array(W * H);
+    for (let y = 0; y < H; y += period) {
+      h = Math.imul(h ^ (h >>> 15), 2246822519) >>> 0;
+      let xx = h % Math.max(1, (W / 6) | 0);
+      while (xx < W) { h = Math.imul(h ^ (h >>> 13), 3266489917) >>> 0; const len = 4 + (h % Math.max(8, (W / 10) | 0)); if ((h >>> 7) & 1) for (let k = xx; k < Math.min(W, xx + len); k++) decoy[y * W + k] = 1; xx += len + (h >>> 20) % 40; }
+    }
+    for (let i = 0, n = W * H; i < n; i++) {
+      const y = (i / W) | 0, line = y % period === 0;
+      if (!line || !(mask[i] || decoy[i])) continue;
+      const o = i * 4;
+      d[o] += (ink[0] - d[o]) * alpha; d[o + 1] += (ink[1] - d[o + 1]) * alpha; d[o + 2] += (ink[2] - d[o + 2]) * alpha;
+    }
+  } else if (a.method === "iso") {
+    // Isoluminant optical plate: the glyphs (anti-aliased coverage) push along the red/green opponent axis,
+    // a feathered halo pushes the other way, and luminance is held per pixel (ΔL ≈ 0). No rectangle:
+    // everything fades out with the halo, so the effect dissolves into the image.
+    const alpha = clueCache.alpha, rr = Math.max(3, Math.round(m * 0.03));
+    const halo = blurMask(alpha, W, H, rr), wide = blurMask(alpha, W, H, rr * 2);
+    const floor = 38 + 24 * st, amp = 16 + 40 * st, pad = rr * 4 + 2;
+    const X0 = Math.max(0, bb[0] - pad), X1 = Math.min(W - 1, bb[2] + pad), Y0 = Math.max(0, bb[1] - pad), Y1 = Math.min(H - 1, bb[3] + pad);
+    for (let y = Y0; y <= Y1; y++) for (let xx = X0; xx <= X1; xx++) {
+      const i = y * W + xx, av = alpha[i], hl = Math.min(1, halo[i] * 1.8);
+      let w = Math.max(av, Math.min(1, wide[i] * 4)); if (w < 0.004) continue;  // glyphs and their halo share one floor
+      w = w * w * (3 - 2 * w);                                                  // smoothstep feather out beyond the halo
+      const o = i * 4; let r = d[o], g = d[o + 1], b = d[o + 2];
+      const Y = 0.299 * r + 0.587 * g + 0.114 * b;
+      if (Y < floor) { const k = (floor - Y) * w; r += k; g += k; b += k; } // gentle, feathered luminance floor
+      const want = amp * (av - hl * (1 - av));                                  // + inside glyphs, − in the halo
+      const lim = Math.min(Math.abs(want), 255 - r, r, (255 - g) / 0.5094, g / 0.5094);
+      const sft = Math.sign(want) * Math.max(0, lim);
+      d[o] = r + sft; d[o + 1] = g - sft * 0.5094; d[o + 2] = b;              // 0.299·1 − 0.587·0.5094 ≈ 0
+    }
   }
   ctx.putImageData(img, 0, 0);
 }
-/* ASCII Inject: the clue replaces characters on one row of the text buffer,
+/* ASCII Inject: the encoded clue replaces characters on one row of the text buffer,
    so it survives Copy, .txt and .html as well as the canvas. */
 function injectClue(art) {
-  const txt = Array.from(state.arg.text.replace(/\s+/g, " ").trim());
+  const txt = Array.from(encodeClue(state.arg.text));
   art.injected = [];
   if (!txt.length) return;
   const row = Math.min(art.rows - 1, Math.floor(art.rows * 0.62));
@@ -2807,6 +3211,22 @@ function injectClue(art) {
   }
   if (art.dot) for (const i of art.injected) art.dot[i] = Math.max(art.dot[i], 0.35);
 }
+function updateArgPreview() {
+  const a = state.arg, enc = encodeClue(a.text), pig = a.cipher === "pigpen";
+  $("argEncLbl").textContent = `Encoded · ${cipherLabel()}`;
+  $("argEnc").textContent = enc || "—";
+  $("argPig").classList.toggle("hidden", !pig);
+  if (pig) drawPigpenPreview();
+}
+function drawPigpenPreview() {
+  const c = $("argPig"); if (!c) return;
+  const enc = encodeClue(state.arg.text), glyphs = Array.from(enc).slice(0, 24), dpr = Math.min(2, window.devicePixelRatio || 1);
+  const s = 13, gap = 6, w = Math.max(1, glyphs.length * (s + gap)), h = s + 8;
+  c.width = w * dpr; c.height = h * dpr; c.style.width = w + "px"; c.style.height = h + "px";
+  const x = c.getContext("2d"); x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, w, h);
+  x.strokeStyle = x.fillStyle = "#dce5f0";
+  glyphs.forEach((ch, k) => { if (ch !== " ") drawPigpen(x, ch, k * (s + gap) + s / 2 + 2, h / 2, s, 1.3); });
+}
 function revealInject(canvas, art) {
   if (!art.injected || !art.injected.length) return;
   const ctx = canvas.getContext("2d"), cw = canvas.width / art.cols, ch = canvas.height / art.rows;
@@ -2814,7 +3234,7 @@ function revealInject(canvas, art) {
   ctx.font = `700 ${Math.round(ch * 0.78)}px ${FONT}`; ctx.textBaseline = "middle"; ctx.textAlign = "center";
   for (const i of art.injected) {
     const x = (i % art.cols) * cw, y = Math.floor(i / art.cols) * ch;
-    ctx.fillStyle = "#ff5a1f"; ctx.fillRect(x, y, cw, ch);
+    ctx.fillStyle = "#22c55e"; ctx.fillRect(x, y, cw, ch);
     ctx.fillStyle = "#0c0e12"; ctx.fillText(art.chars[i], x + cw / 2, y + ch / 2 + 1);
   }
   ctx.restore();
@@ -2851,7 +3271,7 @@ async function exportSheet() {
       if (state.render === "raw") paintRaw(frame, fw, fh, true, transparent);
       else {
         const art = buildArt(state.cols);
-        if (transparent) fctx.clearRect(0, 0, fw, fh); else { fctx.fillStyle = art.bg; fctx.fillRect(0, 0, fw, fh); }
+        if (transparent) fctx.clearRect(0, 0, fw, fh); else { fctx.fillStyle = art.bg; fctx.fillRect(0, 0, fw, fh); drawBackdrop(fctx, 0, 0, fw, fh); }
         paintArt(fctx, art, PREVIEW_FONT_PX, 1, 0, 0);
       }
       applyPost(frame, state.glitch.animate ? k / 8 : glitchClock.t, { clock, transparent });
@@ -2914,6 +3334,18 @@ function sanitizeBank(list) {
       for (const [k, v] of Object.entries(L.set[grp])) {
         if (!(k in state[grp]) || typeof v !== typeof state[grp][k]) continue;
         if (grp === "crt" && /^hud(Ink|Accent|Rec)$/.test(k) && !isHex(v)) continue;
+        if (grp === "crt" && ["curve", "bloom", "mask", "jitter", "roll", "flicker"].includes(k) && !(v >= 0 && v <= 100)) continue;
+        if (grp === "arg") {
+          if (k === "method" && !(v in CLUE_METHODS)) continue;
+          if (k === "cipher" && !(v in CIPHERS)) continue;
+          if (k === "layout" && !(v in CLUE_LAYOUTS)) continue;
+          if (k === "hexMode" && !["hex", "bin"].includes(v)) continue;
+          if (k === "channel" && !["r", "b"].includes(v)) continue;
+          if (k === "shift" && !(Number.isInteger(v) && v >= 1 && v <= 25)) continue;
+          if (k === "strength" && !(v >= 10 && v <= 100)) continue;
+          if (k === "text" && v.length > 80) continue;
+          if (k === "font" && !["mono", "stencil", "serif", "custom"].includes(v)) continue;
+        }
         set[grp][k] = v;
       }
     }
@@ -2997,6 +3429,7 @@ function loop(ts) {
   if (state.mode === "3d" && state.playing && !drag.active && state.speed > 0) { anim.t += dt * speedRad(); dirty = true; baseDirty = true; }
   if (state.mode === "video") advanceVideo(dt);
   if (glitchAnimating() && glitchActive()) { glitchClock.t += dt; dirty = true; }
+  if (crtMotionActive() && !reduceMotion) dirty = true;
   if (hudActive() && !reduceMotion) { const k = Math.floor(ts / 100); if (k !== hudTick) { hudTick = k; dirty = true; } }
   if (dirty) { dirty = false; render(); }
 }
@@ -3162,12 +3595,12 @@ async function recordVideo() {
     if (raw) {
       const [pw, ph] = rawFrameSize(1), s = Math.min(W * 0.9 / pw, H * 0.9 / ph);
       const rw = Math.round(pw * s), rh = Math.round(ph * s);
-      paintRaw(rawTmp, rw, rh);
-      fctx.fillStyle = bg; fctx.fillRect(0, 0, W, H);
+      paintRaw(rawTmp, rw, rh, true, backdropActive());
+      fctx.fillStyle = bg; fctx.fillRect(0, 0, W, H); drawBackdrop(fctx, 0, 0, W, H);
       fctx.drawImage(rawTmp, Math.round((W - rw) / 2), Math.round((H - rh) / 2));
     } else {
       const art = buildArt(state.cols);
-      fctx.fillStyle = art.bg; fctx.fillRect(0, 0, W, H);
+      fctx.fillStyle = art.bg; fctx.fillRect(0, 0, W, H); drawBackdrop(fctx, 0, 0, W, H);
       const [aw, ah] = artPixelSize(art, PREVIEW_FONT_PX, 1);
       const s = Math.min(W * 0.9 / aw, H * 0.9 / ah);
       paintArt(fctx, art, PREVIEW_FONT_PX, s, (W - aw * s) / 2, (H - ah * s) / 2);
@@ -3366,7 +3799,7 @@ function syncUi() {
   setPressed("fxTabSeg", state.fxTab);
   for (const [t, id] of [["glitch", "fxTabGlitch"], ["crt", "fxTabCrt"], ["arg", "fxTabArg"]]) $(id).classList.toggle("hidden", state.fxTab !== t);
   const c = state.crt, a = state.arg;
-  for (const [id, k] of [["crtCurve", "curve"], ["crtBloom", "bloom"], ["crtMask", "mask"]]) { $(id).value = c[k]; paintRange($(id)); $(id + "Val").textContent = c[k]; }
+  for (const [id, k] of [["crtCurve", "curve"], ["crtBloom", "bloom"], ["crtMask", "mask"], ["crtJitter", "jitter"], ["crtRoll", "roll"], ["crtFlicker", "flicker"]]) { $(id).value = c[k]; paintRange($(id)); $(id + "Val").textContent = c[k]; }
   $("hudOn").checked = c.hud; $("hudFields").classList.toggle("hidden", !c.hud);
   $("hudAuto").checked = c.hudAuto; $("hudColorRow").classList.toggle("auto", c.hudAuto);
   { const shown = c.hudAuto ? autoHudColors() : { ink: c.hudInk, accent: c.hudAccent, rec: c.hudRec };
@@ -3376,16 +3809,33 @@ function syncUi() {
   $("argOn").checked = a.enabled; $("argFields").classList.toggle("hidden", !a.enabled);
   if (document.activeElement !== $("argText")) $("argText").value = a.text;
   setPressed("argMethodSeg", a.method); setPressed("argChanSeg", a.channel);
+  setPressed("argFontSeg", a.font);
+  $("argFontBadge").classList.toggle("hidden", !customFont && a.font !== "custom");
+  $("argFontName").textContent = customFont ? customFont.name : "No custom font loaded · upload one";
+  { const bd = state.backdrop;
+    setPressed("bdModeSeg", bd.mode); setPressed("bdFitSeg", bd.fit);
+    $("bdBox").classList.toggle("hidden", bd.mode !== "image");
+    $("bdName").textContent = bdImage ? `${bdName} · ${bdImage.width}×${bdImage.height}` : "No image";
+    $("bdOpacity").value = bd.opacity; paintRange($("bdOpacity")); $("bdOpacityVal").textContent = bd.opacity + "%"; }
+  setPressed("argCipherSeg", a.cipher); setPressed("argLayoutSeg", a.cipher === "pigpen" ? "pigpen" : a.layout); setPressed("argHexSeg", a.hexMode);
+  $("argShiftWrap").classList.toggle("hidden", a.cipher !== "caesar");
+  $("argShift").value = a.shift; paintRange($("argShift")); $("argShiftVal").textContent = "ROT" + a.shift;
+  $("argHexWrap").classList.toggle("hidden", a.cipher !== "hexbin");
+  $("argLayoutSeg").classList.toggle("off", a.method === "inject" || a.method === "slit");
+  updateArgPreview();
   $("argChanWrap").classList.toggle("hidden", a.method !== "channel");
   $("argAmtWrap").classList.toggle("hidden", a.method === "inject");
-  const amt = $("argAmt"), lev = a.method === "levels";
-  amt.min = lev ? 3 : 2; amt.max = lev ? 8 : 24; amt.value = lev ? a.lift : a.delta; paintRange(amt);
-  $("argAmtLbl").textContent = lev ? "Luminance lift" : "Stealth delta";
-  $("argAmtVal").textContent = "+" + (lev ? a.lift : a.delta);
+  const amt = $("argAmt"), lev = a.method === "levels", ill = ["squint", "slit", "iso"].includes(a.method);
+  amt.min = ill ? 10 : lev ? 3 : 2; amt.max = ill ? 100 : lev ? 8 : 24; amt.value = ill ? a.strength : lev ? a.lift : a.delta; paintRange(amt);
+  $("argAmtLbl").textContent = ill ? "Illusion strength" : lev ? "Luminance lift" : "Stealth delta";
+  $("argAmtVal").textContent = ill ? a.strength : "+" + (lev ? a.lift : a.delta);
   $("argReveal").classList.toggle("on", a.reveal);
   $("argRevealLbl").textContent = a.reveal ? "Revealing clue · click to hide" : "Preview clue (reveal)";
   $("argNote").textContent = a.method === "inject"
     ? (state.render === "raw" ? "ASCII Inject needs ASCII mode (Raw has no text buffer)." : "Woven into the character grid on one row: survives Copy, .txt, .html, .png and video.")
+    : a.method === "squint" ? "Looks like static up close. Squint, blur the image or step back and the clue appears. Survives .png and sprite sheets; video keeps it at higher strength."
+    : a.method === "slit" ? "Letters stretched about 6× tall and cut into scan lines, so it reads as a barcode. Tilt the screen almost flat (or squash the image vertically) to read it."
+    : a.method === "iso" ? "Red/green hue contrast at matched luminance, feathered into the image with no box. It vanishes in greyscale and shows under colour isolation or a white-balance shift."
     : a.method === "channel" ? `Hidden at +${a.delta} in the ${a.channel === "r" ? "red" : "blue"} channel. Reveal it by isolating that channel or pushing its levels. Survives .png and sprite sheets; video compression usually erases it.`
     : `Lifted +${a.lift} in luminance. Invert or brighten the image to see it. Survives .png and sprite sheets; video compression usually erases it.`;
   $("transBg").checked = state.transparent;
@@ -3432,7 +3882,7 @@ function applyLook(look) {
   const g = state.glitch;
   Object.assign(g, { enabled: !!look.fx || state.arg.enabled, animate: !!look.animate, rgb: 0, angle: 0, tear: 0, sort: 0, vhs: 0, scan: 0, noise: 0 },
                 look.fx ? GLITCH_PRESETS[look.fx] : {});
-  Object.assign(state.crt, { curve: 0, bloom: 0, mask: 0, hud: false });     // stamp texts are kept
+  Object.assign(state.crt, { curve: 0, bloom: 0, mask: 0, jitter: 0, roll: 0, flicker: 0, hud: false });     // stamp texts are kept
   syncUi(); requestRender(); toast(look.name);
 }
 
@@ -3637,7 +4087,7 @@ function init() {
   // 05 // FX & ARG tabs
   const postDirty = () => { dirty = true; };
   $("fxTabSeg").addEventListener("click", (e) => { const b = e.target.closest("button[data-v]"); if (b) { state.fxTab = b.dataset.v; syncUi(); } });
-  for (const [id, k] of [["crtCurve", "curve"], ["crtBloom", "bloom"], ["crtMask", "mask"]]) $(id).addEventListener("input", (e) => { state.crt[k] = +e.target.value; syncUi(); postDirty(); });
+  for (const [id, k] of [["crtCurve", "curve"], ["crtBloom", "bloom"], ["crtMask", "mask"], ["crtJitter", "jitter"], ["crtRoll", "roll"], ["crtFlicker", "flicker"]]) $(id).addEventListener("input", (e) => { state.crt[k] = +e.target.value; syncUi(); postDirty(); });
   $("hudOn").addEventListener("change", (e) => { state.crt.hud = e.target.checked; syncUi(); postDirty(); });
   $("hudAuto").addEventListener("change", (e) => {
     const c = state.crt;
@@ -3653,10 +4103,49 @@ function init() {
   }
   for (const [id, k] of [["hudTl", "tl"], ["hudTr", "tr"], ["hudBl", "bl"]]) $(id).addEventListener("input", (e) => { state.crt[k] = e.target.value; postDirty(); });
   $("argOn").addEventListener("change", (e) => { state.arg.enabled = e.target.checked; if (!e.target.checked) state.arg.reveal = false; syncUi(); requestRender(); });
-  $("argText").addEventListener("input", (e) => { state.arg.text = e.target.value; requestRender(); });
+  $("argText").addEventListener("input", (e) => { state.arg.text = e.target.value; updateArgPreview(); requestRender(); });
+  $("argFontSeg").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-v]"); if (!b) return;
+    if (b.dataset.v === "custom" && !customFont) { $("argFontFile").click(); return; }
+    state.arg.font = b.dataset.v; clueCache.key = ""; syncUi(); requestRender();
+  });
+  $("argFontUpload").addEventListener("click", () => $("argFontFile").click());
+  $("argFontFile").addEventListener("change", (e) => { const f = e.target.files[0]; if (f) loadClueFont(f); e.target.value = ""; });
+  $("argFontClear").addEventListener("click", clearClueFont);
+  // backdrop
+  $("bdModeSeg").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-v]"); if (!b) return;
+    state.backdrop.mode = b.dataset.v; syncUi(); requestRender();
+    if (b.dataset.v === "image" && !bdImage) $("bdFile").click();
+  });
+  $("bdUpload").addEventListener("click", () => $("bdFile").click());
+  $("bdFile").addEventListener("change", (e) => { const f = e.target.files[0]; if (f) loadBackdrop(f); e.target.value = ""; });
+  $("bdClear").addEventListener("click", clearBackdrop);
+  $("bdFitSeg").addEventListener("click", (e) => { const b = e.target.closest("button[data-v]"); if (b) { state.backdrop.fit = b.dataset.v; syncUi(); requestRender(); } });
+  $("bdOpacity").addEventListener("input", (e) => { state.backdrop.opacity = +e.target.value; syncUi(); requestRender(); });
+  $("argCipherSeg").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-v]"); if (!b) return; const a = state.arg;
+    a.cipher = b.dataset.v;
+    if (a.cipher === "pigpen") a.layout = "pigpen"; else if (a.layout === "pigpen") a.layout = "center";
+    syncUi(); requestRender();
+  });
+  $("argLayoutSeg").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-v]"); if (!b) return; const a = state.arg;
+    a.layout = b.dataset.v;
+    if (a.layout === "pigpen") a.cipher = "pigpen"; else if (a.cipher === "pigpen") a.cipher = "plain";
+    syncUi(); requestRender();
+  });
+  $("argShift").addEventListener("input", (e) => { state.arg.shift = +e.target.value; syncUi(); requestRender(); });
+  $("argHexSeg").addEventListener("click", (e) => { const b = e.target.closest("button[data-v]"); if (b) { state.arg.hexMode = b.dataset.v; syncUi(); requestRender(); } });
+  $("argCopyKey").addEventListener("click", async () => {
+    const txt = clueKeyText();
+    try { await navigator.clipboard.writeText(txt); }
+    catch { const ta = el("textarea"); ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch {} ta.remove(); }
+    toast("ARG key copied");
+  });
   $("argMethodSeg").addEventListener("click", (e) => { const b = e.target.closest("button[data-v]"); if (b) { state.arg.method = b.dataset.v; syncUi(); requestRender(); } });
   $("argChanSeg").addEventListener("click", (e) => { const b = e.target.closest("button[data-v]"); if (b) { state.arg.channel = b.dataset.v; syncUi(); postDirty(); } });
-  $("argAmt").addEventListener("input", (e) => { state.arg[state.arg.method === "levels" ? "lift" : "delta"] = +e.target.value; syncUi(); postDirty(); });
+  $("argAmt").addEventListener("input", (e) => { const m = state.arg.method; state.arg[["squint", "slit", "iso"].includes(m) ? "strength" : m === "levels" ? "lift" : "delta"] = +e.target.value; syncUi(); postDirty(); });
   $("argReveal").addEventListener("click", () => { state.arg.reveal = !state.arg.reveal; syncUi(); postDirty(); });
 
   // custom look bank
@@ -3729,7 +4218,7 @@ function setBusy(on) { document.body.classList.toggle("busy", !!on || !!recordin
    1  0.00–0.50  optical reticle rings + degree ticks expand, corner brackets glide in and lock
    2  0.35–1.75  eased counter 00→100 with telemetry phases, wordmark clip + scramble-decode,
                  specular gleam, two-pass calibration scanline
-   3  1.75–2.45  100 // READY lock beat (~140 ms, orange LED flash), 560 ms curtain split
+   3  1.75–2.45  100 // READY lock beat (~140 ms, green LED flash), 560 ms curtain split
    Click or Esc jumps straight to the split; reduced motion skips the whole sequence. */
 const INTRO = { b2: 350, countMs: 1400, hold: 140 };
 const INTRO_PHASES = ["// OPTICS INIT", "// PHOSPHOR SYNC", "// BUFFER READY"];
@@ -3743,9 +4232,9 @@ function reticleSvg() {
     add("line", { x1: (r0 * Math.cos(t)).toFixed(2), y1: (r0 * Math.sin(t)).toFixed(2), x2: (86 * Math.cos(t)).toFixed(2), y2: (86 * Math.sin(t)).toFixed(2),
                   stroke: major ? "rgba(220,232,248,.5)" : "rgba(176,186,200,.28)", "stroke-width": major ? .45 : .3 });
   }
-  for (const a of [0, 90, 180, 270]) {                       // orange index marks on the inner ring
+  for (const a of [0, 90, 180, 270]) {                       // green index marks on the inner ring
     const t = (a * Math.PI) / 180;
-    add("line", { x1: 33 * Math.cos(t), y1: 33 * Math.sin(t), x2: 39 * Math.cos(t), y2: 39 * Math.sin(t), stroke: "rgba(255,90,31,.8)", "stroke-width": .6 });
+    add("line", { x1: 33 * Math.cos(t), y1: 33 * Math.sin(t), x2: 39 * Math.cos(t), y2: 39 * Math.sin(t), stroke: "rgba(34,197,94,.8)", "stroke-width": .6 });
   }
   return svg;
 }
@@ -3792,7 +4281,7 @@ function runIntro() {
       $("introCount").textContent = String(Math.round(e * 100)).padStart(2, "0");
       const ph = Math.min(2, Math.floor(p * 3));
       if (ph !== phase) { phase = ph; decodeText($("introPhase"), INTRO_PHASES[ph], 160); }
-      // two-pass scanline: silver left→right, then signal-orange right→left
+      // two-pass scanline: silver left→right, then green right→left
       const p1 = Math.min(1, p / 0.5), p2 = Math.max(0, (p - 0.5) / 0.5);
       scan.style.transform = `translateX(${(easeInOut(p1) * W()).toFixed(1)}px)`;
       scan.style.opacity = p1 < 1 ? "1" : "0";

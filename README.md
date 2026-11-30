@@ -30,14 +30,14 @@ Most ASCII converters stop at "image in, text out." ASCII Studio is built for pe
 
 **Eight ways to draw**
 - Classic, Contrast, Blocks, Braille, Halftone, Line Art, Etching and Custom (your own character ramp, or a phrase that fills the shape).
-- Monochrome themes, original colour or curated palettes (Game Boy, Blueprint, Cyberpunk, Riso…).
+- Monochrome themes, original colour or curated palettes (Game Boy, Blueprint, Cyberpunk, Riso…), over a solid colour or your own backdrop image.
 - Six dithering modes: Floyd–Steinberg, Atkinson, Bayer 4×4/8×8 and Stipple. The ordered and stipple modes stay stable in motion, so 3D turntables don't shimmer.
 - **Raw** mode skips the text and runs the FX on the image itself.
 
 **The FX & ARG rack**
 - **Glitch:** RGB split, slice tear, pixel sort/melt, VHS wobble, scanlines and signal noise, plus five presets and a seeded *Reroll*. It can be animated.
-- **CRT & HUD:** a curved glass screen with bezel and rim light, an RGB aperture grille, phosphor halation, and a full security-camera overlay. The overlay has a camera ID, a REC badge with an `HH:MM:SS:FF` timecode, a status line and a signal meter that drops as the glitch gets heavier. Its colours match your theme automatically, or you can pick your own.
-- **ARG Clue:** hide a message in the red or blue channel, as a near-invisible level lift, or woven into the ASCII text itself. A reveal button shows exactly where it sits.
+- **CRT & HUD:** a curved glass screen with bezel and rim light, an RGB aperture grille, phosphor halation, and a full security-camera overlay. The overlay has a camera ID, a REC badge with an `HH:MM:SS:FF` timecode, a status line and a signal meter that drops as the glitch gets heavier. Its colours match your theme automatically, or you can pick your own. Screen-motion controls add H-sync jitter, a rolling scan bar and phosphor flicker, and they play back identically in every export.
+- **ARG Clue:** encode a message first (Caesar/ROT, Atbash, hex or binary, Morse, A1Z26 or vector Pigpen) and set it in one of five layouts, such as a classified dossier or a tiled watermark, in a mono, stencil, serif or uploaded font. Then hide it: in the red or blue channel, as a near-invisible level lift, woven into the ASCII text, or as an optical illusion that appears when you squint, tilt the screen or view it in colour only. A reveal button shows exactly where it sits.
 
 **Exports**
 - Copy as text, `.txt`, `.html` or `.png`, optionally with a transparent background.
