@@ -1,66 +1,158 @@
-# ASCII Studio
+<div align="center">
 
-**A pocket signal lab for turning anything into text art.**
-Feed it a photo, a video clip, a 3D model or your live webcam, and it comes back as type: ASCII, Braille, halftone or etching. From there you can tear it up with glitch FX, push it through a curved CRT monitor, stamp it with security-camera telemetry and hide a secret message inside the pixels. Then export it as a still, a looping video or a game-ready sprite sheet.
+# ▚ ASCII STUDIO
 
-Everything runs in one HTML file, right in your browser. There's nothing to install, no account and no upload: your images never leave your machine.
+### A pocket signal lab: images, video, 3D and webcam in, glowing type out.
 
-### **▶ [Open ASCII Studio](https://nekkovo.github.io/ascii-studio/)**
+**[▶ Launch the live studio](https://nekkovo.github.io/ascii-studio/)** · runs in your browser · nothing to install
 
-![A CCTV corridor rendered in ASCII on a curved CRT, with REC timecode and signal telemetry](docs/hero.jpg)
+![version](https://img.shields.io/badge/build-R10-22c55e?style=flat-square&labelColor=0b0d10)
+![single file](https://img.shields.io/badge/single%20file-index.html-e8edf5?style=flat-square&labelColor=0b0d10)
+![dependencies](https://img.shields.io/badge/dependencies-0-e8edf5?style=flat-square&labelColor=0b0d10)
+![privacy](https://img.shields.io/badge/uploads-never%20leave%20your%20machine-22c55e?style=flat-square&labelColor=0b0d10)
+
+![ASCII Studio: a CCTV feed rendered as green phosphor ASCII on a curved CRT, with REC timecode, rolling scan bar and the green-on-black control rack](docs/hero.jpg)
+
+</div>
 
 ---
 
-## Why it exists
+ASCII Studio turns photos, video clips, 3D models and your live webcam into text art. You can then glitch it, push it through a curved CRT, stamp it with found-footage telemetry, and **hide encrypted messages inside the pixels**. Export the result as a still, a looping video or a game-ready sprite sheet.
 
-Most ASCII converters stop at "image in, text out." ASCII Studio is built for people who want a mood and a finished asset, for example:
+It's a single HTML file. There's no build step, no account and no upload, and once it has loaded it works offline.
 
-- **Indie game devs:** transparent PNGs and sprite sheets that drop straight into Unity, Godot or Unreal.
-- **ARG and puzzle designers:** hide a clue in one colour channel or inside the text itself, and preview it before you publish.
-- **Artists, musicians and VJs:** glitchy, retro-terminal loops with a CRT glow, exported as MP4.
-- **Anyone who likes the look of old monitors and found footage.**
+<br>
 
-## What it can do
+## ◆ What's new in R10
 
-**Four kinds of input**
-- **Images:** drag in, paste or browse for a PNG, JPG, WebP or GIF.
-- **Video:** MP4, WebM, MOV or OGV, with play, scrub and half-speed controls. There's also a built-in *CCTV Corridor* demo clip.
-- **3D models:** four procedural models, or your own `.obj` / `.stl`. Drag to orbit, scroll to zoom, and choose turntable, multi-angle or tumble motion with studio lighting presets.
-- **Live Cam:** turn your webcam into a live ASCII monitor, with mirror and freeze-frame.
+| | |
+|---|---|
+| **Screen motion** | H-sync jitter, a rolling scan bar and phosphor flicker/drift on the CRT. Videos and sprite sheets play them back identically every time. |
+| **Backdrops** | Put any image behind your art (Cover, Contain or Tile, 10–100% opacity). ASCII glyphs float over it, and Raw renders composite on top of it. |
+| **Custom clue fonts** | Set hidden messages in Mono, Stencil, Serif, or any `.ttf` / `.otf` / `.woff` you upload. |
+| **Box-free isoluminant clue** | The colour-only illusion now has feathered, anti-aliased edges and no visible box. |
+| **New look** | A black, white and silver studio with classic terminal-green signal lights. |
 
-**Eight ways to draw**
-- Classic, Contrast, Blocks, Braille, Halftone, Line Art, Etching and Custom (your own character ramp, or a phrase that fills the shape).
-- Monochrome themes, original colour or curated palettes (Game Boy, Blueprint, Cyberpunk, Riso…), over a solid colour or your own backdrop image.
-- Six dithering modes: Floyd–Steinberg, Atkinson, Bayer 4×4/8×8 and Stipple. The ordered and stipple modes stay stable in motion, so 3D turntables don't shimmer.
-- **Raw** mode skips the text and runs the FX on the image itself.
+<br>
 
-**The FX & ARG rack**
-- **Glitch:** RGB split, slice tear, pixel sort/melt, VHS wobble, scanlines and signal noise, plus five presets and a seeded *Reroll*. It can be animated.
-- **CRT & HUD:** a curved glass screen with bezel and rim light, an RGB aperture grille, phosphor halation, and a full security-camera overlay. The overlay has a camera ID, a REC badge with an `HH:MM:SS:FF` timecode, a status line and a signal meter that drops as the glitch gets heavier. Its colours match your theme automatically, or you can pick your own. Screen-motion controls add H-sync jitter, a rolling scan bar and phosphor flicker, and they play back identically in every export.
-- **ARG Clue:** encode a message first (Caesar/ROT, Atbash, hex or binary, Morse, A1Z26 or vector Pigpen) and set it in one of five layouts, such as a classified dossier or a tiled watermark, in a mono, stencil, serif or uploaded font. Then hide it: in the red or blue channel, as a near-invisible level lift, woven into the ASCII text, or as an optical illusion that appears when you squint, tilt the screen or view it in colour only. A reveal button shows exactly where it sits.
+## ◆ The ARG lab
 
-**Exports**
-- Copy as text, `.txt`, `.html` or `.png`, optionally with a transparent background.
-- Sprite sheets with 8, 12 or 16 frames in 4 or 8 columns, covering a 3D turn, a video clip or glitch frames.
-- `.mp4` / `.webm` video: 3D turntables, video clips, live webcam feeds and animated glitch loops, all with your effects baked in.
+Built for alternate-reality-game and puzzle designers. Each message goes through three stages:
 
-**Your looks, saved**
-- Eight built-in Quick Looks, such as Swiss Editorial, Phosphor CRT, VHS Glitch and Chroma 3D.
-- **+ Save Look** keeps your own looks in the browser, and you can export or import the whole collection as JSON.
+```
+  PLAINTEXT ──▶ CIPHER ──────────────▶ LAYOUT ─────────────▶ STEALTH / ILLUSION
+  "meet at      Caesar·ROT · Atbash     Centered · Stencil      Channel · Levels · ASCII Inject
+   sector 7"    Hex · Binary · Morse    Dossier · Tiled         Squint · Anamorphic Slit
+                A1Z26 · Pigpen          Pigpen vector           Isoluminant colour
+```
 
-| Theme-matched HUD | 3D with chromatic glitch | Raw image + Databend |
+<table>
+<tr>
+<td width="50%"><img src="docs/arg-dossier.jpg" alt="ROT13 clue in a classified-dossier layout, revealed in green over a halftone image"><br><sub><b>Classified Dossier:</b> a ROT13 clue with header, file ID and barcode, shown here with <i>Preview clue</i> on.</sub></td>
+<td width="50%"><img src="docs/arg-pigpen.jpg" alt="Pigpen cipher glyphs drawn as vectors over a halftone image"><br><sub><b>Pigpen Vector:</b> real Pigpen glyphs drawn as vector shapes, not a font.</sub></td>
+</tr>
+</table>
+
+![Left: a sunset with a red/green clue reading MEET AT SECTOR 7. Right: the same frame in greyscale, where the clue disappears](docs/iso-pair.jpg)
+<sub><b>Isoluminant:</b> the clue changes hue but not brightness. In colour it's readable; in greyscale (right) it disappears.</sub>
+
+- **Stealth methods:** a ±6 nudge to one colour channel, a near-invisible level lift, or the clue woven into the ASCII characters themselves. Exported PNGs keep it exact.
+- **Optical illusions:**
+  - **Squint:** looks like static up close and reads as a word when blurred.
+  - **Anamorphic Slit:** a stretched scanline barcode that becomes readable when you tilt the screen almost flat.
+  - **Isoluminant:** colour-only text that vanishes in greyscale.
+- **Copy key** puts a ready-to-paste puzzle note on the clipboard: plaintext, cipher, encoded string and settings.
+
+<br>
+
+## ◆ Everything else
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+**▸ Four inputs**
+- **Image:** drag, paste or browse.
+- **Video:** MP4, WebM or MOV with scrub and half-speed, plus a *CCTV Corridor* demo clip.
+- **3D:** built-in models or your own `.obj` / `.stl`, with orbit, turntable and studio lighting.
+- **Live Cam:** your webcam as a live ASCII monitor, with mirror and freeze.
+
+**▸ Eight ways to draw**
+- Classic, Contrast, Blocks, Braille, Halftone, Line Art, Etching and Custom (your own character ramp or phrase).
+- Mono themes, original colour or curated palettes, over a solid colour or an image backdrop.
+- Five dithering modes. Bayer and Stipple stay stable in motion, so turntables don't shimmer.
+- **Raw** mode skips the glyphs and runs every effect on the image itself.
+
+</td>
+<td width="50%" valign="top">
+
+**▸ The FX rack**
+- **Glitch:** RGB split, slice tear, pixel sort/melt, VHS wobble, scanlines and noise, with five presets and a seeded *Reroll*.
+- **CRT:** curved glass with bezel and rim light, aperture grille, phosphor bloom, and the new screen motion.
+- **HUD:** camera ID, a REC badge with a pulsing LED and an `HH:MM:SS:FF` timecode, a status tag, and a signal meter that drops as the glitch gets heavier. Its colours follow your theme, or you can pick your own.
+
+**▸ Exports**
+- Text, `.txt`, `.html` or `.png`, with an optional transparent background.
+- **Sprite sheets** of 8, 12 or 16 frames (3D turns, video or glitch loops), ready for Unity, Godot or Unreal.
+- **Video** (`.mp4` / `.webm`) with all effects baked in.
+
+**▸ Looks**
+- Eight built-in Quick Looks. Save your own, and export or import the whole collection as JSON.
+
+</td>
+</tr>
+</table>
+
+<br>
+
+## ◆ Gallery
+
+| Phosphor CRT + HUD + screen motion | Raw 3D over an image backdrop | ASCII 3D over the same backdrop |
 |---|---|---|
+| ![Green phosphor CCTV frame on a curved CRT](docs/motion.jpg) | ![Glossy torus knot over a synthwave sunset backdrop](docs/backdrop-3d.jpg) | ![Halftone 3D model in green dots over a synthwave sunset](docs/backdrop-ascii.jpg) |
+| **Theme-matched HUD** | **3D with chromatic glitch** | **Raw image + Databend** |
 | ![Phosphor-green CRT with matching HUD](docs/phosphor-hud.jpg) | ![Torus knot in block characters with RGB split](docs/chroma-3d.jpg) | ![Glitched 3D spheres scene](docs/raw-databend.jpg) |
 
-## Quick start
+<br>
 
-1. Open the [live site](https://nekkovo.github.io/ascii-studio/), or download `index.html` and open it in Chrome, Edge, Firefox or Safari.
-2. Pick **Image**, **Video** or **3D Model** at the top, then try a sample.
-3. Choose a style, try a Quick Look, and turn on **05 // FX & ARG** to start breaking things.
+## ◆ Who it's for
+
+> - 🎮 **Indie game devs:** transparent PNGs and sprite sheets that drop straight into your engine.
+> - 🕵️ **ARG and puzzle designers:** cipher, lay out and hide a clue, then preview it before you publish.
+> - 📼 **Artists, musicians and VJs:** glitchy, retro-terminal loops with real CRT glow.
+> - 🖥️ **Anyone who misses old monitors and found footage.**
+
+<br>
+
+## ◆ Quick start
+
+1. Open the **[live studio](https://nekkovo.github.io/ascii-studio/)**, or download `index.html` and open it in Chrome, Edge, Firefox or Safari.
+2. Pick **Image**, **Video** or **3D Model** at the top and try a sample.
+3. Choose a style or a Quick Look, then turn on **05 // FX & ARG** and start breaking things.
 4. Export from **06 // Export**.
 
-**About Live Cam:** most browsers only allow the webcam on `https://` or `localhost` pages. The live site works out of the box. If you're running the file locally and the camera is blocked, run `python -m http.server` in the folder and open `http://localhost:8000`.
+<details>
+<summary><b>Live Cam won't start when I open the file locally</b></summary>
+<br>
 
-## Credits
+Most browsers only allow the webcam on `https://` or `localhost` pages. The live site works as-is. For a local copy, run `python -m http.server` in the folder and open `http://localhost:8000`.
+</details>
 
-Designed and directed by nekkovo. Built with Claude (implementation) and Gemini (design briefs and review).
+<details>
+<summary><b>Under the hood</b></summary>
+<br>
+
+- Vanilla JavaScript and Canvas 2D in a single file, with no frameworks, CDNs or web fonts.
+- A software 3D rasteriser with studio lighting, used for both ASCII and Raw renders.
+- The post-processing order is Glitch → HUD → CRT (screen motion → barrel → grille → bloom) → ARG. Every effect is resolution-relative, so the preview, 4K PNGs, sprite frames and videos match.
+- Video export uses `MediaRecorder` and captures frame by frame, so clips come out at the length you chose.
+- Saved looks live in `localStorage` and are validated when they're imported.
+</details>
+
+<br>
+
+---
+
+<div align="center">
+<sub>Designed and directed by <b>nekkovo</b> · built with Claude (implementation) and Gemini (design briefs and review)</sub>
+</div>
