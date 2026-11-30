@@ -1,38 +1,65 @@
 # ASCII Studio
 
-Turn images, video and 3D models into ASCII art, glitch them, dress them as CRT/CCTV footage, hide ARG clues in them, and export stills, sprite sheets or looping video. It runs entirely in your browser from one self-contained HTML file, with no install, no server and no tracking.
+**A pocket signal lab for turning anything into text art.**
+Feed it a photo, a video clip, a 3D model or your live webcam, and it comes back as type: ASCII, Braille, halftone or etching. From there you can tear it up with glitch FX, push it through a curved CRT monitor, stamp it with security-camera telemetry and hide a secret message inside the pixels. Then export it as a still, a looping video or a game-ready sprite sheet.
 
-**▶ Try it: https://nekkovo.github.io/ascii-studio/**
+Everything runs in one HTML file, right in your browser. There's nothing to install, no account and no upload: your images never leave your machine.
 
-![Chroma 3D look: torus knot in block characters with RGB split](docs/chroma-3d.jpg)
+### **▶ [Open ASCII Studio](https://nekkovo.github.io/ascii-studio/)**
 
-## Features
+![A CCTV corridor rendered in ASCII on a curved CRT, with REC timecode and signal telemetry](docs/hero.jpg)
 
-- **Images**: drop, paste or browse a PNG, JPG, WebP or GIF.
-- **Video**: load an MP4, WebM, MOV or OGV, or use the built-in CCTV Corridor demo clip. Play/pause, scrub with timecode, and 0.5× / 1× speed.
-- **3D models**: four built-in models, or upload your own `.obj` or `.stl` (ASCII and binary). Drag to orbit, scroll to zoom, and choose turntable, multi-angle or tumble motion with light presets.
-- **8 styles**: Classic, Contrast, Blocks, Braille, Halftone, Line Art, Etching and Custom (your own ramp or a repeating phrase).
-- **Colour**: monochrome themes, original colour, or palettes.
-- **6 dithering modes**: Off, Floyd–Steinberg, Atkinson, Bayer 4×4, Bayer 8×8 and Stipple.
-- **ASCII | Raw**: show the converted art, or the image or shaded model itself.
-- **FX & ARG rack** (three tabs behind one master switch):
-  - **Glitch**: RGB shift, slice tear, pixel sort/melt, VHS wave + scanlines, and signal noise, with 5 presets, a seeded Reroll and an animated mode.
-  - **CRT & HUD**: screen curvature and vignette, phosphor bloom, and editable CCTV corner stamps (camera label, REC ● timecode, error line).
-  - **ARG Clue**: hide a clue in one colour channel, as a near-invisible level lift, or inside the ASCII text itself, with an on-screen reveal preview.
-- **Export**: copy as text, `.txt`, `.html`, `.png` (optionally with a transparent background), sprite sheets (8/12/16 frames, 4 or 8 columns) for game engines, and `.mp4` / `.webm` video (3D turntables, video clips, animated glitch loops).
-- **Quick Looks**: 8 built-in looks plus your own saved looks (+ Save Look), stored in the browser and exportable/importable as JSON.
+---
 
-| Raw + Databend | VHS Tape |
-|---|---|
-| ![Raw image with Databend glitch](docs/raw-databend.jpg) | ![ASCII art with the VHS Tape preset](docs/vhs-tape.jpg) |
+## Why it exists
 
-![Video mode with CRT curvature, bloom and CCTV HUD stamps](docs/crt-hud.jpg)
+Most ASCII converters stop at "image in, text out." ASCII Studio is built for people who want a mood and a finished asset, for example:
 
-## Run it locally
+- **Indie game devs:** transparent PNGs and sprite sheets that drop straight into Unity, Godot or Unreal.
+- **ARG and puzzle designers:** hide a clue in one colour channel or inside the text itself, and preview it before you publish.
+- **Artists, musicians and VJs:** glitchy, retro-terminal loops with a CRT glow, exported as MP4.
+- **Anyone who likes the look of old monitors and found footage.**
 
-Download `index.html` and open it in a modern browser (Chrome, Edge, Firefox or Safari). It works offline and straight from your disk.
+## What it can do
 
-Video export uses the browser's MediaRecorder. It produces MP4 where supported, and WebM otherwise.
+**Four kinds of input**
+- **Images:** drag in, paste or browse for a PNG, JPG, WebP or GIF.
+- **Video:** MP4, WebM, MOV or OGV, with play, scrub and half-speed controls. There's also a built-in *CCTV Corridor* demo clip.
+- **3D models:** four procedural models, or your own `.obj` / `.stl`. Drag to orbit, scroll to zoom, and choose turntable, multi-angle or tumble motion with studio lighting presets.
+- **Live Cam:** turn your webcam into a live ASCII monitor, with mirror and freeze-frame.
+
+**Eight ways to draw**
+- Classic, Contrast, Blocks, Braille, Halftone, Line Art, Etching and Custom (your own character ramp, or a phrase that fills the shape).
+- Monochrome themes, original colour or curated palettes (Game Boy, Blueprint, Cyberpunk, Riso…).
+- Six dithering modes: Floyd–Steinberg, Atkinson, Bayer 4×4/8×8 and Stipple. The ordered and stipple modes stay stable in motion, so 3D turntables don't shimmer.
+- **Raw** mode skips the text and runs the FX on the image itself.
+
+**The FX & ARG rack**
+- **Glitch:** RGB split, slice tear, pixel sort/melt, VHS wobble, scanlines and signal noise, plus five presets and a seeded *Reroll*. It can be animated.
+- **CRT & HUD:** a curved glass screen with bezel and rim light, an RGB aperture grille, phosphor halation, and a full security-camera overlay. The overlay has a camera ID, a REC badge with an `HH:MM:SS:FF` timecode, a status line and a signal meter that drops as the glitch gets heavier. Its colours match your theme automatically, or you can pick your own.
+- **ARG Clue:** hide a message in the red or blue channel, as a near-invisible level lift, or woven into the ASCII text itself. A reveal button shows exactly where it sits.
+
+**Exports**
+- Copy as text, `.txt`, `.html` or `.png`, optionally with a transparent background.
+- Sprite sheets with 8, 12 or 16 frames in 4 or 8 columns, covering a 3D turn, a video clip or glitch frames.
+- `.mp4` / `.webm` video: 3D turntables, video clips, live webcam feeds and animated glitch loops, all with your effects baked in.
+
+**Your looks, saved**
+- Eight built-in Quick Looks, such as Swiss Editorial, Phosphor CRT, VHS Glitch and Chroma 3D.
+- **+ Save Look** keeps your own looks in the browser, and you can export or import the whole collection as JSON.
+
+| Theme-matched HUD | 3D with chromatic glitch | Raw image + Databend |
+|---|---|---|
+| ![Phosphor-green CRT with matching HUD](docs/phosphor-hud.jpg) | ![Torus knot in block characters with RGB split](docs/chroma-3d.jpg) | ![Glitched 3D spheres scene](docs/raw-databend.jpg) |
+
+## Quick start
+
+1. Open the [live site](https://nekkovo.github.io/ascii-studio/), or download `index.html` and open it in Chrome, Edge, Firefox or Safari.
+2. Pick **Image**, **Video** or **3D Model** at the top, then try a sample.
+3. Choose a style, try a Quick Look, and turn on **05 // FX & ARG** to start breaking things.
+4. Export from **06 // Export**.
+
+**About Live Cam:** most browsers only allow the webcam on `https://` or `localhost` pages. The live site works out of the box. If you're running the file locally and the camera is blocked, run `python -m http.server` in the folder and open `http://localhost:8000`.
 
 ## Credits
 

@@ -36,8 +36,6 @@
     --raise-shadow: inset 0 1px 0 var(--bevel), 0 1px 0 var(--deep), 0 3px 8px rgba(0, 0, 0, .28);
     --press-shadow: inset 0 2px 4px rgba(0, 0, 0, .65), inset 0 0 0 1px rgba(0, 0, 0, .35), 0 1px 0 var(--bevel-soft);
     --well-shadow: inset 0 1px 2px rgba(0, 0, 0, .75), inset 0 0 0 1px rgba(0, 0, 0, .35), 0 1px 0 var(--bevel-soft);
-    /* very fine grain, inline SVG so the file stays self-contained */
-    --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.5'/></svg>");
   }
   * { box-sizing: border-box; }
   html, body { height: 100%; margin: 0; }
@@ -57,11 +55,8 @@
   #panel {
     position: relative;
     background:
-      var(--grain),
-      repeating-linear-gradient(180deg, rgba(255,255,255,.014) 0 1px, transparent 1px 3px),     /* horizontal brushing */
       linear-gradient(100deg, rgba(220,232,248,.035) 0%, transparent 35%, rgba(220,232,248,.02) 70%, transparent 100%),
       linear-gradient(180deg, #1f242b 0%, var(--base) 30%, #191d23 100%);
-    background-size: 160px 160px, auto, auto, auto;
     border-right: 1px solid var(--edge);
     box-shadow: inset -1px 0 0 var(--bevel-soft), 8px 0 30px rgba(0,0,0,.35);
     overflow-y: auto; overflow-x: hidden; padding: 0 0 40px; z-index: 2;
@@ -429,10 +424,7 @@
   #intro .sh {
     position: absolute; left: 0; right: 0; height: 50.5%;
     background:
-      var(--grain),
-      repeating-linear-gradient(180deg, rgba(255,255,255,.012) 0 1px, transparent 1px 3px),
       linear-gradient(180deg, #15181d, #0c0e12);
-    background-size: 160px 160px, auto, auto;
     transition: transform 420ms cubic-bezier(0.76, 0, 0.24, 1);
   }
   #intro .sh.top { top: 0; box-shadow: inset 0 -1px 0 rgba(220,232,248,.14); }
@@ -463,7 +455,7 @@
     position: absolute; left: 50%; top: calc(50% + 52px); transform: translateX(-50%); display: flex; gap: 18px; align-items: baseline;
     font: 600 10.5px var(--mono); letter-spacing: .2em; color: var(--label);
   }
-  .icount { font: 600 13px var(--mono); color: var(--text); min-width: 3ch; text-align: right; font-variant-numeric: tabular-nums; }
+  .icount { font: 600 13px var(--mono); color: var(--text); min-width: 3ch; text-align: right; letter-spacing: .08em; font-variant-numeric: tabular-nums; }
   .ihint { position: absolute; left: 50%; bottom: 34px; transform: translateX(-50%); font: 600 10px var(--mono); letter-spacing: .18em; color: var(--faint); text-transform: uppercase; }
   /* boot entrance waits behind the shutter, then plays as it opens */
   body.intro #panel > *, body.intro #frame, body.intro .hud, body.intro .reg { animation-play-state: paused !important; }
@@ -516,10 +508,190 @@
   .vidctl { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 10px 0 6px; }
   .vidname { font: 10.5px var(--mono); color: var(--faint); letter-spacing: .06em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .fxtabs { margin-bottom: 12px; }
+  #liveCam[aria-pressed=true]::before { display: none; }          /* its own live dot replaces the chip LED */
+  #liveCam .dot { width: 6px; height: 6px; }
+  .colors.hudcolors { grid-template-columns: repeat(3, 1fr); margin: 4px 0 10px; }
+  .colors.hudcolors.auto .cpick { opacity: .55; }
+  .colors.hudcolors.auto .cpick:hover { opacity: 1; }
   .fld { display: grid; grid-template-columns: 84px 1fr; align-items: center; gap: 8px; margin-bottom: 8px; }
   .fld > span { font: 10.5px var(--mono); color: var(--faint); letter-spacing: .08em; text-transform: uppercase; }
   .fld input[type=text] { width: 100%; font-family: var(--mono); font-size: 11.5px; }
   .btn.on { color: #fff; background: linear-gradient(180deg, #ff6a33, #e14b12); box-shadow: 0 0 0 1px rgba(255,90,31,.6), 0 0 14px rgba(255,90,31,.35); }
+
+  /* =====================================================================
+     Round 7 — architectural refinement
+     Raised machined metal is reserved for primary actuators (mode switch,
+     style cards, primary CTA, play/record). Everything secondary is a flat
+     matte anodized pill with a hairline edge.
+     ===================================================================== */
+  :root {
+    --graphite: #060709;                     /* optical darkroom stage */
+    --console: #14171c;                      /* satin titanium console */
+    --hair: rgba(255,255,255,.06);
+    --hair-2: rgba(255,255,255,.11);
+    --hair-3: rgba(255,255,255,.17);
+    --matte: rgba(255,255,255,.018);
+    --matte-hi: rgba(255,255,255,.045);
+    --matte-on: rgba(255,255,255,.07);
+  }
+  #panel {
+    background:
+      linear-gradient(100deg, rgba(220,232,248,.028) 0%, transparent 32%, rgba(220,232,248,.014) 68%, transparent 100%),
+      linear-gradient(180deg, #181b21 0%, var(--console) 34%, #121519 100%);
+    background-size: auto;
+    border-right: 1px solid #0a0b0e; box-shadow: inset -1px 0 0 rgba(255,255,255,.035), 10px 0 40px rgba(0,0,0,.45);
+  }
+  .brand { padding: 22px 22px 18px; }
+  .brand .tag { background: transparent; box-shadow: none; border: 1px solid var(--hair-2); border-radius: 999px; padding: 3px 9px; font-variant-numeric: tabular-nums; }
+  .modebar { padding: 0 22px 18px; }
+  .looks { padding: 2px 22px 16px; }
+  .lookbank { padding: 0 22px 12px; }
+  .block { padding: 22px 22px 22px; border-top: 0; box-shadow: none; }
+  .label {
+    margin: 0 0 16px; padding-bottom: 11px; text-shadow: none;
+    border-bottom: 1px solid rgba(255,255,255,.045); box-shadow: 0 1px 0 rgba(0,0,0,.45);   /* razor-thin engraved rule */
+  }
+  .sublabel { text-shadow: none; margin: 18px 0 9px; }
+
+  /* secondary controls: flat matte pills with hairline edges */
+  .chip, .look, .pal, .cpick, .btn:not(.primary):not(.play) {
+    background: var(--matte); border: 1px solid var(--hair); box-shadow: none;
+  }
+  .chip:hover, .look:hover, .pal:hover, .cpick:hover, .btn:not(.primary):not(.play):hover { background: var(--matte-hi); border-color: var(--hair-2); }
+  .chip:active, .look:active, .pal:active, .btn:not(.primary):not(.play):active { transform: translateY(1px); box-shadow: none; background: var(--matte-on); }
+  .chip[aria-pressed=true] { background: var(--matte-on); border-color: var(--hair-3); box-shadow: inset 0 1px 0 rgba(0,0,0,.35); }
+  .pal[aria-pressed=true] { background: var(--matte-on); border-color: rgba(255,90,31,.45); box-shadow: none; }
+  .chip, .look { padding-top: 5px; padding-bottom: 5px; }
+  .chips { gap: 7px; }
+  .looks { gap: 7px; }
+  .look .dots i { box-shadow: 0 0 0 1.5px var(--console); }
+  .btn.on { color: #fff; background: linear-gradient(180deg, #ff6a33, #e14b12); border-color: rgba(255,90,31,.8); box-shadow: 0 0 14px rgba(255,90,31,.3); }
+  .drop { background: rgba(0,0,0,.18); box-shadow: none; border: 1px dashed rgba(133,144,162,.2); }
+  .drop .ico { background: var(--matte-hi); box-shadow: none; border: 1px solid var(--hair); }
+  kbd { background: transparent; box-shadow: none; border: 1px solid var(--hair-2); }
+  input[type=text], .fld input[type=text] { background: rgba(0,0,0,.22); box-shadow: none; border: 1px solid var(--hair); }
+  input[type=text]:focus { border-color: rgba(255,90,31,.55); }
+  .rack { background-color: rgba(0,0,0,.16); box-shadow: none; border: 1px solid var(--hair); }
+  .seg.sm { background: rgba(0,0,0,.22); box-shadow: inset 0 0 0 1px var(--hair); }
+  .seg.sm .ind { background: rgba(255,255,255,.075); box-shadow: inset 0 0 0 1px var(--hair-2); }
+  .tr { background: rgba(0,0,0,.3); box-shadow: inset 0 0 0 1px var(--hair); }
+
+  /* tabular numerics everywhere a number changes */
+  .sl .v, #zoomVal, .hud .stat, .icount, .fxseed, #vidTc, .prog .pct, .brand .tag { font-variant-numeric: tabular-nums; }
+
+  /* precision faders: 2px channel, 12px machined cap with a centre tick */
+  .sl { margin-bottom: 14px; }
+  .sl .h { margin-bottom: 4px; }
+  .sl .v { background: transparent; box-shadow: none; border: 1px solid var(--hair); padding: 0 6px; }
+  .sl.live .v { color: #fff; border-color: rgba(255,90,31,.55); box-shadow: 0 0 10px rgba(255,90,31,.22); }
+  input[type=range] {
+    height: 2px; margin: 10px 0; border-radius: 1px;
+    background: linear-gradient(90deg, #aeb8c6 0, #d7dee7 var(--p), #262b33 var(--p));
+    box-shadow: 0 1px 0 rgba(0,0,0,.55);
+  }
+  input[type=range]::-webkit-slider-thumb {
+    width: 12px; height: 12px;
+    background:
+      linear-gradient(90deg, transparent calc(50% - .5px), rgba(20,24,30,.75) calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px)) center / 1px 6px no-repeat,
+      radial-gradient(circle at 38% 32%, #ffffff 0%, #e6ebf1 30%, #b9c3cf 72%, #8a95a5 100%);
+    box-shadow: 0 0 0 1px rgba(0,0,0,.6), 0 1px 3px rgba(0,0,0,.6);
+  }
+  input[type=range]::-moz-range-thumb {
+    width: 12px; height: 12px;
+    background:
+      linear-gradient(90deg, transparent calc(50% - .5px), rgba(20,24,30,.75) calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px)) center / 1px 6px no-repeat,
+      radial-gradient(circle at 38% 32%, #ffffff 0%, #e6ebf1 30%, #b9c3cf 72%, #8a95a5 100%);
+    box-shadow: 0 0 0 1px rgba(0,0,0,.6), 0 1px 3px rgba(0,0,0,.6);
+  }
+  input[type=range]:hover::-webkit-slider-thumb, input[type=range]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 1px rgba(0,0,0,.6), 0 1px 3px rgba(0,0,0,.6), 0 0 0 4px rgba(220,232,248,.07); }
+  input[type=range]:hover::-moz-range-thumb, input[type=range]:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 1px rgba(0,0,0,.6), 0 1px 3px rgba(0,0,0,.6), 0 0 0 4px rgba(220,232,248,.07); }
+  input[type=range]:active::-webkit-slider-thumb { transform: scale(1.08); box-shadow: 0 0 0 1px rgba(0,0,0,.6), 0 0 0 4px rgba(255,90,31,.2), 0 0 12px rgba(255,90,31,.45); }
+  input[type=range]:active::-moz-range-thumb { transform: scale(1.08); box-shadow: 0 0 0 1px rgba(0,0,0,.6), 0 0 0 4px rgba(255,90,31,.2), 0 0 12px rgba(255,90,31,.45); }
+
+  /* stage: optical darkroom / calibration bench */
+  #stage { background: var(--graphite); }
+  #stage::before {
+    background:
+      repeating-linear-gradient(90deg, rgba(133,144,162,.32) 0 1px, transparent 1px 100px) left top / 100% 7px no-repeat,
+      repeating-linear-gradient(90deg, rgba(133,144,162,.14) 0 1px, transparent 1px 10px) left top / 100% 3px no-repeat;
+  }
+  #stage::after {
+    background:
+      repeating-linear-gradient(180deg, rgba(133,144,162,.32) 0 1px, transparent 1px 100px) left top / 7px 100% no-repeat,
+      repeating-linear-gradient(180deg, rgba(133,144,162,.14) 0 1px, transparent 1px 10px) left top / 3px 100% no-repeat;
+  }
+  #viewport {
+    background:
+      radial-gradient(80% 75% at 50% 52%, transparent 40%, rgba(2,3,4,.85) 100%),
+      linear-gradient(rgba(133,144,162,.05), rgba(133,144,162,.05)) 50% 0 / 1px 100% no-repeat,     /* hairline crosshair */
+      linear-gradient(rgba(133,144,162,.05), rgba(133,144,162,.05)) 0 50% / 100% 1px no-repeat,
+      var(--graphite);
+    background-attachment: local;
+  }
+  .reg { width: 14px; height: 14px; border-color: #5f6979; }
+  #art { box-shadow: 0 0 0 1px rgba(255,255,255,.045), 0 40px 90px rgba(0,0,0,.7); }
+
+  /* slim architectural HUD (~36 px), whisper-quiet frosted glass */
+  .hud {
+    top: 16px; height: 36px; gap: 6px; padding: 0 5px; border-radius: 10px;
+    background: rgba(18,21,26,.72); border: 1px solid var(--hair);
+    box-shadow: 0 12px 34px rgba(0,0,0,.45);
+    backdrop-filter: blur(16px) saturate(115%); -webkit-backdrop-filter: blur(16px) saturate(115%);
+  }
+  .hud .stat { background: transparent; box-shadow: none; padding: 0 8px 0 6px; height: 26px; }
+  .hud .sep { height: 16px; background: var(--hair-2); box-shadow: none; }
+  .hud .pill { padding: 0 8px 0 6px; height: 26px; }
+  .hud .seg.sm { padding: 2px; border-radius: 7px; }
+  .hud .seg.sm .ind { top: 2px; bottom: 2px; border-radius: 5px; }
+  .hud .seg.sm button { padding: 3px 10px; }
+  #toast { background: rgba(18,21,26,.9); border: 1px solid var(--hair-2); box-shadow: 0 12px 34px rgba(0,0,0,.5); backdrop-filter: blur(12px); }
+  #dropOverlay div { background: rgba(18,21,26,.92); box-shadow: 0 0 0 1px rgba(255,90,31,.4); border: 0; }
+
+  /* ============ opening landing sequence (~2.45 s, 3 beats) ============ */
+  #intro .sh {
+    background:
+      linear-gradient(100deg, rgba(220,232,248,.03) 0%, transparent 40%, rgba(220,232,248,.015) 75%, transparent 100%),
+      linear-gradient(180deg, #121419, #0a0b0e);
+    background-size: auto;
+    transition: transform 560ms cubic-bezier(0.76, 0, 0.24, 1);
+  }
+  #intro .sh.top { box-shadow: inset 0 -1px 0 rgba(220,232,248,.12); }
+  .cross { background: rgba(133,144,162,.12); }
+  .iret {
+    position: absolute; left: 50%; top: 50%; width: min(64vmin, 580px); aspect-ratio: 1; pointer-events: none;
+    transform: translate(-50%, -50%) scale(.85); opacity: 0;
+    transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1), opacity 420ms ease;
+  }
+  .iret svg { width: 100%; height: 100%; overflow: visible; }
+  #intro.b1 .iret { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+  .ireg { width: 20px; height: 20px; border-color: rgba(176,186,200,.7); opacity: 0; transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms ease, border-color 140ms; }
+  .ireg.a { transform: translate(-44px, -44px); } .ireg.b { transform: translate(44px, -44px); }
+  .ireg.c { transform: translate(-44px, 44px); }  .ireg.d { transform: translate(44px, 44px); }
+  #intro.b1 .ireg { transform: none; opacity: 1; }
+  #intro.ready .ireg { border-color: var(--signal); }
+  .iword {
+    background: rgba(9,10,13,.82); padding: 18px 26px; overflow: hidden;
+    clip-path: inset(0 100% 0 0); transition: clip-path 640ms cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  #intro.b2 .iword { clip-path: inset(0 0 0 0); }
+  .igleam {
+    position: absolute; inset: 0; pointer-events: none; transform: translateX(-120%);
+    background: linear-gradient(105deg, transparent 35%, rgba(240,245,252,.5) 50%, transparent 65%);
+    mix-blend-mode: screen;
+  }
+  #intro.gleam .igleam { transform: translateX(120%); transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .iscan { opacity: 0; }
+  #intro.b2 .iscan { opacity: 1; }
+  .iscan.s2 {
+    width: 1px; background: linear-gradient(180deg, transparent, rgba(255,90,31,.25) 25%, var(--signal) 50%, rgba(255,90,31,.25) 75%, transparent);
+    box-shadow: 0 0 8px rgba(255,90,31,.55); opacity: 0;
+  }
+  .imeta { top: calc(50% + 56px); gap: 14px; align-items: center; }
+  .iphase { min-width: 15ch; text-align: left; white-space: pre; }
+  .iled { width: 6px; height: 6px; border-radius: 50%; background: #2c323b; box-shadow: inset 0 1px 1px rgba(0,0,0,.6); }
+  #intro.ready .iled { background: var(--signal); box-shadow: 0 0 10px rgba(255,90,31,.95); animation: ledFlash 140ms ease-out; }
+  #intro.ready .iphase, #intro.ready .icount { color: var(--text); }
+  @keyframes ledFlash { 0% { transform: scale(1.8); } 100% { transform: none; } }
 
   @media (max-width: 900px) {
     body { grid-template-columns: 1fr; grid-template-rows: auto 78vh; overflow: auto; height: auto; }
@@ -538,10 +710,11 @@
   <div class="sh top"></div><div class="sh bot"></div>
   <div class="ix">
     <div class="cross h"></div><div class="cross v"></div>
+    <div class="iret" id="introRet"></div>
     <span class="ireg a"></span><span class="ireg b"></span><span class="ireg c"></span><span class="ireg d"></span>
-    <div class="iscan" id="introScan"></div>
-    <div class="iword" id="introWord">ASCII // STUDIO</div>
-    <div class="imeta"><span>CALIBRATING</span><span class="icount" id="introCount">00</span></div>
+    <div class="iscan" id="introScan"></div><div class="iscan s2" id="introScan2"></div>
+    <div class="iword"><span id="introWord">ASCII // STUDIO</span><i class="igleam"></i></div>
+    <div class="imeta"><span class="iled"></span><span class="icount" id="introCount">00</span><span class="iphase" id="introPhase">// OPTICS INIT</span></div>
     <div class="ihint">Click or Esc to skip</div>
   </div>
 </div>
@@ -553,7 +726,7 @@
       <div class="word" id="word">ASCII STUDIO</div>
       <div class="sub">Images, video &amp; 3D models, drawn in type</div>
     </div>
-    <span class="tag">R6</span>
+    <span class="tag">R8</span>
   </div>
 
   <div class="modebar">
@@ -587,15 +760,16 @@
     </div>
 
     <div id="paneVideo" class="pane hidden">
-      <div class="chips"><button class="chip" id="demoClip">CCTV Corridor · demo</button></div>
+      <div class="chips"><button class="chip" id="demoClip">CCTV Corridor · demo</button><button class="chip" id="liveCam" title="Use your webcam as a live source"><span class="dot" id="liveCamDot"></span><span id="liveCamLbl">Live Cam</span></button></div>
+      <label class="sw-row hidden" id="camMirrorRow" style="margin-top:6px">Mirror<input id="camMirror" type="checkbox" checked><span class="tr"></span></label>
       <div class="vidname" id="vidName"></div>
       <div class="vidctl">
         <button class="btn play sheen" id="vidPlay" style="width:100%"><span class="dot" id="vidDot"></span><span id="vidPlayLbl">Play</span></button>
       </div>
-      <div class="sl"><div class="h"><span>Scrub</span><span class="v" id="vidTc">00:00.0 / 00:06.0</span></div>
+      <div class="sl" id="vidScrubRow"><div class="h"><span id="vidScrubLbl">Scrub</span><span class="v" id="vidTc">00:00.0 / 00:06.0</span></div>
         <input id="vidPos" type="range" min="0" max="1000" step="1" value="0" aria-label="Scrub timeline"></div>
-      <div class="sublabel" style="margin-top:4px">Playback speed</div>
-      <div class="seg sm" id="vSpeedSeg"><span class="ind"></span><button data-v="0.5">0.5×</button><button data-v="1">1×</button></div>
+      <div id="vidSpeedRow"><div class="sublabel" style="margin-top:4px">Playback speed</div>
+      <div class="seg sm" id="vSpeedSeg"><span class="ind"></span><button data-v="0.5">0.5×</button><button data-v="1">1×</button></div></div>
     </div>
 
     <div id="pane3d" class="pane hidden">
@@ -726,13 +900,21 @@
         <div class="rack">
           <div class="sl"><div class="h"><span>Curvature &amp; vignette</span><span class="v" id="crtCurveVal"></span></div><input id="crtCurve" type="range" min="0" max="100" step="1"></div>
           <div class="sl"><div class="h"><span>Phosphor bloom</span><span class="v" id="crtBloomVal"></span></div><input id="crtBloom" type="range" min="0" max="100" step="1"></div>
+          <div class="sl"><div class="h"><span>Aperture grille</span><span class="v" id="crtMaskVal"></span></div><input id="crtMask" type="range" min="0" max="100" step="1"></div>
         </div>
         <label class="sw-row" style="margin-top:8px">Diegetic overlay<input id="hudOn" type="checkbox"><span class="tr"></span></label>
         <div id="hudFields" class="hidden" style="margin-top:8px">
           <div class="fld"><span>Top-left</span><input id="hudTl" type="text" spellcheck="false" autocomplete="off" maxlength="40"></div>
           <div class="fld"><span>Top-right</span><input id="hudTr" type="text" spellcheck="false" autocomplete="off" maxlength="16"></div>
           <div class="fld"><span>Bottom-left</span><input id="hudBl" type="text" spellcheck="false" autocomplete="off" maxlength="48"></div>
-          <div class="note">Top-right adds a pulsing ● and a running timecode. Stamps render into the stage, .png, sprite sheets and video.</div>
+          <div class="sublabel" style="margin-top:12px">HUD colour</div>
+          <label class="sw-row">Auto (match theme)<input id="hudAuto" type="checkbox" checked><span class="tr"></span></label>
+          <div class="colors hudcolors" id="hudColorRow">
+            <label class="cpick" title="Brackets, ticks and telemetry text"><input id="hudInk" type="color" value="#e8edf5">Ink</label>
+            <label class="cpick" title="Status square, warning tag and meter alerts"><input id="hudAccent" type="color" value="#ff5a1f">Accent</label>
+            <label class="cpick" title="REC badge and LED"><input id="hudRec" type="color" value="#ff3b30">REC</label>
+          </div>
+          <div class="note">Top-right is the REC badge: a pulsing LED and an HH:MM:SS:FF timecode follow your text. The bottom-right signal meter drops as the Glitch rack hits harder. Everything renders into the stage, .png, sprite sheets and video.</div>
         </div>
       </div>
       <div id="fxTabArg" class="hidden">
@@ -896,8 +1078,8 @@ const state = {
   render: "ascii",
   glitch: { enabled: false, animate: false, seed: 1, rgb: 0, angle: 0, tear: 0, sort: 0, vhs: 0, scan: 0, noise: 0 },
   // Round 6
-  vSpeed: 1, fxTab: "glitch",
-  crt: { curve: 0, bloom: 0, hud: false, tl: "CAM_03 // BAD_SECTOR", tr: "REC", bl: "ERR://SECTOR_04F CORRUPTED" },
+  vSpeed: 1, fxTab: "glitch", camMirror: true,
+  crt: { curve: 0, bloom: 0, mask: 0, hud: false, hudAuto: true, hudInk: "#e8edf5", hudAccent: "#ff5a1f", hudRec: "#ff3b30", tl: "CAM_03 // BAD_SECTOR", tr: "REC", bl: "ERR://SECTOR_04F CORRUPTED" },
   arg: { enabled: false, text: "THE KEY IS UNDER SECTOR 7", method: "channel", channel: "b", delta: 6, lift: 5, reveal: false },
   transparent: false, sheetFrames: 16, sheetCols: 4
 };
@@ -2117,7 +2299,7 @@ const VIDEO_EXT = /\.(mp4|webm|mov|ogv|ogg|m4v)$/i;
 const VIDEO_MAX_DIM = 720;
 const DEMO_DUR = 6;
 function isVideoFile(f) { return !!f && ((f.type && f.type.startsWith("video/")) || (!f.type && VIDEO_EXT.test(f.name || "")) || VIDEO_EXT.test(f.name || "")); }
-const vid = { kind: null, el: null, url: null, name: "", duration: DEMO_DUR, t: 0, playing: false, canvas: null, lastDrawn: -1, lastOrig: 0 };
+const vid = { kind: null, el: null, url: null, stream: null, camT0: 0, name: "", duration: DEMO_DUR, t: 0, playing: false, canvas: null, lastDrawn: -1, lastOrig: 0 };
 
 function drawDemoFrame(x, w, h, t) {
   // CCTV corridor: a slow dolly down a lit corridor toward a figure in a bright doorway,
@@ -2164,17 +2346,22 @@ function drawDemoFrame(x, w, h, t) {
   x.globalCompositeOperation = "lighter"; x.fillStyle = beam; x.fillRect(0, 0, w, h); x.globalCompositeOperation = "source-over";
 }
 function useDemoClip() {
+  stopCam();
   if (vid.el) { vid.el.pause(); vid.el.removeAttribute("src"); vid.el.load(); if (vid.url) URL.revokeObjectURL(vid.url); }
   vid.kind = "demo"; vid.el = null; vid.url = null; vid.name = "CCTV Corridor"; vid.duration = DEMO_DUR; vid.t = 0;
   vid.canvas = makeCanvas(960, 540);
   videoFrameToSource();
 }
-function videoTime() { return vid.kind === "file" ? vid.el.currentTime : vid.t; }
+function videoTime() { return vid.kind === "file" ? vid.el.currentTime : vid.kind === "cam" ? (performance.now() - vid.camT0) / 1000 : vid.t; }
 function videoFrameToSource() {
   if (!vid.kind) return;
   const c = vid.canvas, x = c.getContext("2d");
   if (vid.kind === "demo") drawDemoFrame(x, c.width, c.height, vid.t);
-  else { x.fillStyle = "#000"; x.fillRect(0, 0, c.width, c.height); x.drawImage(vid.el, 0, 0, c.width, c.height); }
+  else {
+    x.save(); x.fillStyle = "#000"; x.fillRect(0, 0, c.width, c.height);
+    if (vid.kind === "cam" && state.camMirror) { x.translate(c.width, 0); x.scale(-1, 1); }
+    x.drawImage(vid.el, 0, 0, c.width, c.height); x.restore();
+  }
   vid.lastDrawn = videoTime();
   if (state.mode !== "video") return;
   source = { canvas: c, w: c.width, h: c.height, id: ++sourceCounter };
@@ -2182,6 +2369,7 @@ function videoFrameToSource() {
   if (state.compare && performance.now() - vid.lastOrig > 250) { vid.lastOrig = performance.now(); $("original").src = c.toDataURL("image/jpeg", 0.85); }
 }
 async function seekVideo(t) {
+  if (vid.kind === "cam") { videoFrameToSource(); return; }                // a live feed has no timeline
   t = Math.max(0, Math.min(vid.duration, t));
   if (vid.kind === "demo") { vid.t = t % DEMO_DUR; videoFrameToSource(); return; }
   if (vid.kind !== "file") return;
@@ -2207,6 +2395,7 @@ function advanceVideo(dt) {
   if (!vid.playing) return;
   if (vid.kind === "demo") { vid.t = (vid.t + dt * state.vSpeed) % DEMO_DUR; videoFrameToSource(); updateVideoUi(); }
   else if (vid.kind === "file" && vid.el.currentTime !== vid.lastDrawn) { videoFrameToSource(); updateVideoUi(); }
+  else if (vid.kind === "cam" && vid.el.readyState >= 2) { videoFrameToSource(); updateVideoUi(); }
 }
 function fmtTc(s) {
   s = Math.max(0, s || 0);
@@ -2215,13 +2404,19 @@ function fmtTc(s) {
 }
 function updateVideoUi() {
   if (!$("vidTc")) return;
-  const t = vid.kind ? videoTime() : 0, d = vid.duration || 1;
-  $("vidTc").textContent = `${fmtTc(t)} / ${fmtTc(d)}`;
-  if (!scrubbing) { $("vidPos").value = Math.round((t / d) * 1000); paintRange($("vidPos")); }
-  $("vidPlayLbl").textContent = vid.playing ? "Pause" : "Play";
+  const t = vid.kind ? videoTime() : 0, d = vid.duration || 1, cam = vid.kind === "cam";
+  $("vidTc").textContent = cam ? (vid.playing ? `LIVE ${fmtTc(t)}` : "FROZEN") : `${fmtTc(t)} / ${fmtTc(d)}`;
+  $("vidScrubLbl").textContent = cam ? "Live feed" : "Scrub";
+  $("vidPos").classList.toggle("hidden", cam);
+  $("vidSpeedRow").classList.toggle("hidden", cam);
+  $("camMirrorRow").classList.toggle("hidden", !cam);
+  if (!scrubbing && !cam) { $("vidPos").value = Math.round((t / d) * 1000); paintRange($("vidPos")); }
+  $("vidPlayLbl").textContent = cam ? (vid.playing ? "Freeze frame" : "Resume live") : vid.playing ? "Pause" : "Play";
   $("vidDot").className = "dot" + (vid.playing ? " live" : "");
-  $("vidName").textContent = vid.kind === "file" ? vid.name : "";
+  $("vidName").textContent = vid.kind === "file" || cam ? vid.name : "";
   $("demoClip").setAttribute("aria-pressed", String(vid.kind === "demo"));
+  $("liveCam").setAttribute("aria-pressed", String(cam));
+  $("liveCamDot").className = "dot" + (cam && vid.playing ? " rec" : "");
   if (state.mode === "video") $("hudDot").className = "dot" + (recording ? " rec" : vid.playing ? " live" : "");
 }
 let scrubbing = false;
@@ -2238,6 +2433,7 @@ async function loadVideoFile(f) {
     toast("This browser can't decode that video. Try MP4 (H.264) or WebM.");
     return;
   }
+  stopCam();
   if (vid.el) { vid.el.pause(); if (vid.url) URL.revokeObjectURL(vid.url); }
   const s = Math.min(1, VIDEO_MAX_DIM / Math.max(v.videoWidth, v.videoHeight));
   vid.kind = "file"; vid.el = v; vid.url = url; vid.name = f.name || "video";
@@ -2250,11 +2446,67 @@ async function loadVideoFile(f) {
 }
 
 /* =====================================================================
+   Live Cam: a webcam MediaStream feeding the same Video pipeline.
+   ===================================================================== */
+function stopCam() {
+  if (vid.stream) { vid.stream.getTracks().forEach((t) => t.stop()); vid.stream = null; }
+  if (vid.kind === "cam") {
+    if (vid.el) { vid.el.pause(); vid.el.srcObject = null; }
+    vid.el = null; vid.kind = null; vid.playing = false;
+  }
+}
+function camErrorMessage(e) {
+  const n = (e && e.name) || "";
+  if (!window.isSecureContext) return "Live Cam needs a secure page (https:// or localhost). Open the GitHub Pages version or serve the file locally.";
+  if (n === "NotAllowedError" || n === "PermissionDeniedError") return "Camera access was blocked. Allow the camera in the address bar's site settings, then try Live Cam again.";
+  if (n === "NotFoundError" || n === "DevicesNotFoundError" || n === "OverconstrainedError") return "No camera was found. Connect a webcam and try again.";
+  if (n === "NotReadableError" || n === "TrackStartError") return "The camera is busy in another app. Close that app and try again.";
+  if (n === "SecurityError") return "This page isn't allowed to use the camera (it may be embedded or opened from file://). Try the https:// version.";
+  return "Couldn't start the camera" + (e && e.message ? `: ${e.message}` : ".");
+}
+async function startCam() {
+  if (recording) return;
+  if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function") { toast(camErrorMessage({ name: "SecurityError" })); return; }
+  $("liveCam").disabled = true; $("liveCamLbl").textContent = "Starting…";
+  let stream;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
+  } catch (e) {
+    $("liveCam").disabled = false; $("liveCamLbl").textContent = "Live Cam";
+    toast(camErrorMessage(e)); return;
+  }
+  const v = document.createElement("video");
+  v.muted = true; v.playsInline = true; v.autoplay = true; v.srcObject = stream;
+  try {
+    await new Promise((res, rej) => { v.onloadedmetadata = res; v.onerror = () => rej(new Error("stream")); setTimeout(() => rej(new Error("The camera didn't start in time")), 10000); });
+    await v.play();
+  } catch (e) {
+    stream.getTracks().forEach((t) => t.stop());
+    $("liveCam").disabled = false; $("liveCamLbl").textContent = "Live Cam";
+    toast(camErrorMessage(e)); return;
+  }
+  // release whatever was playing before
+  stopCam();
+  if (vid.kind === "file" && vid.el) { vid.el.pause(); if (vid.url) URL.revokeObjectURL(vid.url); }
+  const s = Math.min(1, VIDEO_MAX_DIM / Math.max(v.videoWidth || 1280, v.videoHeight || 720));
+  vid.kind = "cam"; vid.el = v; vid.url = null; vid.stream = stream; vid.name = (stream.getVideoTracks()[0] || {}).label || "Camera";
+  vid.duration = 0; vid.camT0 = performance.now();
+  vid.canvas = makeCanvas(Math.max(2, Math.round((v.videoWidth || 1280) * s)), Math.max(2, Math.round((v.videoHeight || 720) * s)));
+  for (const t of stream.getVideoTracks()) t.addEventListener("ended", () => { if (vid.stream === stream) { stopCam(); toast("The camera disconnected"); if (state.mode === "video") { useDemoClip(); setVideoPlaying(!reduceMotion); syncUi(); } } });
+  $("liveCam").disabled = false; $("liveCamLbl").textContent = "Live Cam";
+  if (state.mode !== "video") setMode("video");
+  else { videoFrameToSource(); setVideoPlaying(true); syncUi(); }
+  if (typeof frameLock === "function") frameLock();
+  toast(`Live Cam · ${v.videoWidth}×${v.videoHeight}`);
+}
+window.addEventListener("pagehide", stopCam);
+
+/* =====================================================================
    Post chain (05 // FX & ARG). Order: Glitch → CRT → HUD stamps → ARG clue.
    The same chain runs on the stage, .png, sprite sheets and video frames.
    The master switch (state.glitch.enabled) bypasses all of it.
    ===================================================================== */
-function crtActive() { const c = state.crt; return state.glitch.enabled && (c.curve > 0 || c.bloom > 0); }
+function crtActive() { const c = state.crt; return state.glitch.enabled && (c.curve > 0 || c.bloom > 0 || c.mask > 0); }
 function hudActive() { return state.glitch.enabled && state.crt.hud; }
 function argActive() { return state.glitch.enabled && state.arg.enabled && state.arg.text.trim().length > 0; }
 function argCanvasActive() { return argActive() && state.arg.method !== "inject"; }
@@ -2268,12 +2520,19 @@ function liveClock() {
 /* o: { clock, reveal, art, transparent } */
 function applyPost(canvas, t, o = {}) {
   if (glitchActive()) applyGlitch(canvas, glitchParams(t));
+  if (hudActive()) drawHud(canvas, o.clock || 0, o);              // telemetry sits under the glass, so it curves and glows with it
   if (crtActive()) applyCrt(canvas, !!o.transparent);
-  if (hudActive()) drawHud(canvas, o.clock || 0);
   if (argCanvasActive()) applyArg(canvas, !!o.reveal);
   else if (o.reveal && o.art && argInjectActive()) revealInject(canvas, o.art);
 }
 
+if (!CanvasRenderingContext2D.prototype.roundRect) {           // older Safari / Firefox
+  CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
+    r = Math.max(0, Math.min(+r || 0, w / 2, h / 2));
+    this.moveTo(x + r, y); this.arcTo(x + w, y, x + w, y + h, r); this.arcTo(x + w, y + h, x, y + h, r);
+    this.arcTo(x, y + h, x, y, r); this.arcTo(x, y, x + w, y, r); this.closePath(); return this;
+  };
+}
 const LITTLE_ENDIAN = new Uint8Array(new Uint32Array([1]).buffer)[0] === 1;
 const barrelCache = { key: "", map: null };
 function barrelMap(W, H, k) {
@@ -2293,65 +2552,208 @@ function barrelMap(W, H, k) {
 }
 function applyCrt(canvas, transparent) {
   const W = canvas.width, H = canvas.height, ctx = canvas.getContext("2d", { willReadFrequently: true });
-  const c = state.crt;
-  if (c.curve > 0) {
-    const k = c.curve / 100, map = barrelMap(W, H, k * 0.24);
+  const c = state.crt, k = c.curve / 100, m = Math.min(W, H);
+  // 1) barrel warp (cached remap)
+  if (k > 0) {
+    const map = barrelMap(W, H, k * 0.2);
     const src = ctx.getImageData(0, 0, W, H), s32 = new Uint32Array(src.data.buffer);
     const out = new ImageData(W, H), o32 = new Uint32Array(out.data.buffer);
     const fill = transparent ? 0 : (LITTLE_ENDIAN ? 0xFF060708 : 0x080706FF) >>> 0;
-    for (let i = 0, n = W * H; i < n; i++) { const m = map[i]; o32[i] = m < 0 ? fill : s32[m]; }
+    for (let i = 0, n = W * H; i < n; i++) { const q = map[i]; o32[i] = q < 0 ? fill : s32[q]; }
     ctx.putImageData(out, 0, 0);
-    ctx.save(); ctx.globalCompositeOperation = "source-atop";          // darken only what is drawn (keeps alpha)
-    const g = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.28, W / 2, H / 2, Math.hypot(W, H) / 2);
-    g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, `rgba(0,0,0,${(0.9 * k).toFixed(3)})`);
-    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.restore();
   }
+  // 2) phosphor aperture grille: vertical RGB triads sized to the canvas, so 720p and 4K look alike
+  if (c.mask > 0) {
+    const s = 0.42 * c.mask / 100, sw = Math.max(1, Math.round(m / 360));
+    const fr = new Float32Array(W), fg = new Float32Array(W), fb = new Float32Array(W), lift = 1 + s * 0.55;
+    for (let x = 0; x < W; x++) {
+      const t = Math.floor(x / sw) % 3, gap = (x % (sw * 3)) === sw * 3 - 1 && sw > 1 ? 0.82 : 1;
+      fr[x] = (t === 0 ? 1 : 1 - s) * lift * gap; fg[x] = (t === 1 ? 1 : 1 - s) * lift * gap; fb[x] = (t === 2 ? 1 : 1 - s) * lift * gap;
+    }
+    const img = ctx.getImageData(0, 0, W, H), d = img.data;
+    for (let y = 0, o = 0; y < H; y++) for (let x = 0; x < W; x++, o += 4) { d[o] *= fr[x]; d[o + 1] *= fg[x]; d[o + 2] *= fb[x]; }
+    ctx.putImageData(img, 0, 0);
+  }
+  // 3) halation: only highlights bleed into the glass (threshold before the blur), so detail stays crisp
   if (c.bloom > 0) {
     const b = c.bloom / 100;
-    // cheap, portable blur: shrink twice with smoothing, then scale back up and add
     const s1 = makeCanvas(Math.max(1, Math.ceil(W / 6)), Math.max(1, Math.ceil(H / 6)));
     const s2 = makeCanvas(Math.max(1, Math.ceil(W / 18)), Math.max(1, Math.ceil(H / 18)));
-    const x1 = s1.getContext("2d"), x2 = s2.getContext("2d");
+    const x1 = s1.getContext("2d", { willReadFrequently: true }), x2 = s2.getContext("2d");
     x1.imageSmoothingQuality = x2.imageSmoothingQuality = "high";
     x1.drawImage(canvas, 0, 0, s1.width, s1.height);
+    const hi = x1.getImageData(0, 0, s1.width, s1.height), hd = hi.data;
+    for (let o = 0; o < hd.length; o += 4) {
+      const l = (0.299 * hd[o] + 0.587 * hd[o + 1] + 0.114 * hd[o + 2]) / 255, g = l < 0.32 ? 0 : (l - 0.32) / 0.68;
+      hd[o] *= g; hd[o + 1] *= g; hd[o + 2] *= g; hd[o + 3] *= g;
+    }
+    x1.putImageData(hi, 0, 0);
     x2.drawImage(s1, 0, 0, s2.width, s2.height);
     ctx.save(); ctx.globalCompositeOperation = "lighter"; ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
-    ctx.globalAlpha = 0.55 * b; ctx.drawImage(s1, 0, 0, W, H);
-    ctx.globalAlpha = 0.75 * b; ctx.drawImage(s2, 0, 0, W, H);
+    ctx.globalAlpha = 0.7 * b; ctx.drawImage(s1, 0, 0, W, H);
+    ctx.globalAlpha = 0.9 * b; ctx.drawImage(s2, 0, 0, W, H);
     ctx.restore();
   }
-}
-function fmtStamp(s) {
-  s = Math.max(0, Math.floor(s || 0));
-  const p = (n) => String(n).padStart(2, "0");
-  return `${p(Math.floor(s / 3600))}:${p(Math.floor(s / 60) % 60)}:${p(s % 60)}`;
-}
-function drawHud(canvas, clock) {
-  const W = canvas.width, H = canvas.height, ctx = canvas.getContext("2d");
-  const c = state.crt, fp = Math.max(9, Math.round(Math.min(H * 0.036, W * 0.022)));
-  const inset = Math.round(Math.min(W, H) * (0.045 + 0.05 * c.curve / 100));
+  if (k <= 0) return;
+  // 4) curved CRT glass: rounded bezel mask, inner shadow, rim highlight and a faint reflection
+  const inset = Math.round(m * (0.006 + 0.022 * k)), r = m * (0.03 + 0.09 * k);
+  const gx = inset, gy = inset, gw = W - inset * 2, gh = H - inset * 2;
+  const glass = () => { ctx.beginPath(); ctx.roundRect(gx, gy, gw, gh, r); };
   ctx.save();
-  ctx.font = `600 ${fp}px ${FONT}`; ctx.textBaseline = "alphabetic";
-  ctx.shadowColor = "rgba(0,0,0,.85)"; ctx.shadowBlur = fp * 0.35;
-  // corner brackets
-  const L = fp * 1.6;
-  ctx.strokeStyle = "rgba(232,237,245,.75)"; ctx.lineWidth = Math.max(1, fp / 9);
-  ctx.beginPath();
-  for (const [x, y, dx, dy] of [[inset, inset, 1, 1], [W - inset, inset, -1, 1], [inset, H - inset, 1, -1], [W - inset, H - inset, -1, -1]]) {
-    ctx.moveTo(x, y + dy * L); ctx.lineTo(x, y); ctx.lineTo(x + dx * L, y);
+  glass(); ctx.clip();
+  const vg = ctx.createRadialGradient(W / 2, H / 2, m * 0.3, W / 2, H / 2, Math.hypot(W, H) / 2);
+  vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, `rgba(0,0,0,${(0.78 * k).toFixed(3)})`);
+  ctx.globalCompositeOperation = "source-atop"; ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);   // vignette (keeps alpha)
+  const steps = 6, sw = m * 0.012 * (0.5 + k);                                                  // inner shadow at the glass edge
+  for (let i = 0; i < steps; i++) {
+    ctx.lineWidth = sw * (steps - i) / steps * 2; ctx.strokeStyle = `rgba(0,0,0,${(0.12 * k).toFixed(3)})`;
+    glass(); ctx.stroke();
   }
-  ctx.stroke();
-  const pad = fp * 0.8, top = inset + pad + fp * 0.8, bottom = H - inset - pad;
-  ctx.fillStyle = "#e8edf5";
-  if (c.tl) ctx.fillText(c.tl, inset + pad, top);
-  // top-right: label ● HH:MM:SS (dot pulses at 1 Hz)
-  const stamp = fmtStamp(clock), pre = (c.tr ? c.tr + " " : "");
-  const wPre = ctx.measureText(pre).width, wStamp = ctx.measureText(" " + stamp).width, dotR = fp * 0.32;
-  let x = W - inset - pad - wPre - dotR * 2 - wStamp;
-  ctx.fillText(pre, x, top); x += wPre;
-  if ((clock % 1 + 1) % 1 < 0.6) { ctx.fillStyle = "#ff3b30"; ctx.beginPath(); ctx.arc(x + dotR, top - fp * 0.34, dotR, 0, Math.PI * 2); ctx.fill(); }
-  ctx.fillStyle = "#e8edf5"; ctx.fillText(" " + stamp, x + dotR * 2, top);
-  if (c.bl) { ctx.fillStyle = "#ff5a1f"; ctx.fillText(c.bl, inset + pad, bottom); }
+  const sheen = ctx.createLinearGradient(gx, gy, gx + gw * 0.55, gy + gh * 0.6);               // reflection on the glass
+  sheen.addColorStop(0, `rgba(235,242,255,${(0.07 * k).toFixed(3)})`); sheen.addColorStop(0.45, "rgba(235,242,255,0)");
+  ctx.fillStyle = sheen; ctx.fillRect(gx, gy, gw, gh);
+  ctx.restore();
+  ctx.save();                                                                                     // bezel outside the glass
+  ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.roundRect(gx, gy, gw, gh, r);
+  if (transparent) { ctx.globalCompositeOperation = "destination-out"; ctx.fillStyle = "#000"; }
+  else {
+    const bz = ctx.createLinearGradient(0, 0, 0, H);
+    bz.addColorStop(0, "#0d0f12"); bz.addColorStop(1, "#050607"); ctx.fillStyle = bz;
+  }
+  ctx.fill("evenodd");
+  ctx.restore();
+  ctx.save();                                                                                     // rim highlight: light from top-left
+  const rim = ctx.createLinearGradient(gx, gy, gx + gw, gy + gh);
+  rim.addColorStop(0, "rgba(235,242,255,.34)"); rim.addColorStop(0.35, "rgba(235,242,255,.06)");
+  rim.addColorStop(0.7, "rgba(235,242,255,.03)"); rim.addColorStop(1, "rgba(235,242,255,.14)");
+  ctx.lineWidth = Math.max(1, m * 0.0022); ctx.strokeStyle = rim;
+  ctx.beginPath(); ctx.roundRect(gx + ctx.lineWidth / 2, gy + ctx.lineWidth / 2, gw - ctx.lineWidth, gh - ctx.lineWidth, r); ctx.stroke();
+  ctx.restore();
+}
+/* 0..1: how hard the glitch rack is hitting the signal (drives the HUD meter) */
+function glitchLevel(t) {
+  if (!glitchActive()) return 0;
+  const g = state.glitch;
+  let v = (g.rgb + g.tear + g.sort + g.vhs + g.noise + g.scan * 0.5) / 260;
+  if (glitchAnimating()) v *= 0.8 + 0.35 * Math.abs(Math.sin(t * 5.3) * Math.cos(t * 2.1));
+  return Math.min(1, v);
+}
+function fmtStamp(s, fps) {
+  s = Math.max(0, s || 0); fps = fps || 30;
+  const whole = Math.floor(s + 1e-6), ff = Math.min(fps - 1, Math.floor((s - whole) * fps + 1e-6));
+  const p = (n) => String(n).padStart(2, "0");
+  return `${p(Math.floor(whole / 3600))}:${p(Math.floor(whole / 60) % 60)}:${p(whole % 60)}:${p(ff)}`;
+}
+/* HUD colours: either derived from the current theme (Auto) or the user's Ink / Accent / REC picks. */
+function rgbaHex(hex, a) { const [r, g, b] = hexToRgb(hex); return `rgba(${r},${g},${b},${a})`; }
+function hexSat(hex) { const [r, g, b] = hexToRgb(hex), mx = Math.max(r, g, b), mn = Math.min(r, g, b); return mx === 0 ? 0 : (mx - mn) / mx; }
+function contrastRatio(a, b) { const la = relLum(a), lb = relLum(b); return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05); }
+function autoHudColors() {
+  const cx = colorContext(), bg = cx.bg, light = relLum(bg) > 0.4;
+  let ink, accent, rec;
+  if (cx.mode === "mono") ink = cx.fg;
+  else if (cx.mode === "palette") ink = cx.inks.reduce((a, b) => (contrastRatio(b, bg) > contrastRatio(a, bg) ? b : a));
+  else ink = light ? "#14171c" : "#e8edf5";
+  if (cx.mode === "palette") {
+    const cands = cx.inks.filter((x) => x !== ink && contrastRatio(x, bg) > 1.6).sort((a, b) => hexSat(b) - hexSat(a));
+    accent = cands[0] || mixHex(ink, light ? "#000000" : "#ffffff", 0.35);
+  } else if (hexSat(ink) > 0.35) accent = mixHex(ink, light ? "#000000" : "#ffffff", 0.4);   // phosphor / amber: same hue, brighter
+  else accent = light ? "#d2400b" : "#ff5a1f";                                                // neutral themes keep signal orange
+  rec = cx.mode === "palette" || hexSat(ink) > 0.35 ? accent : light ? "#cc1f17" : "#ff3b30";
+  return { ink, accent, rec, bg };
+}
+function hudColors() {
+  const c = state.crt;
+  const base = c.hudAuto ? autoHudColors()
+    : { ink: c.hudInk, accent: c.hudAccent, rec: c.hudRec, bg: relLum(c.hudInk) > 0.4 ? "#080a0e" : "#eef1f5" };
+  const { ink, accent, rec, bg } = base, light = relLum(bg) > 0.4;
+  return {
+    base, ink: rgbaHex(ink, 0.92), dim: rgbaHex(ink, 0.38), faint: rgbaHex(ink, 0.14), cross: rgbaHex(ink, 0.18),
+    glass: rgbaHex(bg, light ? 0.62 : 0.55), edge: rgbaHex(ink, 0.14),
+    accent, accentText: mixHex(accent, light ? "#000000" : "#ffffff", 0.22), onAccent: relLum(accent) > 0.45 ? "#0c0e12" : "#ffffff",
+    rec: rgbaHex(rec, 0.92), recOn: rec, recOff: rgbaHex(rec, 0.22), recGlow: rgbaHex(rec, 0.9), recText: relLum(rec) > 0.45 ? "#0c0e12" : "#ffffff",
+  };
+}
+/* Broadcast / security-terminal telemetry, laid out on a unit grid u = 1% of the short side,
+   so the preview, a 4K .png, sprite frames and 720p/1080p video all match. */
+function drawHud(canvas, clock, o = {}) {
+  const W = canvas.width, H = canvas.height, ctx = canvas.getContext("2d");
+  const c = state.crt, u = Math.min(W, H) / 100, fps = o.fps || state.vFps;
+  const S = Math.round(Math.min(W, H) * (0.055 + 0.1 * c.curve / 100));           // safe area grows with curvature
+  const fp = Math.max(8, Math.round(2.9 * u)), small = Math.max(7, Math.round(2.05 * u)), hair = Math.max(1, Math.round(u * 0.14));
+  const P = hudColors(), INK = P.ink, DIM = P.dim, GLASS = P.glass, EDGE = P.edge;
+  ctx.save();
+  ctx.textBaseline = "middle"; ctx.lineCap = "butt";
+  const line = (x1, y1, x2, y2, col, w) => { ctx.strokeStyle = col; ctx.lineWidth = w || hair; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); };
+  const tag = (x, y, w, h) => { ctx.fillStyle = GLASS; ctx.beginPath(); ctx.roundRect(x, y, w, h, h * 0.22); ctx.fill(); ctx.strokeStyle = EDGE; ctx.lineWidth = hair; ctx.stroke(); };
+  // safe-area L-brackets with coordinate ticks
+  const L = 5 * u, tk = 0.9 * u;
+  for (const [x, y, dx, dy] of [[S, S, 1, 1], [W - S, S, -1, 1], [S, H - S, 1, -1], [W - S, H - S, -1, -1]]) {
+    line(x, y, x + dx * L, y, INK, hair * 1.4); line(x, y, x, y + dy * L, INK, hair * 1.4);
+    for (let i = 1; i <= 3; i++) { line(x + dx * i * L / 4, y, x + dx * i * L / 4, y + dy * tk * (i === 2 ? 1 : 0.6), DIM); line(x, y + dy * i * L / 4, x + dx * tk * (i === 2 ? 1 : 0.6), y + dy * i * L / 4, DIM); }
+  }
+  // outer safe frame: fine ticks every 10% between the brackets
+  for (let i = 1; i < 10; i++) {
+    const x = S + (W - 2 * S) * i / 10, y = S + (H - 2 * S) * i / 10, len = i === 5 ? 1.2 * u : 0.6 * u;
+    line(x, S - len / 2, x, S + len / 2, DIM); line(x, H - S - len / 2, x, H - S + len / 2, DIM);
+    line(S - len / 2, y, S + len / 2, y, DIM); line(W - S - len / 2, y, W - S + len / 2, y, DIM);
+  }
+  // centre micro-crosshair at ~0.18 opacity
+  const cx = W / 2, cy = H / 2, arm = 1.8 * u, gap = 0.6 * u, CH = P.cross;
+  line(cx - arm, cy, cx - gap, cy, CH); line(cx + gap, cy, cx + arm, cy, CH); line(cx, cy - arm, cx, cy - gap, CH); line(cx, cy + gap, cx, cy + arm, CH);
+  const th = fp * 1.75, pad = fp * 0.6, top = S + 1.6 * u, bot = H - S - 1.6 * u - th;
+  // top-left telemetry tag: status square + camera ID
+  ctx.font = `600 ${fp}px ${FONT}`;
+  if (c.tl) {
+    const w = ctx.measureText(c.tl).width + pad * 3 + fp * 0.55;
+    tag(S + 1.6 * u, top, w, th);
+    ctx.fillStyle = P.accent; ctx.fillRect(S + 1.6 * u + pad, top + th / 2 - fp * 0.27, fp * 0.55, fp * 0.55);
+    ctx.fillStyle = INK; ctx.fillText(c.tl, S + 1.6 * u + pad * 2 + fp * 0.55, top + th / 2 + 0.5);
+  }
+  // top-right timecode block: REC badge + pulsing LED + HH:MM:SS:FF
+  const tc = fmtStamp(clock, fps), recTxt = (c.tr || "REC").toUpperCase();
+  ctx.font = `700 ${small}px ${FONT}`;
+  const bw = ctx.measureText(recTxt).width + small * 1.2;
+  ctx.font = `600 ${fp}px ${FONT}`;
+  const tcw = ctx.measureText(tc).width, led = fp * 0.32;
+  const blockW = pad + bw + pad + led * 2 + pad + tcw + pad, bx = W - S - 1.6 * u - blockW;
+  tag(bx, top, blockW, th);
+  ctx.fillStyle = P.rec; ctx.beginPath(); ctx.roundRect(bx + pad, top + th * 0.2, bw, th * 0.6, th * 0.12); ctx.fill();
+  ctx.font = `700 ${small}px ${FONT}`; ctx.fillStyle = P.recText; ctx.textAlign = "center"; ctx.fillText(recTxt, bx + pad + bw / 2, top + th / 2 + 0.5); ctx.textAlign = "left";
+  const on = ((clock % 1) + 1) % 1 < 0.55, lx = bx + pad + bw + pad + led;
+  ctx.fillStyle = on ? P.recOn : P.recOff;
+  if (on) { ctx.shadowColor = P.recGlow; ctx.shadowBlur = led * 2.2; }
+  ctx.beginPath(); ctx.arc(lx, top + th / 2, led, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0;
+  ctx.font = `600 ${fp}px ${FONT}`; ctx.fillStyle = INK; ctx.fillText(tc, lx + led + pad, top + th / 2 + 0.5);
+  // bottom-left status tag: orange bar + warning triangle + message
+  if (c.bl) {
+    const tri = fp * 0.8, w = ctx.measureText(c.bl).width + pad * 3 + tri + u * 0.5;
+    const x = S + 1.6 * u;
+    tag(x, bot, w, th);
+    ctx.fillStyle = P.accent; ctx.fillRect(x, bot + th * 0.18, Math.max(2, u * 0.4), th * 0.64);
+    const tx = x + pad + u * 0.5, ty = bot + th / 2;
+    ctx.beginPath(); ctx.moveTo(tx + tri / 2, ty - tri * 0.46); ctx.lineTo(tx + tri, ty + tri * 0.42); ctx.lineTo(tx, ty + tri * 0.42); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = P.onAccent; ctx.font = `800 ${Math.round(tri * 0.62)}px ${FONT}`; ctx.textAlign = "center"; ctx.fillText("!", tx + tri / 2, ty + tri * 0.08); ctx.textAlign = "left";
+    ctx.font = `600 ${fp}px ${FONT}`; ctx.fillStyle = P.accentText; ctx.fillText(c.bl, tx + tri + pad, ty + 0.5);
+  }
+  // bottom-right signal meter: 5 bars + channel / level readout, reacting to the glitch rack
+  const lvl = glitchLevel(clock), wob = 0.5 + 0.5 * Math.sin(clock * 3.7);
+  const integrity = Math.max(0, Math.min(1, 1 - lvl * 0.85 - (lvl > 0 ? 0.08 * wob : 0)));
+  const lit = Math.max(1, Math.round(integrity * 5)), db = -(3 + lvl * 30 + (lvl > 0 ? 2 * wob : 0));
+  const ch = (c.tl.match(/\d+/) || ["03"])[0].padStart(2, "0").slice(-2);
+  const l1 = `CH-${ch} // ${fps * 2}Hz`, l2 = `SIG ${db.toFixed(0)}dB`;
+  ctx.font = `600 ${small}px ${FONT}`;
+  const txtW = Math.max(ctx.measureText(l1).width, ctx.measureText(l2).width), barW = u * 0.55, barGap = u * 0.32, barsW = 5 * barW + 4 * barGap;
+  const mw = pad + barsW + pad * 1.2 + txtW + pad, mx = W - S - 1.6 * u - mw;
+  tag(mx, bot, mw, th);
+  const warn = lit <= 2, base = bot + th * 0.78;
+  for (let i = 0; i < 5; i++) {
+    const h = th * (0.22 + 0.11 * i), x = mx + pad + i * (barW + barGap);
+    ctx.fillStyle = i < lit ? (warn ? P.accent : INK) : P.faint;
+    ctx.fillRect(x, base - h, barW, h);
+  }
+  ctx.fillStyle = DIM; ctx.fillText(l1, mx + pad + barsW + pad * 1.2, bot + th * 0.32);
+  ctx.fillStyle = warn ? P.accentText : INK; ctx.fillText(l2, mx + pad + barsW + pad * 1.2, bot + th * 0.72);
   ctx.restore();
 }
 
@@ -2444,6 +2846,7 @@ async function exportSheet() {
     for (let k = 0; k < N; k++) {
       let clock = (k / N) * state.vDur;
       if (mode === "3d") renderScene((k / N) * Math.PI * 2, motion);
+      else if (mode === "video" && vid.kind === "cam") { clock = k * 0.08; if (k) await sleep(80); if (wasPlaying) videoFrameToSource(); }
       else if (mode === "video") { clock = (k / N) * vid.duration; await seekVideo(clock); }
       if (state.render === "raw") paintRaw(frame, fw, fh, true, transparent);
       else {
@@ -2457,7 +2860,7 @@ async function exportSheet() {
     }
   } finally {
     recording = null; setBusy(false);
-    if (mode === "video") { await seekVideo(keepT); setVideoPlaying(wasPlaying); }
+    if (mode === "video") { if (vid.kind !== "cam") await seekVideo(keepT); setVideoPlaying(wasPlaying); }
     requestRender();
   }
   sheet.toBlob((b) => b ? download(`ascii-sheet-${N}f-${C}x${R}.png`, b) : toast("Sprite sheet export failed"), "image/png");
@@ -2508,7 +2911,11 @@ function sanitizeBank(list) {
     for (const grp of ["glitch", "crt", "arg"]) {
       if (!L.set[grp] || typeof L.set[grp] !== "object") continue;
       set[grp] = {};
-      for (const [k, v] of Object.entries(L.set[grp])) if (k in state[grp] && typeof v === typeof state[grp][k]) set[grp][k] = v;
+      for (const [k, v] of Object.entries(L.set[grp])) {
+        if (!(k in state[grp]) || typeof v !== typeof state[grp][k]) continue;
+        if (grp === "crt" && /^hud(Ink|Accent|Rec)$/.test(k) && !isHex(v)) continue;
+        set[grp][k] = v;
+      }
     }
     out.push({ name: L.name.slice(0, 40), dots: (Array.isArray(L.dots) ? L.dots.filter(isHex) : []).slice(0, 3), set });
   }
@@ -2590,7 +2997,7 @@ function loop(ts) {
   if (state.mode === "3d" && state.playing && !drag.active && state.speed > 0) { anim.t += dt * speedRad(); dirty = true; baseDirty = true; }
   if (state.mode === "video") advanceVideo(dt);
   if (glitchAnimating() && glitchActive()) { glitchClock.t += dt; dirty = true; }
-  if (hudActive() && !reduceMotion) { const k = Math.floor(ts / 250); if (k !== hudTick) { hudTick = k; dirty = true; } }
+  if (hudActive() && !reduceMotion) { const k = Math.floor(ts / 100); if (k !== hudTick) { hudTick = k; dirty = true; } }
   if (dirty) { dirty = false; render(); }
 }
 
@@ -2745,7 +3152,8 @@ async function recordVideo() {
   const is3d = state.mode === "3d", isVid = state.mode === "video" && !!vid.kind, raw = state.render === "raw", fx = postActive();
   const wasPlaying = vid.playing, keepT = isVid ? videoTime() : 0;
   if (isVid) setVideoPlaying(false);
-  const clipT = (i) => (((i / fps) * state.vSpeed) % vid.duration);
+  const isCam = isVid && vid.kind === "cam";
+  const clipT = (i) => (isCam ? i / fps : ((i / fps) * state.vSpeed) % vid.duration);
   const motion = state.vMotion === "loop" ? (state.motion === "tumble" ? "tumble" : "turntable") : "orbit";
   const frameBase = makeCanvas(W, H), fctx = frameBase.getContext("2d");
   const rawTmp = makeCanvas(1, 1);
@@ -2767,10 +3175,11 @@ async function recordVideo() {
   };
   const paint = async (i) => {
     if (is3d) { renderScene((i / N) * Math.PI * 2, motion); paintBase(); }
+    else if (isCam) { if (wasPlaying) videoFrameToSource(); paintBase(); }   // live: grab the current camera frame (or keep the frozen one)
     else if (isVid) { await seekVideo(clipT(i)); paintBase(); }
     else if (i === 0) paintBase();                // 2D base is static; only the glitch moves
     octx.drawImage(frameBase, 0, 0);
-    if (fx) applyPost(out, i / fps, { clock: isVid ? clipT(i) : i / fps });
+    if (fx) applyPost(out, i / fps, { clock: isVid ? clipT(i) : i / fps, fps });
     if (i % 3 === 0) {                            // keep the stage alive while recording
       const a = $("art"), ac = a.getContext("2d"), k = Math.min(a.width / W, a.height / H);
       ac.fillStyle = "#000"; ac.fillRect(0, 0, a.width, a.height);
@@ -2815,12 +3224,12 @@ async function recordVideo() {
   const cancelled = recording.cancel;
   recording = null;
   setRecordingUi(false);
-  if (isVid) { await seekVideo(keepT); setVideoPlaying(wasPlaying); }
+  if (isVid) { if (!isCam) await seekVideo(keepT); setVideoPlaying(wasPlaying); }
   requestRender();
   if (cancelled) { toast("Recording cancelled"); return; }
   const blob = new Blob(chunks, { type: mime || "video/webm" });
   download(is3d ? `ascii-3d-${state.vMotion}-${state.vDur}s-${H}p.${ext}`
-           : isVid ? `ascii-video-${state.vDur}s-${H}p.${ext}` : `ascii-2d-glitch-${state.vDur}s-${H}p.${ext}`, blob);
+           : isCam ? `ascii-livecam-${state.vDur}s-${H}p.${ext}` : isVid ? `ascii-video-${state.vDur}s-${H}p.${ext}` : `ascii-2d-glitch-${state.vDur}s-${H}p.${ext}`, blob);
   toast(late > N * 0.05 && !canPause
     ? `Saved ${ext.toUpperCase()} · this device rendered some frames slower than real time; for smoother motion try 720p or a smaller width`
     : `Saved ${ext.toUpperCase()} video · ${(blob.size / 1e6).toFixed(1)} MB` + (late > N * 0.05 ? " · slow frames were rendered with the recorder paused, so the clip length holds" : ""));
@@ -2957,8 +3366,12 @@ function syncUi() {
   setPressed("fxTabSeg", state.fxTab);
   for (const [t, id] of [["glitch", "fxTabGlitch"], ["crt", "fxTabCrt"], ["arg", "fxTabArg"]]) $(id).classList.toggle("hidden", state.fxTab !== t);
   const c = state.crt, a = state.arg;
-  for (const [id, k] of [["crtCurve", "curve"], ["crtBloom", "bloom"]]) { $(id).value = c[k]; paintRange($(id)); $(id + "Val").textContent = c[k]; }
+  for (const [id, k] of [["crtCurve", "curve"], ["crtBloom", "bloom"], ["crtMask", "mask"]]) { $(id).value = c[k]; paintRange($(id)); $(id + "Val").textContent = c[k]; }
   $("hudOn").checked = c.hud; $("hudFields").classList.toggle("hidden", !c.hud);
+  $("hudAuto").checked = c.hudAuto; $("hudColorRow").classList.toggle("auto", c.hudAuto);
+  { const shown = c.hudAuto ? autoHudColors() : { ink: c.hudInk, accent: c.hudAccent, rec: c.hudRec };
+    $("hudInk").value = shown.ink; $("hudAccent").value = shown.accent; $("hudRec").value = shown.rec; }
+  $("camMirror").checked = state.camMirror;
   for (const [id, k] of [["hudTl", "tl"], ["hudTr", "tr"], ["hudBl", "bl"]]) if (document.activeElement !== $(id)) $(id).value = c[k];
   $("argOn").checked = a.enabled; $("argFields").classList.toggle("hidden", !a.enabled);
   if (document.activeElement !== $("argText")) $("argText").value = a.text;
@@ -3002,7 +3415,7 @@ function el(tag, cls, text) {
 }
 function setMode(mode) {
   if (recording) return;
-  if (state.mode === "video" && mode !== "video") setVideoPlaying(false);
+  if (state.mode === "video" && mode !== "video") { setVideoPlaying(false); stopCam(); }
   state.mode = mode;
   if (mode === "2d") { source = image2d; sampleCache.clear(); $("original").src = image2d.canvas.toDataURL("image/png"); }
   if (mode === "video") { if (!vid.kind) useDemoClip(); else videoFrameToSource(); setVideoPlaying(!reduceMotion); }
@@ -3019,7 +3432,7 @@ function applyLook(look) {
   const g = state.glitch;
   Object.assign(g, { enabled: !!look.fx || state.arg.enabled, animate: !!look.animate, rgb: 0, angle: 0, tear: 0, sort: 0, vhs: 0, scan: 0, noise: 0 },
                 look.fx ? GLITCH_PRESETS[look.fx] : {});
-  Object.assign(state.crt, { curve: 0, bloom: 0, hud: false });     // stamp texts are kept
+  Object.assign(state.crt, { curve: 0, bloom: 0, mask: 0, hud: false });     // stamp texts are kept
   syncUi(); requestRender(); toast(look.name);
 }
 
@@ -3208,6 +3621,8 @@ function init() {
     useDemoClip(); if (state.mode !== "video") setMode("video"); else { setVideoPlaying(!reduceMotion); syncUi(); }
     if (typeof frameLock === "function") frameLock();
   });
+  $("liveCam").addEventListener("click", () => { if (vid.kind === "cam") { if (state.mode !== "video") setMode("video"); return; } startCam(); });
+  $("camMirror").addEventListener("change", (e) => { state.camMirror = e.target.checked; if (vid.kind === "cam") { videoFrameToSource(); requestRender(); } });
   $("vidPlay").addEventListener("click", () => { setVideoPlaying(!vid.playing); syncUi(); });
   $("vidPos").addEventListener("input", async (e) => {
     scrubbing = true; setVideoPlaying(false);
@@ -3222,8 +3637,20 @@ function init() {
   // 05 // FX & ARG tabs
   const postDirty = () => { dirty = true; };
   $("fxTabSeg").addEventListener("click", (e) => { const b = e.target.closest("button[data-v]"); if (b) { state.fxTab = b.dataset.v; syncUi(); } });
-  for (const [id, k] of [["crtCurve", "curve"], ["crtBloom", "bloom"]]) $(id).addEventListener("input", (e) => { state.crt[k] = +e.target.value; syncUi(); postDirty(); });
+  for (const [id, k] of [["crtCurve", "curve"], ["crtBloom", "bloom"], ["crtMask", "mask"]]) $(id).addEventListener("input", (e) => { state.crt[k] = +e.target.value; syncUi(); postDirty(); });
   $("hudOn").addEventListener("change", (e) => { state.crt.hud = e.target.checked; syncUi(); postDirty(); });
+  $("hudAuto").addEventListener("change", (e) => {
+    const c = state.crt;
+    if (!e.target.checked) { const a = autoHudColors(); Object.assign(c, { hudInk: a.ink, hudAccent: a.accent, hudRec: a.rec }); }  // start from what you see
+    c.hudAuto = e.target.checked; syncUi(); postDirty();
+  });
+  for (const [id, k] of [["hudInk", "hudInk"], ["hudAccent", "hudAccent"], ["hudRec", "hudRec"]]) {
+    $(id).addEventListener("input", (e) => {
+      const c = state.crt;
+      if (c.hudAuto) { const a = autoHudColors(); Object.assign(c, { hudInk: a.ink, hudAccent: a.accent, hudRec: a.rec, hudAuto: false }); }
+      c[k] = e.target.value; syncUi(); postDirty();
+    });
+  }
   for (const [id, k] of [["hudTl", "tl"], ["hudTr", "tr"], ["hudBl", "bl"]]) $(id).addEventListener("input", (e) => { state.crt[k] = e.target.value; postDirty(); });
   $("argOn").addEventListener("change", (e) => { state.arg.enabled = e.target.checked; if (!e.target.checked) state.arg.reveal = false; syncUi(); requestRender(); });
   $("argText").addEventListener("input", (e) => { state.arg.text = e.target.value; requestRender(); });
@@ -3298,37 +3725,87 @@ function setBusy(on) { document.body.classList.toggle("busy", !!on || !!recordin
 /* Opening intro: counter 00→100 on an eased curve, wordmark decode and a
    calibration scanline, then the shutter splits and hands off to the boot
    entrance. Click or Esc skips; reduced motion skips it entirely. */
+/* Opening landing sequence (~2.45 s), three beats:
+   1  0.00–0.50  optical reticle rings + degree ticks expand, corner brackets glide in and lock
+   2  0.35–1.75  eased counter 00→100 with telemetry phases, wordmark clip + scramble-decode,
+                 specular gleam, two-pass calibration scanline
+   3  1.75–2.45  100 // READY lock beat (~140 ms, orange LED flash), 560 ms curtain split
+   Click or Esc jumps straight to the split; reduced motion skips the whole sequence. */
+const INTRO = { b2: 350, countMs: 1400, hold: 140 };
+const INTRO_PHASES = ["// OPTICS INIT", "// PHOSPHOR SYNC", "// BUFFER READY"];
+function reticleSvg() {
+  const ns = "http://www.w3.org/2000/svg", svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", "-100 -100 200 200");
+  const add = (tag, attrs) => { const n = document.createElementNS(ns, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); svg.appendChild(n); return n; };
+  for (const [r, o] of [[36, .2], [62, .16], [86, .24]]) add("circle", { r, fill: "none", stroke: `rgba(176,186,200,${o})`, "stroke-width": .35 });
+  for (let a = 0; a < 360; a += 5) {
+    const major = a % 30 === 0, r0 = major ? 81 : 83.5, t = (a * Math.PI) / 180;
+    add("line", { x1: (r0 * Math.cos(t)).toFixed(2), y1: (r0 * Math.sin(t)).toFixed(2), x2: (86 * Math.cos(t)).toFixed(2), y2: (86 * Math.sin(t)).toFixed(2),
+                  stroke: major ? "rgba(220,232,248,.5)" : "rgba(176,186,200,.28)", "stroke-width": major ? .45 : .3 });
+  }
+  for (const a of [0, 90, 180, 270]) {                       // orange index marks on the inner ring
+    const t = (a * Math.PI) / 180;
+    add("line", { x1: 33 * Math.cos(t), y1: 33 * Math.sin(t), x2: 39 * Math.cos(t), y2: 39 * Math.sin(t), stroke: "rgba(255,90,31,.8)", "stroke-width": .6 });
+  }
+  return svg;
+}
 function runIntro() {
   const intro = $("intro"), body = document.body;
   let done = false, raf = 0;
+  const timers = [];
+  const at = (ms, fn) => timers.push(setTimeout(fn, ms));
   const handoff = () => {
-    body.classList.remove("intro");                           // boot cascade starts as the shutter opens
+    body.classList.remove("intro");                           // boot cascade starts as the curtains part
     decodeText($("word"), "ASCII STUDIO", 320);
     setTimeout(() => body.classList.remove("booting"), 1100);
   };
   const finish = () => {
     if (done) return; done = true;
-    cancelAnimationFrame(raf);
+    cancelAnimationFrame(raf); timers.forEach(clearTimeout);
     $("introCount").textContent = "100";
-    intro.classList.add("open");
+    intro.classList.add("b1", "b2", "open");
     handoff();
     const remove = () => intro.remove();
-    intro.addEventListener("transitionend", remove, { once: true });
-    setTimeout(remove, 600);                                  // fallback if transitionend never fires
+    intro.addEventListener("transitionend", (e) => { if (e.target.classList.contains("sh")) remove(); }, { once: false });
+    setTimeout(remove, 760);                                  // fallback if transitionend never fires
     window.removeEventListener("keydown", onKey);
   };
   const onKey = (e) => { if (e.key === "Escape") finish(); };
   if (reduceMotion) { intro.remove(); body.classList.remove("intro", "booting"); $("word").textContent = "ASCII STUDIO"; return; }
   intro.addEventListener("click", finish);
   window.addEventListener("keydown", onKey);
-  decodeText($("introWord"), "ASCII // STUDIO", 640, METAL_GLYPHS);
-  const COUNT_MS = 760, t0 = performance.now(), scan = $("introScan");
-  const ease = (t) => 1 - Math.pow(1 - t, 3);                 // ease-out cubic
+  $("introRet").appendChild(reticleSvg());
+  $("introWord").textContent = "";
+  const t0 = performance.now(), scan = $("introScan"), scan2 = $("introScan2"), W = () => window.innerWidth;
+  requestAnimationFrame(() => intro.classList.add("b1"));                         // beat 1
+  at(INTRO.b2, () => {                                                            // beat 2
+    intro.classList.add("b2");
+    decodeText($("introWord"), "ASCII // STUDIO", 900, METAL_GLYPHS);
+  });
+  at(INTRO.b2 + 980, () => intro.classList.add("gleam"));
+  const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  let phase = -1;
   const tick = (now) => {
-    const p = Math.min(1, (now - t0) / COUNT_MS), e = ease(p);
-    $("introCount").textContent = String(Math.round(e * 100)).padStart(2, "0");
-    scan.style.transform = `translateX(${(p * window.innerWidth).toFixed(1)}px)`;
-    if (p < 1) raf = requestAnimationFrame(tick); else setTimeout(finish, 60);
+    const el = now - t0 - INTRO.b2;
+    if (el >= 0) {
+      const p = Math.min(1, el / INTRO.countMs), e = easeInOut(p);
+      $("introCount").textContent = String(Math.round(e * 100)).padStart(2, "0");
+      const ph = Math.min(2, Math.floor(p * 3));
+      if (ph !== phase) { phase = ph; decodeText($("introPhase"), INTRO_PHASES[ph], 160); }
+      // two-pass scanline: silver left→right, then signal-orange right→left
+      const p1 = Math.min(1, p / 0.5), p2 = Math.max(0, (p - 0.5) / 0.5);
+      scan.style.transform = `translateX(${(easeInOut(p1) * W()).toFixed(1)}px)`;
+      scan.style.opacity = p1 < 1 ? "1" : "0";
+      scan2.style.opacity = p > 0.5 && p2 < 1 ? "1" : "0";
+      scan2.style.transform = `translateX(${((1 - easeInOut(p2)) * W()).toFixed(1)}px)`;
+      if (p >= 1) {                                                               // beat 3: lock
+        $("introPhase").textContent = "// READY"; $("introCount").textContent = "100";
+        intro.classList.add("ready");
+        at(INTRO.hold, finish);
+        return;
+      }
+    }
+    raf = requestAnimationFrame(tick);
   };
   raf = requestAnimationFrame(tick);
 }
