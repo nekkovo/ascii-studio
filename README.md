@@ -30,4 +30,4 @@ Video export uses the browser's MediaRecorder. It produces MP4 where supported, 
 
 ## Credits
 
-Designed and directed by Lexie. Built with Claude (implementation) and Gemini (design briefs and review).
+Designed and directed by nekkovo. Built with Claude (implementation) and Gemini (design briefs and review).
