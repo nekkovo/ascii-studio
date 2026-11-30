@@ -502,6 +502,25 @@
   .fxseed { font: 10.5px var(--mono); color: var(--faint); letter-spacing: .1em; margin: -4px 0 8px; }
   .dim { opacity: .32; pointer-events: none; filter: saturate(.5); }
 
+  /* ============ Round 6 ============ */
+  .lookbank { display: flex; justify-content: flex-end; gap: 12px; padding: 0 20px 10px; margin-top: -8px; }
+  .lookbank .act { font: 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--faint); background: none; border: 0; padding: 0; cursor: pointer; }
+  .lookbank .act:hover { color: var(--text); }
+  .look.custom .x { margin-left: 2px; width: 15px; height: 15px; border-radius: 50%; display: inline-grid; place-items: center; color: var(--faint); font-size: 12px; line-height: 1; }
+  .look.custom .x:hover { color: #fff; background: rgba(255,90,31,.85); }
+  .look.save { color: var(--faint); border: 1px dashed rgba(133,144,162,.35); background: transparent; box-shadow: none; padding-left: 10px; }
+  .look.save:hover { color: var(--text); border-color: rgba(255,90,31,.6); }
+  .look.save .plus { color: var(--signal); font-weight: 700; margin-right: -2px; }
+  .look.save.editing { padding: 2px 4px; border-style: solid; }
+  .look .lookname { width: 130px; padding: 4px 8px; font-size: 11.5px; border-radius: 999px; }
+  .vidctl { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 10px 0 6px; }
+  .vidname { font: 10.5px var(--mono); color: var(--faint); letter-spacing: .06em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fxtabs { margin-bottom: 12px; }
+  .fld { display: grid; grid-template-columns: 84px 1fr; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .fld > span { font: 10.5px var(--mono); color: var(--faint); letter-spacing: .08em; text-transform: uppercase; }
+  .fld input[type=text] { width: 100%; font-family: var(--mono); font-size: 11.5px; }
+  .btn.on { color: #fff; background: linear-gradient(180deg, #ff6a33, #e14b12); box-shadow: 0 0 0 1px rgba(255,90,31,.6), 0 0 14px rgba(255,90,31,.35); }
+
   @media (max-width: 900px) {
     body { grid-template-columns: 1fr; grid-template-rows: auto 78vh; overflow: auto; height: auto; }
     #panel { border-right: 0; border-bottom: 1px solid var(--edge); overflow: visible; }
@@ -532,20 +551,22 @@
     <div class="mark" id="mark" aria-hidden="true"></div>
     <div>
       <div class="word" id="word">ASCII STUDIO</div>
-      <div class="sub">Images &amp; 3D models, drawn in type</div>
+      <div class="sub">Images, video &amp; 3D models, drawn in type</div>
     </div>
-    <span class="tag">R4</span>
+    <span class="tag">R6</span>
   </div>
 
   <div class="modebar">
     <div class="seg big" id="modeSeg">
       <span class="ind"></span>
-      <button data-v="2d">2D Image</button>
+      <button data-v="2d">Image</button>
+      <button data-v="video">Video</button>
       <button data-v="3d">3D Model</button>
     </div>
   </div>
 
   <div class="looks" id="looks" aria-label="Quick looks"></div>
+  <div class="lookbank"><button class="act" id="bankExport" title="Download your saved looks as JSON">Export JSON</button><button class="act" id="bankImport" title="Load looks from a JSON file">Import JSON</button><input id="bankFile" type="file" accept=".json,application/json" hidden></div>
 
   <!-- 01 SOURCE -->
   <div class="block">
@@ -558,11 +579,23 @@
         <div class="t1" id="dropT1">Drop an image or click to browse</div>
         <div class="t2" id="dropT2">PNG · JPG · WebP · GIF · or paste <kbd>Ctrl</kbd>/<kbd>⌘</kbd><kbd>V</kbd></div>
       </div>
-      <input id="file" type="file" accept="image/*,.obj,.stl" hidden>
+      <input id="file" type="file" accept="image/*,video/*,.mp4,.webm,.mov,.ogv,.m4v,.obj,.stl" hidden>
     </div>
 
     <div id="pane2d" class="pane">
       <div class="chips" id="samples"></div>
+    </div>
+
+    <div id="paneVideo" class="pane hidden">
+      <div class="chips"><button class="chip" id="demoClip">CCTV Corridor · demo</button></div>
+      <div class="vidname" id="vidName"></div>
+      <div class="vidctl">
+        <button class="btn play sheen" id="vidPlay" style="width:100%"><span class="dot" id="vidDot"></span><span id="vidPlayLbl">Play</span></button>
+      </div>
+      <div class="sl"><div class="h"><span>Scrub</span><span class="v" id="vidTc">00:00.0 / 00:06.0</span></div>
+        <input id="vidPos" type="range" min="0" max="1000" step="1" value="0" aria-label="Scrub timeline"></div>
+      <div class="sublabel" style="margin-top:4px">Playback speed</div>
+      <div class="seg sm" id="vSpeedSeg"><span class="ind"></span><button data-v="0.5">0.5×</button><button data-v="1">1×</button></div>
     </div>
 
     <div id="pane3d" class="pane hidden">
@@ -670,10 +703,12 @@
 
   <!-- 05 GLITCH FX -->
   <div class="block" id="fxBlock">
-    <div class="label"><span><span class="n">05 //</span>Glitch FX</span>
-      <label class="fxsw" title="Master bypass"><span class="led" id="fxLed"></span><input id="fxOn" type="checkbox" aria-label="Glitch FX on/off"><span class="tr"></span></label>
+    <div class="label"><span><span class="n">05 //</span>FX &amp; ARG</span>
+      <label class="fxsw" title="Master bypass"><span class="led" id="fxLed"></span><input id="fxOn" type="checkbox" aria-label="FX rack on/off"><span class="tr"></span></label>
     </div>
     <div id="fxBody" class="pane hidden">
+      <div class="seg sm fxtabs" id="fxTabSeg"><span class="ind"></span><button data-v="glitch">Glitch</button><button data-v="crt">CRT &amp; HUD</button><button data-v="arg">ARG Clue</button></div>
+      <div id="fxTabGlitch">
       <div class="chips fxbar" id="fxPresets"></div>
       <div class="fxseed" id="fxSeed"></div>
       <div class="rack">
@@ -686,6 +721,32 @@
         <div class="sl"><div class="h"><span>Signal noise</span><span class="v" id="fxNoiseVal"></span></div><input id="fxNoise" type="range" min="0" max="100" step="1"></div>
       </div>
       <label class="sw-row" style="margin-top:8px">Animate glitch<input id="fxAnim" type="checkbox"><span class="tr"></span></label>
+      </div>
+      <div id="fxTabCrt" class="hidden">
+        <div class="rack">
+          <div class="sl"><div class="h"><span>Curvature &amp; vignette</span><span class="v" id="crtCurveVal"></span></div><input id="crtCurve" type="range" min="0" max="100" step="1"></div>
+          <div class="sl"><div class="h"><span>Phosphor bloom</span><span class="v" id="crtBloomVal"></span></div><input id="crtBloom" type="range" min="0" max="100" step="1"></div>
+        </div>
+        <label class="sw-row" style="margin-top:8px">Diegetic overlay<input id="hudOn" type="checkbox"><span class="tr"></span></label>
+        <div id="hudFields" class="hidden" style="margin-top:8px">
+          <div class="fld"><span>Top-left</span><input id="hudTl" type="text" spellcheck="false" autocomplete="off" maxlength="40"></div>
+          <div class="fld"><span>Top-right</span><input id="hudTr" type="text" spellcheck="false" autocomplete="off" maxlength="16"></div>
+          <div class="fld"><span>Bottom-left</span><input id="hudBl" type="text" spellcheck="false" autocomplete="off" maxlength="48"></div>
+          <div class="note">Top-right adds a pulsing ● and a running timecode. Stamps render into the stage, .png, sprite sheets and video.</div>
+        </div>
+      </div>
+      <div id="fxTabArg" class="hidden">
+        <label class="sw-row">Embed hidden clue<input id="argOn" type="checkbox"><span class="tr"></span></label>
+        <div id="argFields" class="hidden" style="margin-top:8px">
+          <div class="fld"><span>Clue</span><input id="argText" type="text" spellcheck="false" autocomplete="off" maxlength="80"></div>
+          <div class="sublabel">Stealth method</div>
+          <div class="seg sm" id="argMethodSeg"><span class="ind"></span><button data-v="channel" title="Hide the text in one colour channel">Channel</button><button data-v="levels" title="Ultra-low-contrast text that appears when inverted or brightened">Levels / Invert</button><button data-v="inject" title="Weave the text into the ASCII characters">ASCII Inject</button></div>
+          <div id="argChanWrap" style="margin-top:10px"><div class="seg sm" id="argChanSeg"><span class="ind"></span><button data-v="r">Red channel</button><button data-v="b">Blue channel</button></div></div>
+          <div class="sl" id="argAmtWrap" style="margin-top:10px"><div class="h"><span id="argAmtLbl">Stealth delta</span><span class="v" id="argAmtVal"></span></div><input id="argAmt" type="range" min="2" max="24" step="1"></div>
+          <button class="btn sheen" id="argReveal" style="width:100%;margin-top:4px"><span id="argRevealLbl">Preview clue (reveal)</span></button>
+          <div class="note" id="argNote"></div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -698,6 +759,18 @@
       <button class="btn" id="txtBtn">.txt</button>
       <button class="btn" id="htmlBtn">.html</button>
       <button class="btn" id="pngBtn">.png</button>
+    </div>
+    <label class="sw-row" style="margin-top:10px" title="PNG and sprite sheet exports use a transparent background">Transparent BG<input id="transBg" type="checkbox"><span class="tr"></span></label>
+
+    <div id="sheetBox" class="pane hidden">
+      <div class="sublabel" style="margin-top:16px">Sprite sheet</div>
+      <div class="row3" style="grid-template-columns: 1.4fr 1fr">
+        <div class="seg sm" id="sheetFramesSeg" title="Frames"><span class="ind"></span><button data-v="8">8f</button><button data-v="12">12f</button><button data-v="16">16f</button></div>
+        <div class="seg sm" id="sheetColsSeg" title="Columns"><span class="ind"></span><button data-v="4">4 col</button><button data-v="8">8 col</button></div>
+      </div>
+      <div class="gap"></div>
+      <button class="btn sheen" id="sheetBtn" style="width:100%">Export sprite sheet (.png)</button>
+      <div class="note" id="sheetNote"></div>
     </div>
 
     <div id="videoBox" class="pane hidden">
@@ -821,7 +894,12 @@ const state = {
   vMotion: "loop", vDur: 5, vFps: 30, vRes: 720,
   // Round 5: render path + glitch rack
   render: "ascii",
-  glitch: { enabled: false, animate: false, seed: 1, rgb: 0, angle: 0, tear: 0, sort: 0, vhs: 0, scan: 0, noise: 0 }
+  glitch: { enabled: false, animate: false, seed: 1, rgb: 0, angle: 0, tear: 0, sort: 0, vhs: 0, scan: 0, noise: 0 },
+  // Round 6
+  vSpeed: 1, fxTab: "glitch",
+  crt: { curve: 0, bloom: 0, hud: false, tl: "CAM_03 // BAD_SECTOR", tr: "REC", bl: "ERR://SECTOR_04F CORRUPTED" },
+  arg: { enabled: false, text: "THE KEY IS UNDER SECTOR 7", method: "channel", channel: "b", delta: 6, lift: 5, reveal: false },
+  transparent: false, sheetFrames: 16, sheetCols: 4
 };
 let source = null;          // { canvas, w, h, id } : what gets converted to ASCII
 let image2d = null;         // last 2D source, restored when switching back from 3D
@@ -1261,7 +1339,9 @@ function buildArt(cols) {
   else if (s === "hatch") art = convertHatch(cols, rows, ctx);
   else if (s === "custom" && state.textMode === "phrase") art = convertPhrase(cols, rows, ctx);
   else art = convertRamp(cols, rows, currentRamp(), STYLES[s].punch, ctx);
-  return assignColors(art, ctx);
+  assignColors(art, ctx);
+  if (argInjectActive()) injectClue(art);
+  return art;
 }
 function artToText(art) {
   const lines = [];
@@ -1346,13 +1426,13 @@ function artPixelSize(art, px, scale) {
   const m = cellMetrics(px);
   return [Math.ceil(art.cols * m.w * scale), Math.ceil(art.rows * m.h * scale)];
 }
-function drawArt(canvas, art, px, scale) {
+function drawArt(canvas, art, px, scale, transparent) {
   const [w, h] = artPixelSize(art, px, scale);
   if (canvas.width !== w) canvas.width = w;
   if (canvas.height !== h) canvas.height = h;
   const ctx = canvas.getContext("2d");
-  ctx.fillStyle = art.bg;
-  ctx.fillRect(0, 0, w, h);
+  if (transparent) ctx.clearRect(0, 0, w, h);
+  else { ctx.fillStyle = art.bg; ctx.fillRect(0, 0, w, h); }
   paintArt(ctx, art, px, scale, 0, 0);
 }
 
@@ -1994,7 +2074,7 @@ function signalNoise(d, W, H, p) {
    Raw pass-through: the image / shaded 3D render itself (brightness,
    contrast and invert applied), composited on the background colour.
    ===================================================================== */
-function paintRaw(canvas, w, h, adjust = true) {
+function paintRaw(canvas, w, h, adjust = true, transparent = false) {
   if (canvas.width !== w) canvas.width = w;
   if (canvas.height !== h) canvas.height = h;
   const ctx = canvas.getContext("2d", { willReadFrequently: true });
@@ -2010,9 +2090,9 @@ function paintRaw(canvas, w, h, adjust = true) {
       let v = clamp01((d[o + c] / 255 - 0.5) * k + 0.5 + b);
       if (inv) v = 1 - v;
       const bgv = c === 0 ? br : c === 1 ? bgc : bb;
-      d[o + c] = v * 255 * a + bgv * (1 - a);
+      d[o + c] = transparent ? v * 255 : v * 255 * a + bgv * (1 - a);
     }
-    d[o + 3] = 255;
+    if (!transparent) d[o + 3] = 255;
   }
   ctx.putImageData(img, 0, 0);
 }
@@ -2027,7 +2107,475 @@ function rawFrameSize(dpr) {
    and animated glitch. The ASCII/Raw "base" frame is cached, so animating
    the glitch alone only re-runs the FX pass.
    ===================================================================== */
-let dirty = true, baseDirty = true, lastTs = 0, recording = null;
+/* =====================================================================
+   Video source (Image | Video | 3D Model)
+   A video is just a source canvas that is redrawn every frame, so it
+   flows through the same ASCII / Raw / FX / export pipeline as an image.
+   The demo clip is procedural and loops seamlessly every DEMO_DUR s.
+   ===================================================================== */
+const VIDEO_EXT = /\.(mp4|webm|mov|ogv|ogg|m4v)$/i;
+const VIDEO_MAX_DIM = 720;
+const DEMO_DUR = 6;
+function isVideoFile(f) { return !!f && ((f.type && f.type.startsWith("video/")) || (!f.type && VIDEO_EXT.test(f.name || "")) || VIDEO_EXT.test(f.name || "")); }
+const vid = { kind: null, el: null, url: null, name: "", duration: DEMO_DUR, t: 0, playing: false, canvas: null, lastDrawn: -1, lastOrig: 0 };
+
+function drawDemoFrame(x, w, h, t) {
+  // CCTV corridor: a slow dolly down a lit corridor toward a figure in a bright doorway,
+  // flickering ceiling tubes and a sweeping torch beam. Seamless loop every DEMO_DUR s.
+  const ph = (t / DEMO_DUR) % 1, TAU = Math.PI * 2;
+  const vx = w * (0.5 + 0.02 * Math.sin(ph * TAU)), vy = h * 0.46;
+  const fw = w * 0.085, fh = h * 0.22;                               // far doorway
+  const rect = (z) => {                                              // cross-section at depth z (0 = lens)
+    const p = 1 / (1 + 0.55 * z), rw = fw + (w * 1.04 - fw) * p, rh = fh + (h * 1.06 - fh) * p;
+    return [vx - rw / 2, vy - rh / 2, rw, rh];
+  };
+  const quad = (pts, fill) => { x.beginPath(); x.moveTo(pts[0], pts[1]); for (let i = 2; i < pts.length; i += 2) x.lineTo(pts[i], pts[i + 1]); x.closePath(); x.fillStyle = fill; x.fill(); };
+  const [nx, ny, nw, nh] = rect(0), [ax, ay, aw, ah] = rect(1e6);
+  const shade = (c0, c1, x0, y0, x1, y1) => { const g = x.createLinearGradient(x0, y0, x1, y1); g.addColorStop(0, c0); g.addColorStop(1, c1); return g; };
+  quad([nx, ny, nx + nw, ny, ax + aw, ay, ax, ay], shade("#3a414b", "#8b96a6", 0, ny, 0, ay));                 // ceiling
+  quad([nx, ny + nh, nx + nw, ny + nh, ax + aw, ay + ah, ax, ay + ah], shade("#4b525c", "#a7b1c0", 0, ny + nh, 0, ay + ah)); // floor
+  quad([nx, ny, ax, ay, ax, ay + ah, nx, ny + nh], shade("#1c2026", "#6d7684", nx, 0, ax, 0));                  // left wall
+  quad([nx + nw, ny, ax + aw, ay, ax + aw, ay + ah, nx + nw, ny + nh], shade("#262b32", "#7b8595", nx + nw, 0, ax + aw, 0)); // right wall
+  // bright doorway + glow
+  const glow = x.createRadialGradient(vx, vy, 0, vx, vy, w * 0.25);
+  glow.addColorStop(0, "rgba(235,244,255,0.6)"); glow.addColorStop(1, "rgba(235,244,255,0)");
+  x.fillStyle = glow; x.fillRect(0, 0, w, h);
+  x.fillStyle = "#f2f7ff"; x.fillRect(ax, ay, aw, ah);
+  // figure in the doorway, swaying slightly
+  const sw = Math.sin(ph * TAU * 2) * aw * 0.03, cx = vx + sw, fy = ay + ah;
+  x.fillStyle = "#07080a";
+  x.beginPath(); x.arc(cx, fy - ah * 0.78, ah * 0.075, 0, TAU); x.fill();
+  quad([cx - aw * 0.2, fy - ah * 0.68, cx + aw * 0.2, fy - ah * 0.68, cx + aw * 0.13, fy - ah * 0.3, cx - aw * 0.13, fy - ah * 0.3], "#07080a");
+  quad([cx - aw * 0.12, fy - ah * 0.31, cx - aw * 0.02, fy - ah * 0.31, cx - aw * 0.04, fy, cx - aw * 0.13, fy], "#07080a");
+  quad([cx + aw * 0.02, fy - ah * 0.31, cx + aw * 0.12, fy - ah * 0.31, cx + aw * 0.13, fy, cx + aw * 0.04, fy], "#07080a");
+  // ribs move toward the camera; uniform spacing makes the loop seamless
+  for (let k = 14; k >= 0; k--) {
+    const z = (k + 1 - ph) * 1.4, [rx, ry, rw, rh] = rect(z), l = Math.max(0, Math.min(1, 1.1 - z * 0.05));
+    x.strokeStyle = `rgba(14,16,20,${0.55 + 0.4 * l})`; x.lineWidth = Math.max(1, 10 / (1 + z * 0.6));
+    x.strokeRect(rx, ry, rw, rh);
+    const flick = k === 3 ? (Math.sin(t * 37) + Math.sin(t * 23.3) > 0.6 ? 0.12 : 1) : 1;
+    x.fillStyle = `rgba(250,252,255,${(0.35 + 0.65 * l) * flick})`;
+    x.fillRect(vx - rw * 0.16, ry + Math.max(1, 4 / (1 + z * 0.4)), rw * 0.32, Math.max(1.5, 14 / (1 + z * 0.6)));
+  }
+  // torch beam sweeping left ↔ right
+  const bx = w * (0.5 + 0.36 * Math.sin(ph * TAU)), by = h * (0.64 + 0.08 * Math.cos(ph * TAU * 2));
+  const beam = x.createRadialGradient(bx, by, 0, bx, by, h * 0.4);
+  beam.addColorStop(0, "rgba(255,246,225,0.45)"); beam.addColorStop(1, "rgba(255,246,225,0)");
+  x.globalCompositeOperation = "lighter"; x.fillStyle = beam; x.fillRect(0, 0, w, h); x.globalCompositeOperation = "source-over";
+}
+function useDemoClip() {
+  if (vid.el) { vid.el.pause(); vid.el.removeAttribute("src"); vid.el.load(); if (vid.url) URL.revokeObjectURL(vid.url); }
+  vid.kind = "demo"; vid.el = null; vid.url = null; vid.name = "CCTV Corridor"; vid.duration = DEMO_DUR; vid.t = 0;
+  vid.canvas = makeCanvas(960, 540);
+  videoFrameToSource();
+}
+function videoTime() { return vid.kind === "file" ? vid.el.currentTime : vid.t; }
+function videoFrameToSource() {
+  if (!vid.kind) return;
+  const c = vid.canvas, x = c.getContext("2d");
+  if (vid.kind === "demo") drawDemoFrame(x, c.width, c.height, vid.t);
+  else { x.fillStyle = "#000"; x.fillRect(0, 0, c.width, c.height); x.drawImage(vid.el, 0, 0, c.width, c.height); }
+  vid.lastDrawn = videoTime();
+  if (state.mode !== "video") return;
+  source = { canvas: c, w: c.width, h: c.height, id: ++sourceCounter };
+  sampleCache.clear(); dirty = true; baseDirty = true;
+  if (state.compare && performance.now() - vid.lastOrig > 250) { vid.lastOrig = performance.now(); $("original").src = c.toDataURL("image/jpeg", 0.85); }
+}
+async function seekVideo(t) {
+  t = Math.max(0, Math.min(vid.duration, t));
+  if (vid.kind === "demo") { vid.t = t % DEMO_DUR; videoFrameToSource(); return; }
+  if (vid.kind !== "file") return;
+  const v = vid.el;
+  if (Math.abs(v.currentTime - t) > 1e-3) {
+    await new Promise((res) => {
+      const done = () => { v.removeEventListener("seeked", done); clearTimeout(to); res(); };
+      const to = setTimeout(done, 1500);
+      v.addEventListener("seeked", done); v.currentTime = t;
+    });
+  }
+  videoFrameToSource();
+}
+function setVideoPlaying(on) {
+  vid.playing = !!on && !!vid.kind;
+  if (vid.kind === "file") {
+    vid.el.playbackRate = state.vSpeed;
+    if (vid.playing) vid.el.play().catch(() => { vid.playing = false; updateVideoUi(); }); else vid.el.pause();
+  }
+  updateVideoUi();
+}
+function advanceVideo(dt) {
+  if (!vid.playing) return;
+  if (vid.kind === "demo") { vid.t = (vid.t + dt * state.vSpeed) % DEMO_DUR; videoFrameToSource(); updateVideoUi(); }
+  else if (vid.kind === "file" && vid.el.currentTime !== vid.lastDrawn) { videoFrameToSource(); updateVideoUi(); }
+}
+function fmtTc(s) {
+  s = Math.max(0, s || 0);
+  const m = Math.floor(s / 60), r = s - m * 60;
+  return String(m).padStart(2, "0") + ":" + r.toFixed(1).padStart(4, "0");
+}
+function updateVideoUi() {
+  if (!$("vidTc")) return;
+  const t = vid.kind ? videoTime() : 0, d = vid.duration || 1;
+  $("vidTc").textContent = `${fmtTc(t)} / ${fmtTc(d)}`;
+  if (!scrubbing) { $("vidPos").value = Math.round((t / d) * 1000); paintRange($("vidPos")); }
+  $("vidPlayLbl").textContent = vid.playing ? "Pause" : "Play";
+  $("vidDot").className = "dot" + (vid.playing ? " live" : "");
+  $("vidName").textContent = vid.kind === "file" ? vid.name : "";
+  $("demoClip").setAttribute("aria-pressed", String(vid.kind === "demo"));
+  if (state.mode === "video") $("hudDot").className = "dot" + (recording ? " rec" : vid.playing ? " live" : "");
+}
+let scrubbing = false;
+async function loadVideoFile(f) {
+  const url = URL.createObjectURL(f), v = document.createElement("video");
+  v.muted = true; v.loop = true; v.playsInline = true; v.preload = "auto"; v.src = url;
+  try {
+    await new Promise((res, rej) => {
+      v.onloadeddata = res; v.onerror = () => rej(new Error("decode"));
+      setTimeout(() => rej(new Error("timeout")), 20000);
+    });
+  } catch {
+    URL.revokeObjectURL(url);
+    toast("This browser can't decode that video. Try MP4 (H.264) or WebM.");
+    return;
+  }
+  if (vid.el) { vid.el.pause(); if (vid.url) URL.revokeObjectURL(vid.url); }
+  const s = Math.min(1, VIDEO_MAX_DIM / Math.max(v.videoWidth, v.videoHeight));
+  vid.kind = "file"; vid.el = v; vid.url = url; vid.name = f.name || "video";
+  vid.duration = isFinite(v.duration) && v.duration > 0 ? v.duration : 1;
+  vid.canvas = makeCanvas(Math.max(2, Math.round(v.videoWidth * s)), Math.max(2, Math.round(v.videoHeight * s)));
+  if (state.mode !== "video") setMode("video");
+  else { videoFrameToSource(); setVideoPlaying(!reduceMotion); syncUi(); }
+  if (typeof frameLock === "function") frameLock();
+  toast(`Loaded ${vid.name} · ${fmtTc(vid.duration)}`);
+}
+
+/* =====================================================================
+   Post chain (05 // FX & ARG). Order: Glitch → CRT → HUD stamps → ARG clue.
+   The same chain runs on the stage, .png, sprite sheets and video frames.
+   The master switch (state.glitch.enabled) bypasses all of it.
+   ===================================================================== */
+function crtActive() { const c = state.crt; return state.glitch.enabled && (c.curve > 0 || c.bloom > 0); }
+function hudActive() { return state.glitch.enabled && state.crt.hud; }
+function argActive() { return state.glitch.enabled && state.arg.enabled && state.arg.text.trim().length > 0; }
+function argCanvasActive() { return argActive() && state.arg.method !== "inject"; }
+function argInjectActive() { return argActive() && state.arg.method === "inject" && state.render === "ascii"; }
+function postActive() { return glitchActive() || crtActive() || hudActive() || argCanvasActive() || (argInjectActive() && state.arg.reveal); }
+const APP_T0 = performance.now();
+function liveClock() {
+  if (state.mode === "video" && vid.kind) return videoTime();
+  return reduceMotion ? 0 : (performance.now() - APP_T0) / 1000;
+}
+/* o: { clock, reveal, art, transparent } */
+function applyPost(canvas, t, o = {}) {
+  if (glitchActive()) applyGlitch(canvas, glitchParams(t));
+  if (crtActive()) applyCrt(canvas, !!o.transparent);
+  if (hudActive()) drawHud(canvas, o.clock || 0);
+  if (argCanvasActive()) applyArg(canvas, !!o.reveal);
+  else if (o.reveal && o.art && argInjectActive()) revealInject(canvas, o.art);
+}
+
+const LITTLE_ENDIAN = new Uint8Array(new Uint32Array([1]).buffer)[0] === 1;
+const barrelCache = { key: "", map: null };
+function barrelMap(W, H, k) {
+  const key = `${W}x${H}:${k.toFixed(3)}`;
+  if (barrelCache.key === key) return barrelCache.map;
+  const map = new Int32Array(W * H);
+  for (let y = 0; y < H; y++) {
+    const ny = (y + 0.5) / H * 2 - 1;
+    for (let x = 0; x < W; x++) {
+      const nx = (x + 0.5) / W * 2 - 1, f = 1 + k * (nx * nx + ny * ny);
+      const sx = Math.floor(((nx * f + 1) / 2) * W), sy = Math.floor(((ny * f + 1) / 2) * H);
+      map[y * W + x] = sx < 0 || sy < 0 || sx >= W || sy >= H ? -1 : sy * W + sx;
+    }
+  }
+  barrelCache.key = key; barrelCache.map = map;
+  return map;
+}
+function applyCrt(canvas, transparent) {
+  const W = canvas.width, H = canvas.height, ctx = canvas.getContext("2d", { willReadFrequently: true });
+  const c = state.crt;
+  if (c.curve > 0) {
+    const k = c.curve / 100, map = barrelMap(W, H, k * 0.24);
+    const src = ctx.getImageData(0, 0, W, H), s32 = new Uint32Array(src.data.buffer);
+    const out = new ImageData(W, H), o32 = new Uint32Array(out.data.buffer);
+    const fill = transparent ? 0 : (LITTLE_ENDIAN ? 0xFF060708 : 0x080706FF) >>> 0;
+    for (let i = 0, n = W * H; i < n; i++) { const m = map[i]; o32[i] = m < 0 ? fill : s32[m]; }
+    ctx.putImageData(out, 0, 0);
+    ctx.save(); ctx.globalCompositeOperation = "source-atop";          // darken only what is drawn (keeps alpha)
+    const g = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.28, W / 2, H / 2, Math.hypot(W, H) / 2);
+    g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, `rgba(0,0,0,${(0.9 * k).toFixed(3)})`);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.restore();
+  }
+  if (c.bloom > 0) {
+    const b = c.bloom / 100;
+    // cheap, portable blur: shrink twice with smoothing, then scale back up and add
+    const s1 = makeCanvas(Math.max(1, Math.ceil(W / 6)), Math.max(1, Math.ceil(H / 6)));
+    const s2 = makeCanvas(Math.max(1, Math.ceil(W / 18)), Math.max(1, Math.ceil(H / 18)));
+    const x1 = s1.getContext("2d"), x2 = s2.getContext("2d");
+    x1.imageSmoothingQuality = x2.imageSmoothingQuality = "high";
+    x1.drawImage(canvas, 0, 0, s1.width, s1.height);
+    x2.drawImage(s1, 0, 0, s2.width, s2.height);
+    ctx.save(); ctx.globalCompositeOperation = "lighter"; ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
+    ctx.globalAlpha = 0.55 * b; ctx.drawImage(s1, 0, 0, W, H);
+    ctx.globalAlpha = 0.75 * b; ctx.drawImage(s2, 0, 0, W, H);
+    ctx.restore();
+  }
+}
+function fmtStamp(s) {
+  s = Math.max(0, Math.floor(s || 0));
+  const p = (n) => String(n).padStart(2, "0");
+  return `${p(Math.floor(s / 3600))}:${p(Math.floor(s / 60) % 60)}:${p(s % 60)}`;
+}
+function drawHud(canvas, clock) {
+  const W = canvas.width, H = canvas.height, ctx = canvas.getContext("2d");
+  const c = state.crt, fp = Math.max(9, Math.round(Math.min(H * 0.036, W * 0.022)));
+  const inset = Math.round(Math.min(W, H) * (0.045 + 0.05 * c.curve / 100));
+  ctx.save();
+  ctx.font = `600 ${fp}px ${FONT}`; ctx.textBaseline = "alphabetic";
+  ctx.shadowColor = "rgba(0,0,0,.85)"; ctx.shadowBlur = fp * 0.35;
+  // corner brackets
+  const L = fp * 1.6;
+  ctx.strokeStyle = "rgba(232,237,245,.75)"; ctx.lineWidth = Math.max(1, fp / 9);
+  ctx.beginPath();
+  for (const [x, y, dx, dy] of [[inset, inset, 1, 1], [W - inset, inset, -1, 1], [inset, H - inset, 1, -1], [W - inset, H - inset, -1, -1]]) {
+    ctx.moveTo(x, y + dy * L); ctx.lineTo(x, y); ctx.lineTo(x + dx * L, y);
+  }
+  ctx.stroke();
+  const pad = fp * 0.8, top = inset + pad + fp * 0.8, bottom = H - inset - pad;
+  ctx.fillStyle = "#e8edf5";
+  if (c.tl) ctx.fillText(c.tl, inset + pad, top);
+  // top-right: label ● HH:MM:SS (dot pulses at 1 Hz)
+  const stamp = fmtStamp(clock), pre = (c.tr ? c.tr + " " : "");
+  const wPre = ctx.measureText(pre).width, wStamp = ctx.measureText(" " + stamp).width, dotR = fp * 0.32;
+  let x = W - inset - pad - wPre - dotR * 2 - wStamp;
+  ctx.fillText(pre, x, top); x += wPre;
+  if ((clock % 1 + 1) % 1 < 0.6) { ctx.fillStyle = "#ff3b30"; ctx.beginPath(); ctx.arc(x + dotR, top - fp * 0.34, dotR, 0, Math.PI * 2); ctx.fill(); }
+  ctx.fillStyle = "#e8edf5"; ctx.fillText(" " + stamp, x + dotR * 2, top);
+  if (c.bl) { ctx.fillStyle = "#ff5a1f"; ctx.fillText(c.bl, inset + pad, bottom); }
+  ctx.restore();
+}
+
+/* ARG clue: a text mask, cached per canvas size and text. */
+const clueCache = { key: "", mask: null };
+function clueLines(text) {
+  const words = text.trim().split(/\s+/), lines = []; let cur = "";
+  for (const w of words) { if ((cur + " " + w).trim().length > 22 && cur) { lines.push(cur); cur = w; } else cur = (cur + " " + w).trim(); }
+  if (cur) lines.push(cur);
+  return lines.slice(0, 4);
+}
+function clueMask(W, H) {
+  const key = `${W}x${H}:${state.arg.text}`;
+  if (clueCache.key === key) return clueCache.mask;
+  const lines = clueLines(state.arg.text), longest = Math.max(...lines.map((l) => Array.from(l).length), 1);
+  const fp = Math.max(8, Math.floor(Math.min(H * 0.6 / (lines.length * 1.25), W * 0.84 / (longest * 0.62))));
+  const c = makeCanvas(W, H), x = c.getContext("2d", { willReadFrequently: true });
+  x.fillStyle = "#fff"; x.font = `700 ${fp}px ${FONT}`; x.textAlign = "center"; x.textBaseline = "middle";
+  const y0 = H / 2 - ((lines.length - 1) * fp * 1.25) / 2;
+  lines.forEach((l, i) => x.fillText(l, W / 2, y0 + i * fp * 1.25));
+  const a = x.getImageData(0, 0, W, H).data, mask = new Uint8Array(W * H);
+  for (let i = 0; i < mask.length; i++) mask[i] = a[i * 4 + 3] > 110 ? 1 : 0;
+  clueCache.key = key; clueCache.mask = mask;
+  return mask;
+}
+function applyArg(canvas, reveal) {
+  const W = canvas.width, H = canvas.height, ctx = canvas.getContext("2d", { willReadFrequently: true });
+  const mask = clueMask(W, H), img = ctx.getImageData(0, 0, W, H), d = img.data, a = state.arg;
+  const nudge = (o, v) => { const x = d[o]; d[o] = x + v <= 255 ? x + v : x - v; };
+  for (let i = 0, n = W * H; i < n; i++) {
+    if (!mask[i]) continue;
+    const o = i * 4;
+    if (reveal) { d[o] = 255; d[o + 1] = 90; d[o + 2] = 31; d[o + 3] = 255; continue; }
+    if (a.method === "channel") nudge(o + (a.channel === "r" ? 0 : 2), a.delta);
+    else { nudge(o, a.lift); nudge(o + 1, a.lift); nudge(o + 2, a.lift); }
+  }
+  ctx.putImageData(img, 0, 0);
+}
+/* ASCII Inject: the clue replaces characters on one row of the text buffer,
+   so it survives Copy, .txt and .html as well as the canvas. */
+function injectClue(art) {
+  const txt = Array.from(state.arg.text.replace(/\s+/g, " ").trim());
+  art.injected = [];
+  if (!txt.length) return;
+  const row = Math.min(art.rows - 1, Math.floor(art.rows * 0.62));
+  const start = Math.max(0, Math.floor((art.cols - txt.length) / 2));
+  for (let k = 0; k < txt.length && start + k < art.cols; k++) {
+    const i = row * art.cols + start + k;
+    art.chars[i] = txt[k];                              // written verbatim so a text search finds it
+    art.injected.push(i);
+  }
+  if (art.dot) for (const i of art.injected) art.dot[i] = Math.max(art.dot[i], 0.35);
+}
+function revealInject(canvas, art) {
+  if (!art.injected || !art.injected.length) return;
+  const ctx = canvas.getContext("2d"), cw = canvas.width / art.cols, ch = canvas.height / art.rows;
+  ctx.save();
+  ctx.font = `700 ${Math.round(ch * 0.78)}px ${FONT}`; ctx.textBaseline = "middle"; ctx.textAlign = "center";
+  for (const i of art.injected) {
+    const x = (i % art.cols) * cw, y = Math.floor(i / art.cols) * ch;
+    ctx.fillStyle = "#ff5a1f"; ctx.fillRect(x, y, cw, ch);
+    ctx.fillStyle = "#0c0e12"; ctx.fillText(art.chars[i], x + cw / 2, y + ch / 2 + 1);
+  }
+  ctx.restore();
+}
+
+/* =====================================================================
+   Sprite sheet export: N evenly spaced frames (360° in 3D, the clip span
+   in Video, animated glitch steps in 2D) tiled into one PNG.
+   ===================================================================== */
+function frameSize() {
+  if (!source) return [0, 0];
+  if (state.render === "raw") return rawFrameSize(1);
+  const { rows } = gridSize(state.cols), m = cellMetrics(PREVIEW_FONT_PX);
+  return [Math.ceil(state.cols * m.w), Math.ceil(rows * m.h)];
+}
+function sheetAvailable() { return state.mode === "3d" || state.mode === "video" || (state.glitch.enabled && state.glitch.animate); }
+async function exportSheet() {
+  if (recording || !source || !sheetAvailable()) return;
+  const N = state.sheetFrames, C = Math.min(state.sheetCols, N), R = Math.ceil(N / C);
+  const [fw, fh] = frameSize(), transparent = state.transparent;
+  const sheet = makeCanvas(fw * C, fh * R), sctx = sheet.getContext("2d");
+  const frame = makeCanvas(fw, fh), fctx = frame.getContext("2d", { willReadFrequently: true });
+  const mode = state.mode, wasPlaying = vid.playing, keepT = vid.kind ? videoTime() : 0;
+  const motion = state.motion === "tumble" ? "tumble" : "turntable";
+  recording = { cancel: false, sheet: true }; setBusy(true);
+  if (mode === "video") setVideoPlaying(false);
+  toast(`Rendering ${N} frames…`);
+  try {
+    for (let k = 0; k < N; k++) {
+      let clock = (k / N) * state.vDur;
+      if (mode === "3d") renderScene((k / N) * Math.PI * 2, motion);
+      else if (mode === "video") { clock = (k / N) * vid.duration; await seekVideo(clock); }
+      if (state.render === "raw") paintRaw(frame, fw, fh, true, transparent);
+      else {
+        const art = buildArt(state.cols);
+        if (transparent) fctx.clearRect(0, 0, fw, fh); else { fctx.fillStyle = art.bg; fctx.fillRect(0, 0, fw, fh); }
+        paintArt(fctx, art, PREVIEW_FONT_PX, 1, 0, 0);
+      }
+      applyPost(frame, state.glitch.animate ? k / 8 : glitchClock.t, { clock, transparent });
+      sctx.drawImage(frame, (k % C) * fw, Math.floor(k / C) * fh);
+      if (k % 2 === 1) await sleep(0);
+    }
+  } finally {
+    recording = null; setBusy(false);
+    if (mode === "video") { await seekVideo(keepT); setVideoPlaying(wasPlaying); }
+    requestRender();
+  }
+  sheet.toBlob((b) => b ? download(`ascii-sheet-${N}f-${C}x${R}.png`, b) : toast("Sprite sheet export failed"), "image/png");
+  toast(`Sprite sheet · ${N} frames · ${fw}×${fh} px each`);
+}
+
+/* =====================================================================
+   Custom preset bank (+ Save Look, localStorage, JSON import/export)
+   ===================================================================== */
+const BANK_KEY = "asciiStudio.lookBank.v1";
+const LOOK_FIELDS = ["render", "style", "customRamp", "textMode", "phrase", "mask", "colorMode", "fg", "bg", "bgColor",
+                     "palette", "dither", "brightness", "contrast", "edge", "invert"];
+let bank = [], bankPersistent = true;
+function loadBank() {
+  try { const raw = localStorage.getItem(BANK_KEY); bank = raw ? sanitizeBank(JSON.parse(raw)) : []; }
+  catch { bank = []; bankPersistent = false; }
+}
+function saveBank() {
+  try { localStorage.setItem(BANK_KEY, JSON.stringify(bank)); bankPersistent = true; }
+  catch { bankPersistent = false; }
+}
+function snapshotLook(name) {
+  const set = {};
+  for (const k of LOOK_FIELDS) set[k] = state[k];
+  set.glitch = { ...state.glitch }; set.crt = { ...state.crt }; set.arg = { ...state.arg, reveal: false };
+  const cx = colorContext();
+  const dots = cx.mode === "mono" ? [cx.bg, cx.fg] : cx.mode === "palette" ? [cx.bg, ...cx.inks.slice(-2)] : [cx.bg, "#ff4f7b", "#5ff2ff"];
+  return { name, dots, set };
+}
+function sanitizeBank(list) {
+  const arr = Array.isArray(list) ? list : (list && Array.isArray(list.looks) ? list.looks : null);
+  if (!arr) throw new Error("No looks in file");
+  const out = [];
+  const isHex = (v) => typeof v === "string" && /^#[0-9a-f]{6}$/i.test(v);
+  for (const L of arr) {
+    if (!L || typeof L.name !== "string" || !L.set || typeof L.set !== "object") continue;
+    const set = {};
+    for (const k of LOOK_FIELDS) {
+      const v = L.set[k], cur = state[k];
+      if (v === undefined || typeof v !== typeof cur) continue;
+      if (["fg", "bg", "bgColor"].includes(k) && !isHex(v)) continue;
+      if (k === "style" && !STYLES[v]) continue;
+      if (k === "palette" && !PALETTES[v]) continue;
+      if (k === "dither" && !DITHER_MODES.includes(v)) continue;
+      if (k === "render" && !["ascii", "raw"].includes(v)) continue;
+      set[k] = v;
+    }
+    for (const grp of ["glitch", "crt", "arg"]) {
+      if (!L.set[grp] || typeof L.set[grp] !== "object") continue;
+      set[grp] = {};
+      for (const [k, v] of Object.entries(L.set[grp])) if (k in state[grp] && typeof v === typeof state[grp][k]) set[grp][k] = v;
+    }
+    out.push({ name: L.name.slice(0, 40), dots: (Array.isArray(L.dots) ? L.dots.filter(isHex) : []).slice(0, 3), set });
+  }
+  return out;
+}
+function applyCustomLook(L) {
+  for (const k of LOOK_FIELDS) if (k in L.set) state[k] = L.set[k];
+  for (const grp of ["glitch", "crt", "arg"]) if (L.set[grp]) Object.assign(state[grp], L.set[grp]);
+  state.arg.reveal = false;
+  syncUi(); requestRender(); toast(L.name);
+}
+function renderBank() {
+  const box = $("looks");
+  box.querySelectorAll(".look.custom, .look.save").forEach((n) => n.remove());
+  for (const L of bank) {
+    const b = el("button", "look sheen custom"), dots = el("span", "dots");
+    for (const c of L.dots.length ? L.dots : ["#8590a2"]) { const i = el("i"); i.style.background = c; dots.appendChild(i); }
+    const x = el("span", "x", "×"); x.title = `Delete "${L.name}"`; x.setAttribute("role", "button");
+    b.append(dots, L.name, x); b.title = L.name;
+    b.onclick = (e) => {
+      if (e.target === x) { e.stopPropagation(); bank = bank.filter((o) => o !== L); saveBank(); renderBank(); toast(`Deleted "${L.name}"`); return; }
+      applyCustomLook(L);
+    };
+    box.appendChild(b);
+  }
+  const s = el("button", "look save sheen"); s.id = "saveLook"; s.innerHTML = '<span class="plus">+</span>Save Look';
+  s.onclick = startSaveLook;
+  box.appendChild(s);
+}
+function startSaveLook() {
+  const s = $("saveLook"); if (!s || s.querySelector("input")) return;
+  const inp = el("input", "lookname"); inp.type = "text"; inp.maxLength = 40; inp.placeholder = "Name this look";
+  inp.value = `Look ${bank.length + 1}`; inp.setAttribute("aria-label", "Look name");
+  s.textContent = ""; s.append(inp); s.classList.add("editing"); inp.focus(); inp.select();
+  let done = false;
+  const finish = (save) => {
+    if (done) return; done = true;
+    const name = inp.value.trim();
+    if (save && name) {
+      const L = snapshotLook(name), i = bank.findIndex((o) => o.name === name);
+      if (i >= 0) bank[i] = L; else bank.push(L);
+      saveBank();
+      toast(bankPersistent ? `Saved "${name}"` : `Saved "${name}" for this session (browser storage is blocked here). Use Export JSON to keep it.`);
+    }
+    renderBank();
+    if (save && name) { const box = $("looks"); box.scrollLeft = box.scrollWidth; }
+  };
+  inp.addEventListener("keydown", (e) => { if (e.key === "Enter") finish(true); else if (e.key === "Escape") finish(false); e.stopPropagation(); });
+  inp.addEventListener("blur", () => finish(true));
+  inp.addEventListener("click", (e) => e.stopPropagation());
+}
+function exportBank() {
+  const data = { app: "ASCII Studio", version: 6, exported: new Date().toISOString(), looks: bank };
+  download("ascii-studio-looks.json", new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
+  toast(`Exported ${bank.length} look${bank.length === 1 ? "" : "s"}`);
+}
+async function importBank(file) {
+  try {
+    const list = sanitizeBank(JSON.parse(await file.text()));
+    let added = 0, replaced = 0;
+    for (const L of list) { const i = bank.findIndex((o) => o.name === L.name); if (i >= 0) { bank[i] = L; replaced++; } else { bank.push(L); added++; } }
+    saveBank(); renderBank();
+    toast(`Imported ${added} new${replaced ? `, ${replaced} updated` : ""}`);
+  } catch (e) { toast("Could not import: " + (e.message || "invalid JSON")); }
+}
+
+let dirty = true, baseDirty = true, lastTs = 0, recording = null, hudTick = -1;
 const baseCanvas = document.createElement("canvas");
 baseCanvas.getContext("2d", { willReadFrequently: true });          // FX + Raw read pixels back every frame
 document.getElementById("art").getContext("2d", { willReadFrequently: true });
@@ -2040,7 +2588,9 @@ function loop(ts) {
   const dt = Math.min(0.1, (ts - (lastTs || ts)) / 1000); lastTs = ts;
   if (recording) return;
   if (state.mode === "3d" && state.playing && !drag.active && state.speed > 0) { anim.t += dt * speedRad(); dirty = true; baseDirty = true; }
+  if (state.mode === "video") advanceVideo(dt);
   if (glitchAnimating() && glitchActive()) { glitchClock.t += dt; dirty = true; }
+  if (hudActive() && !reduceMotion) { const k = Math.floor(ts / 250); if (k !== hudTick) { hudTick = k; dirty = true; } }
   if (dirty) { dirty = false; render(); }
 }
 
@@ -2070,14 +2620,15 @@ function render() {
   if (canvas.height !== baseCanvas.height) canvas.height = baseCanvas.height;
   const ctx = canvas.getContext("2d", { willReadFrequently: true });
   ctx.drawImage(baseCanvas, 0, 0);
-  const fx = glitchActive() && !state.compare;
-  if (fx) applyGlitch(canvas, glitchParams(glitchClock.t));
+  const fx = postActive() && !state.compare;
+  if (fx) applyPost(canvas, glitchClock.t, { clock: liveClock(), reveal: state.arg.reveal, art: raw ? null : lastArt });
   canvas.dataset.cssW = canvas.width / dpr;
   canvas.dataset.cssH = canvas.height / dpr;
   layoutPreview();
   const ms = Math.round(performance.now() - t0);
   $("stats").innerHTML = ` · ${baseCanvas.dataset.info} · ${ms} ms` + (fx ? " · FX" : "") +
-    (state.mode === "3d" ? ` · ${getMesh(state.model).tris.toLocaleString()} tris` : "");
+    (state.mode === "3d" ? ` · ${getMesh(state.model).tris.toLocaleString()} tris` : "") +
+    (state.mode === "video" && vid.kind ? ` · ${fmtTc(videoTime())}` : "");
 }
 
 function layoutPreview() {
@@ -2157,18 +2708,18 @@ function exportPng() {
   if (state.render === "raw") {
     const [pw, ph] = rawFrameSize(1);
     const w = Math.min(4000, Math.max(1600, source.canvas.width)), h = Math.round(w * ph / pw);
-    c = makeCanvas(w, h); paintRaw(c, w, h);
+    c = makeCanvas(w, h); paintRaw(c, w, h, true, state.transparent);
   } else {
     if (!lastArt) return;
     c = makeCanvas(1, 1);
     const m = cellMetrics(PNG_FONT_PX);
     const scale = Math.min(1, 8000 / (lastArt.cols * m.w));     // keep exports under ~8000 px wide
-    drawArt(c, lastArt, PNG_FONT_PX, scale);
-    if (glitchActive()) {                          // FX reads pixels back: move onto a readback-friendly canvas
+    drawArt(c, lastArt, PNG_FONT_PX, scale, state.transparent);
+    if (postActive()) {                            // FX reads pixels back: move onto a readback-friendly canvas
       const g = makeCanvas(c.width, c.height); g.getContext("2d", { willReadFrequently: true }).drawImage(c, 0, 0); c = g;
     }
   }
-  if (glitchActive()) applyGlitch(c, glitchParams(glitchClock.t));
+  if (postActive()) applyPost(c, glitchClock.t, { clock: liveClock(), transparent: state.transparent });
   c.toBlob((blob) => blob ? download("ascii-art.png", blob) : toast("PNG export failed"), "image/png");
 }
 
@@ -2191,7 +2742,10 @@ async function recordVideo() {
   const ext = mime.startsWith("video/mp4") ? "mp4" : "webm";
   const H = state.vRes, W = Math.round(H * 16 / 9), fps = state.vFps, N = Math.round(state.vDur * fps);
   const out = makeCanvas(W, H), octx = out.getContext("2d", { willReadFrequently: true });
-  const is3d = state.mode === "3d", raw = state.render === "raw", fx = glitchActive();
+  const is3d = state.mode === "3d", isVid = state.mode === "video" && !!vid.kind, raw = state.render === "raw", fx = postActive();
+  const wasPlaying = vid.playing, keepT = isVid ? videoTime() : 0;
+  if (isVid) setVideoPlaying(false);
+  const clipT = (i) => (((i / fps) * state.vSpeed) % vid.duration);
   const motion = state.vMotion === "loop" ? (state.motion === "tumble" ? "tumble" : "turntable") : "orbit";
   const frameBase = makeCanvas(W, H), fctx = frameBase.getContext("2d");
   const rawTmp = makeCanvas(1, 1);
@@ -2211,18 +2765,19 @@ async function recordVideo() {
       paintArt(fctx, art, PREVIEW_FONT_PX, s, (W - aw * s) / 2, (H - ah * s) / 2);
     }
   };
-  const paint = (i) => {
+  const paint = async (i) => {
     if (is3d) { renderScene((i / N) * Math.PI * 2, motion); paintBase(); }
+    else if (isVid) { await seekVideo(clipT(i)); paintBase(); }
     else if (i === 0) paintBase();                // 2D base is static; only the glitch moves
     octx.drawImage(frameBase, 0, 0);
-    if (fx) applyGlitch(out, glitchParams(i / fps));
+    if (fx) applyPost(out, i / fps, { clock: isVid ? clipT(i) : i / fps });
     if (i % 3 === 0) {                            // keep the stage alive while recording
       const a = $("art"), ac = a.getContext("2d"), k = Math.min(a.width / W, a.height / H);
       ac.fillStyle = "#000"; ac.fillRect(0, 0, a.width, a.height);
       ac.drawImage(out, (a.width - W * k) / 2, (a.height - H * k) / 2, W * k, H * k);
     }
   };
-  paint(0);
+  await paint(0);
   const stream = out.captureStream(0);
   const track = stream.getVideoTracks()[0];
   const manual = typeof track.requestFrame === "function";
@@ -2230,21 +2785,28 @@ async function recordVideo() {
   let recorder;
   try {
     recorder = new MediaRecorder(useStream, { mimeType: mime || undefined, videoBitsPerSecond: H >= 1080 ? 16e6 : 8e6 });
-  } catch (e) { toast("Could not start recording: " + e.message); return; }
+  } catch (e) { toast("Could not start recording: " + e.message); if (isVid) setVideoPlaying(wasPlaying); return; }
   const chunks = [];
   recorder.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
   recording = { cancel: false };
   setRecordingUi(true, 0, `${W}×${H} · ${fps} fps · ${ext.toUpperCase()}`);
   recorder.start(250);
   if (manual) track.requestFrame();
-  const t0 = performance.now();
-  let late = 0;                                   // frames that finished after their slot
+  /* Each frame is shown for exactly 1/fps of recorded time. While the next frame
+     renders (3D raster, video seek, FX), the recorder is paused, so slow frames
+     never stretch the clip: a 3 s export is 3 s long on any machine. */
+  const canPause = manual && typeof recorder.pause === "function";
+  let late = 0, tFrame = performance.now();      // frames that took longer than real time to render
   for (let i = 1; i < N && !recording.cancel; i++) {
-    const slot = t0 + (i * 1000) / fps, wait = slot - performance.now();
-    await sleep(Math.max(0, wait));               // always yield so the recorder can take each frame
-    paint(i);
+    const wait = tFrame + 1000 / fps - performance.now();
+    await sleep(Math.max(0, wait));               // hold the previous frame for its slot (and yield)
+    if (canPause) recorder.pause();
+    const r0 = performance.now();
+    await paint(i);
+    if (performance.now() - r0 > 1000 / fps) late++;
+    if (canPause) recorder.resume();
     if (manual) track.requestFrame();
-    if (performance.now() - slot > 1000 / fps) late++;
+    tFrame = performance.now();
     setRecordingUi(true, (i + 1) / N);
   }
   await sleep(1000 / fps);
@@ -2253,20 +2815,22 @@ async function recordVideo() {
   const cancelled = recording.cancel;
   recording = null;
   setRecordingUi(false);
+  if (isVid) { await seekVideo(keepT); setVideoPlaying(wasPlaying); }
   requestRender();
   if (cancelled) { toast("Recording cancelled"); return; }
   const blob = new Blob(chunks, { type: mime || "video/webm" });
-  download(is3d ? `ascii-3d-${state.vMotion}-${state.vDur}s-${H}p.${ext}` : `ascii-2d-glitch-${state.vDur}s-${H}p.${ext}`, blob);
-  toast(late > N * 0.05
+  download(is3d ? `ascii-3d-${state.vMotion}-${state.vDur}s-${H}p.${ext}`
+           : isVid ? `ascii-video-${state.vDur}s-${H}p.${ext}` : `ascii-2d-glitch-${state.vDur}s-${H}p.${ext}`, blob);
+  toast(late > N * 0.05 && !canPause
     ? `Saved ${ext.toUpperCase()} · this device rendered some frames slower than real time; for smoother motion try 720p or a smaller width`
-    : `Saved ${ext.toUpperCase()} video · ${(blob.size / 1e6).toFixed(1)} MB`);
+    : `Saved ${ext.toUpperCase()} video · ${(blob.size / 1e6).toFixed(1)} MB` + (late > N * 0.05 ? " · slow frames were rendered with the recorder paused, so the clip length holds" : ""));
 }
 function setRecordingUi(on, progress, note) {
   document.body.classList.toggle("busy", !!on);
   $("recProg").classList.toggle("hidden", !on);
   $("recBtn").disabled = !!on;
   $("recDot").className = "dot" + (on ? " rec" : "");
-  $("hudDot").className = "dot" + (on ? " rec" : state.mode === "3d" && state.playing ? " live" : "");
+  $("hudDot").className = "dot" + (on ? " rec" : (state.mode === "3d" && state.playing) || (state.mode === "video" && vid.playing) ? " live" : "");
   $("recLbl").textContent = on ? "Recording…" : "Record video";
   if (on && progress != null) { $("recBar").style.width = (progress * 100).toFixed(1) + "%"; $("recPct").textContent = Math.round(progress * 100) + "%"; }
   if (note) $("recNote").textContent = note;
@@ -2309,7 +2873,7 @@ function showPane(id, show) {
   if (show && !was) { el.classList.remove("pane"); void el.offsetWidth; el.classList.add("pane"); }  // replay entrance
 }
 function syncUi() {
-  const is3d = state.mode === "3d";
+  const is3d = state.mode === "3d", isVid = state.mode === "video";
   setPressed("modeSeg", state.mode);
   setPressed("styleSeg", state.style);
   setPressed("colorSeg", state.colorMode);
@@ -2327,11 +2891,12 @@ function syncUi() {
   setPressed("fitSeg", state.fit ? "fit" : "free");
   for (const b of $("themes").children) b.setAttribute("aria-pressed", String(b.dataset.fg === state.fg && b.dataset.bg === state.bg));
 
-  showPane("pane2d", !is3d);
+  showPane("pane2d", state.mode === "2d");
+  showPane("paneVideo", isVid);
   showPane("pane3d", is3d);
   const g = state.glitch, raw = state.render === "raw";
-  showPane("videoBox", is3d || (g.enabled && g.animate));
-  $("videoTitle").textContent = is3d ? "Rotating video" : "Glitch loop video";
+  showPane("videoBox", is3d || isVid || (g.enabled && g.animate));
+  $("videoTitle").textContent = is3d ? "Rotating video" : isVid ? "Clip video" : "Glitch loop video";
   $("vMotionWrap").classList.toggle("hidden", !is3d);
   setPressed("renderSeg", state.render);
   showPane("rawNote", raw);
@@ -2350,8 +2915,9 @@ function syncUi() {
   $("resetView").classList.toggle("hidden", !is3d);
   $("hint").style.opacity = is3d ? "1" : "0";
   $("art").classList.toggle("orbit", is3d);
-  $("dropT1").textContent = is3d ? "Drop an .obj or .stl model" : "Drop an image or click to browse";
+  $("dropT1").textContent = is3d ? "Drop an .obj or .stl model" : isVid ? "Drop a video or click to browse" : "Drop an image or click to browse";
   $("dropT2").innerHTML = is3d ? "OBJ · STL (ASCII &amp; binary) · auto-centred and scaled"
+                       : isVid ? "MP4 · WebM · MOV · OGV · or use the demo clip"
                                : "PNG · JPG · WebP · GIF · or paste <kbd>Ctrl</kbd>/<kbd>⌘</kbd><kbd>V</kbd>";
   $("compareLbl").textContent = is3d ? "Shaded render" : "Compare original";
 
@@ -2384,7 +2950,37 @@ function syncUi() {
   $("maskVal").textContent = state.mask;
   $("playLbl").textContent = state.playing ? "Pause rotation" : "Play rotation";
   $("playDot").className = "dot" + (state.playing ? " live" : "");
-  $("hudDot").className = "dot" + (recording ? " rec" : is3d && state.playing ? " live" : "");
+  $("hudDot").className = "dot" + (recording ? " rec" : (is3d && state.playing) || (isVid && vid.playing) ? " live" : "");
+  // Round 6 controls
+  setPressed("vSpeedSeg", state.vSpeed);
+  updateVideoUi();
+  setPressed("fxTabSeg", state.fxTab);
+  for (const [t, id] of [["glitch", "fxTabGlitch"], ["crt", "fxTabCrt"], ["arg", "fxTabArg"]]) $(id).classList.toggle("hidden", state.fxTab !== t);
+  const c = state.crt, a = state.arg;
+  for (const [id, k] of [["crtCurve", "curve"], ["crtBloom", "bloom"]]) { $(id).value = c[k]; paintRange($(id)); $(id + "Val").textContent = c[k]; }
+  $("hudOn").checked = c.hud; $("hudFields").classList.toggle("hidden", !c.hud);
+  for (const [id, k] of [["hudTl", "tl"], ["hudTr", "tr"], ["hudBl", "bl"]]) if (document.activeElement !== $(id)) $(id).value = c[k];
+  $("argOn").checked = a.enabled; $("argFields").classList.toggle("hidden", !a.enabled);
+  if (document.activeElement !== $("argText")) $("argText").value = a.text;
+  setPressed("argMethodSeg", a.method); setPressed("argChanSeg", a.channel);
+  $("argChanWrap").classList.toggle("hidden", a.method !== "channel");
+  $("argAmtWrap").classList.toggle("hidden", a.method === "inject");
+  const amt = $("argAmt"), lev = a.method === "levels";
+  amt.min = lev ? 3 : 2; amt.max = lev ? 8 : 24; amt.value = lev ? a.lift : a.delta; paintRange(amt);
+  $("argAmtLbl").textContent = lev ? "Luminance lift" : "Stealth delta";
+  $("argAmtVal").textContent = "+" + (lev ? a.lift : a.delta);
+  $("argReveal").classList.toggle("on", a.reveal);
+  $("argRevealLbl").textContent = a.reveal ? "Revealing clue · click to hide" : "Preview clue (reveal)";
+  $("argNote").textContent = a.method === "inject"
+    ? (state.render === "raw" ? "ASCII Inject needs ASCII mode (Raw has no text buffer)." : "Woven into the character grid on one row: survives Copy, .txt, .html, .png and video.")
+    : a.method === "channel" ? `Hidden at +${a.delta} in the ${a.channel === "r" ? "red" : "blue"} channel. Reveal it by isolating that channel or pushing its levels. Survives .png and sprite sheets; video compression usually erases it.`
+    : `Lifted +${a.lift} in luminance. Invert or brighten the image to see it. Survives .png and sprite sheets; video compression usually erases it.`;
+  $("transBg").checked = state.transparent;
+  showPane("sheetBox", sheetAvailable());
+  setPressed("sheetFramesSeg", state.sheetFrames); setPressed("sheetColsSeg", state.sheetCols);
+  const [fw, fh] = frameSize(), sc = Math.min(state.sheetCols, state.sheetFrames), sr = Math.ceil(state.sheetFrames / sc);
+  $("sheetNote").textContent = `${is3d ? "360° turn" : isVid ? "Whole clip" : "Glitch steps"} · ${state.sheetFrames} frames of ${fw}×${fh} px → ${fw * sc}×${fh * sr} px sheet` +
+    (state.transparent ? " · transparent" : "");
   $("frame").classList.toggle("compare2d", state.compare && !is3d);
   $("compare").checked = state.compare;
   requestAnimationFrame(placeIndicators);
@@ -2406,8 +3002,10 @@ function el(tag, cls, text) {
 }
 function setMode(mode) {
   if (recording) return;
+  if (state.mode === "video" && mode !== "video") setVideoPlaying(false);
   state.mode = mode;
-  if (mode === "2d") { source = image2d; sampleCache.clear(); }
+  if (mode === "2d") { source = image2d; sampleCache.clear(); $("original").src = image2d.canvas.toDataURL("image/png"); }
+  if (mode === "video") { if (!vid.kind) useDemoClip(); else videoFrameToSource(); setVideoPlaying(!reduceMotion); }
   if (mode === "3d" && state.compare) state.compare = false;
   syncUi(); requestRender();
 }
@@ -2419,8 +3017,9 @@ function applyLook(look) {
   if (look.mode && look.mode !== state.mode) setMode(look.mode);
   Object.assign(state, DEFAULT_ADJUST, { cols: state.cols, render: "ascii" }, look.set);
   const g = state.glitch;
-  Object.assign(g, { enabled: !!look.fx, animate: !!look.animate, rgb: 0, angle: 0, tear: 0, sort: 0, vhs: 0, scan: 0, noise: 0 },
+  Object.assign(g, { enabled: !!look.fx || state.arg.enabled, animate: !!look.animate, rgb: 0, angle: 0, tear: 0, sort: 0, vhs: 0, scan: 0, noise: 0 },
                 look.fx ? GLITCH_PRESETS[look.fx] : {});
+  Object.assign(state.crt, { curve: 0, bloom: 0, hud: false });     // stamp texts are kept
   syncUi(); requestRender(); toast(look.name);
 }
 
@@ -2534,8 +3133,9 @@ function init() {
   const dz = $("dropzone"), file = $("file");
   const openFile = (f) => {
     if (isModelFile(f)) loadModelFile(f);
+    else if (isVideoFile(f)) loadVideoFile(f);
     else if (isImageFile(f)) loadFromBlob(f);
-    else toast("Use an image (PNG, JPG, WebP, GIF) or a 3D model (.obj, .stl)");
+    else toast("Use an image (PNG, JPG, WebP, GIF), a video (MP4, WebM, MOV, OGV) or a 3D model (.obj, .stl)");
   };
   dz.addEventListener("click", () => file.click());
   dz.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); file.click(); } });
@@ -2550,11 +3150,11 @@ function init() {
   window.addEventListener("dragover", (e) => e.preventDefault());
   window.addEventListener("drop", (e) => {
     e.preventDefault(); dragDepth = 0; document.body.classList.remove("dragging");
-    const f = [...(e.dataTransfer?.files || [])].find((f) => isImageFile(f) || isModelFile(f));
-    if (f) openFile(f); else toast("Drop an image (PNG, JPG, WebP, GIF, BMP, AVIF) or a model (.obj, .stl)");
+    const f = [...(e.dataTransfer?.files || [])].find((f) => isImageFile(f) || isModelFile(f) || isVideoFile(f));
+    if (f) openFile(f); else toast("Drop an image (PNG, JPG, WebP, GIF, BMP, AVIF), a video (MP4, WebM, MOV, OGV) or a model (.obj, .stl)");
   });
   window.addEventListener("paste", (e) => {
-    if (e.target && (e.target.id === "customRamp" || e.target.id === "phrase")) return;
+    if (e.target && e.target.matches && e.target.matches("input, textarea")) return;
     const item = [...(e.clipboardData?.items || [])].find((i) => i.kind === "file" && i.type.startsWith("image/"));
     if (item) { e.preventDefault(); loadFromBlob(item.getAsFile()); }
   });
@@ -2598,6 +3198,45 @@ function init() {
   $("htmlBtn").addEventListener("click", exportHtml);
   $("pngBtn").addEventListener("click", exportPng);
   $("recBtn").addEventListener("click", recordVideo);
+  $("transBg").addEventListener("change", (e) => { state.transparent = e.target.checked; syncUi(); });
+  bindChoice("sheetFramesSeg", "sheetFrames", true);
+  bindChoice("sheetColsSeg", "sheetCols", true);
+  $("sheetBtn").addEventListener("click", exportSheet);
+
+  // video controls
+  $("demoClip").addEventListener("click", () => {
+    useDemoClip(); if (state.mode !== "video") setMode("video"); else { setVideoPlaying(!reduceMotion); syncUi(); }
+    if (typeof frameLock === "function") frameLock();
+  });
+  $("vidPlay").addEventListener("click", () => { setVideoPlaying(!vid.playing); syncUi(); });
+  $("vidPos").addEventListener("input", async (e) => {
+    scrubbing = true; setVideoPlaying(false);
+    await seekVideo((+e.target.value / 1000) * vid.duration);
+    scrubbing = false; updateVideoUi(); requestRender();
+  });
+  $("vSpeedSeg").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-v]"); if (!b) return;
+    state.vSpeed = +b.dataset.v; if (vid.el) vid.el.playbackRate = state.vSpeed; syncUi();
+  });
+
+  // 05 // FX & ARG tabs
+  const postDirty = () => { dirty = true; };
+  $("fxTabSeg").addEventListener("click", (e) => { const b = e.target.closest("button[data-v]"); if (b) { state.fxTab = b.dataset.v; syncUi(); } });
+  for (const [id, k] of [["crtCurve", "curve"], ["crtBloom", "bloom"]]) $(id).addEventListener("input", (e) => { state.crt[k] = +e.target.value; syncUi(); postDirty(); });
+  $("hudOn").addEventListener("change", (e) => { state.crt.hud = e.target.checked; syncUi(); postDirty(); });
+  for (const [id, k] of [["hudTl", "tl"], ["hudTr", "tr"], ["hudBl", "bl"]]) $(id).addEventListener("input", (e) => { state.crt[k] = e.target.value; postDirty(); });
+  $("argOn").addEventListener("change", (e) => { state.arg.enabled = e.target.checked; if (!e.target.checked) state.arg.reveal = false; syncUi(); requestRender(); });
+  $("argText").addEventListener("input", (e) => { state.arg.text = e.target.value; requestRender(); });
+  $("argMethodSeg").addEventListener("click", (e) => { const b = e.target.closest("button[data-v]"); if (b) { state.arg.method = b.dataset.v; syncUi(); requestRender(); } });
+  $("argChanSeg").addEventListener("click", (e) => { const b = e.target.closest("button[data-v]"); if (b) { state.arg.channel = b.dataset.v; syncUi(); postDirty(); } });
+  $("argAmt").addEventListener("input", (e) => { state.arg[state.arg.method === "levels" ? "lift" : "delta"] = +e.target.value; syncUi(); postDirty(); });
+  $("argReveal").addEventListener("click", () => { state.arg.reveal = !state.arg.reveal; syncUi(); postDirty(); });
+
+  // custom look bank
+  loadBank(); renderBank();
+  $("bankExport").addEventListener("click", exportBank);
+  $("bankImport").addEventListener("click", () => $("bankFile").click());
+  $("bankFile").addEventListener("change", (e) => { const f = e.target.files[0]; if (f) importBank(f); e.target.value = ""; });
   $("recCancel").addEventListener("click", () => { if (recording) recording.cancel = true; });
   $("recNote").textContent = videoSupportNote();
 
@@ -2638,8 +3277,8 @@ function decodeText(el, text, ms, pool) {
 }
 let lastHudLabel = "";
 function syncHudLabel(force) {
-  const t = (state.mode === "3d" ? "3D" : "2D") + " // " + (state.render === "raw" ? "RAW" : STYLE_LABELS[state.style]) +
-            (glitchActive() ? " + FX" : "");
+  const t = (state.mode === "3d" ? "3D" : state.mode === "video" ? "VID" : "2D") + " // " + (state.render === "raw" ? "RAW" : STYLE_LABELS[state.style]) +
+            (postActive() ? " + FX" : "");
   if (t !== lastHudLabel || force) { lastHudLabel = t; decodeText($("hudLabel"), t, 220); }
 }
 function frameLock() {

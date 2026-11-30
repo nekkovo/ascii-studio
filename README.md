@@ -1,6 +1,6 @@
 # ASCII Studio
 
-Turn images and 3D models into ASCII art, glitch them, and export stills or looping video. It runs entirely in your browser from one self-contained HTML file, with no install, no server and no tracking.
+Turn images, video and 3D models into ASCII art, glitch them, dress them as CRT/CCTV footage, hide ARG clues in them, and export stills, sprite sheets or looping video. It runs entirely in your browser from one self-contained HTML file, with no install, no server and no tracking.
 
 **▶ Try it: https://nekkovo.github.io/ascii-studio/**
 
@@ -8,19 +8,25 @@ Turn images and 3D models into ASCII art, glitch them, and export stills or loop
 
 ## Features
 
-- **2D images**: drop, paste or browse a PNG, JPG, WebP or GIF.
+- **Images**: drop, paste or browse a PNG, JPG, WebP or GIF.
+- **Video**: load an MP4, WebM, MOV or OGV, or use the built-in CCTV Corridor demo clip. Play/pause, scrub with timecode, and 0.5× / 1× speed.
 - **3D models**: four built-in models, or upload your own `.obj` or `.stl` (ASCII and binary). Drag to orbit, scroll to zoom, and choose turntable, multi-angle or tumble motion with light presets.
 - **8 styles**: Classic, Contrast, Blocks, Braille, Halftone, Line Art, Etching and Custom (your own ramp or a repeating phrase).
 - **Colour**: monochrome themes, original colour, or palettes.
 - **6 dithering modes**: Off, Floyd–Steinberg, Atkinson, Bayer 4×4, Bayer 8×8 and Stipple.
 - **ASCII | Raw**: show the converted art, or the image or shaded model itself.
-- **Glitch FX rack**: RGB shift, slice tear, pixel sort/melt, VHS wave + CRT scanlines, and signal noise. It comes with 5 presets, a seeded Reroll and an animated mode.
-- **Export**: copy as text, `.txt`, `.html`, `.png`, and `.mp4` / `.webm` video (360° loops in 3D, animated glitch loops in 2D).
-- **8 Quick Looks**, including VHS Glitch and Chroma 3D.
+- **FX & ARG rack** (three tabs behind one master switch):
+  - **Glitch**: RGB shift, slice tear, pixel sort/melt, VHS wave + scanlines, and signal noise, with 5 presets, a seeded Reroll and an animated mode.
+  - **CRT & HUD**: screen curvature and vignette, phosphor bloom, and editable CCTV corner stamps (camera label, REC ● timecode, error line).
+  - **ARG Clue**: hide a clue in one colour channel, as a near-invisible level lift, or inside the ASCII text itself, with an on-screen reveal preview.
+- **Export**: copy as text, `.txt`, `.html`, `.png` (optionally with a transparent background), sprite sheets (8/12/16 frames, 4 or 8 columns) for game engines, and `.mp4` / `.webm` video (3D turntables, video clips, animated glitch loops).
+- **Quick Looks**: 8 built-in looks plus your own saved looks (+ Save Look), stored in the browser and exportable/importable as JSON.
 
 | Raw + Databend | VHS Tape |
 |---|---|
 | ![Raw image with Databend glitch](docs/raw-databend.jpg) | ![ASCII art with the VHS Tape preset](docs/vhs-tape.jpg) |
+
+![Video mode with CRT curvature, bloom and CCTV HUD stamps](docs/crt-hud.jpg)
 
 ## Run it locally
 
