@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060709">
 <title>ASCII Studio: Image &amp; 3D to ASCII Art</title>
 <style>
   :root {
@@ -706,11 +707,132 @@
   #intro.ready .iphase, #intro.ready .icount { color: var(--text); }
   @keyframes ledFlash { 0% { transform: scale(1.8); } 100% { transform: none; } }
 
-  @media (max-width: 900px) {
-    body { grid-template-columns: 1fr; grid-template-rows: auto 78vh; overflow: auto; height: auto; }
-    #panel { border-right: 0; border-bottom: 1px solid var(--edge); overflow: visible; }
-    .hud { max-width: calc(100% - 20px); overflow-x: auto; }
-    #viewport { padding: 76px 24px 40px; }
+  /* ============ Round 11: phones, tablets & touch ============ */
+  body { height: 100vh; height: 100dvh; }
+  .hud { top: calc(16px + env(safe-area-inset-top)); }
+  #panel { padding-bottom: calc(40px + env(safe-area-inset-bottom)); padding-left: env(safe-area-inset-left); }
+  #toast { bottom: calc(24px + env(safe-area-inset-bottom)); }
+  .jump, .hudbtn, .hud .xsep { display: none; }
+  .camctl { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+  .camctl .sw-row { flex: 1; }
+  .camctl .chip { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+  .camctl .chip b { font: 600 9.5px var(--mono); letter-spacing: .12em; color: var(--signal); }
+  .hudbtn {
+    align-items: center; gap: 6px; height: 26px; padding: 0 9px 0 8px; border-radius: 7px; cursor: pointer;
+    border: 1px solid var(--hair); background: rgba(255,255,255,.03); color: var(--label);
+    font: 600 10px var(--mono); letter-spacing: .12em; text-transform: uppercase;
+    transition: color var(--fast), border-color var(--fast), box-shadow var(--fast);
+  }
+  .hudbtn svg { width: 12px; height: 12px; flex: none; }
+  .hudbtn[aria-pressed=true] { color: #fff; border-color: rgba(34,197,94,.55); box-shadow: 0 0 10px rgba(34,197,94,.2); }
+
+  /* iPad landscape & small laptops: keep two columns, slimmer console */
+  @media (min-width: 960px) and (max-width: 1140px) {
+    body { grid-template-columns: 310px minmax(0, 1fr); }
+    .brand { padding: 20px 18px 16px; }
+    .modebar, .looks, .lookbank { padding-left: 18px; padding-right: 18px; }
+    .block { padding: 20px 18px; }
+    #viewport { padding: 76px 32px 40px; }
+  }
+
+  /* phones & portrait tablets: stage pinned on top, console drawer below */
+  @media (max-width: 959px) {
+    body {
+      --stageH: max(240px, 44dvh);
+      grid-template-columns: minmax(0, 1fr); grid-template-rows: var(--stageH) minmax(0, 1fr);
+      transition: grid-template-rows 420ms var(--spring);
+    }
+    #stage { grid-row: 1; grid-column: 1; box-shadow: 0 1px 0 #0a0b0e, 0 10px 30px rgba(0,0,0,.45); z-index: 3; }
+    #panel {
+      grid-row: 2; grid-column: 1; border-right: 0; box-shadow: inset 0 1px 0 rgba(255,255,255,.035);
+      overscroll-behavior: contain; touch-action: pan-y;
+      padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right);
+    }
+    #viewport { padding: 62px 16px 18px; }
+    .hud { top: calc(10px + env(safe-area-inset-top)); max-width: calc(100% - 16px); }
+    .hudbtn, .hud .xsep { display: inline-flex; }
+    .hint { left: 14px; bottom: 10px; }
+    .jump {
+      display: flex; position: sticky; top: 0; z-index: 6; gap: 6px; padding: 8px 12px;
+      overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+      background: rgba(16,18,23,.9); border-bottom: 1px solid var(--hair);
+      backdrop-filter: blur(14px) saturate(115%); -webkit-backdrop-filter: blur(14px) saturate(115%);
+    }
+    .jump::-webkit-scrollbar { display: none; }
+    .jump button {
+      flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 12px;
+      border-radius: 999px; border: 1px solid var(--hair); background: var(--matte); color: var(--label); cursor: pointer;
+      font: 600 10.5px var(--mono); letter-spacing: .12em; text-transform: uppercase;
+      transition: color var(--fast), background var(--fast), border-color var(--fast);
+    }
+    .jump button b { color: var(--faint); font-weight: 600; transition: color var(--fast); }
+    .jump button.on { color: var(--text); background: var(--matte-on); border-color: var(--hair-3); }
+    .jump button.on b { color: var(--signal); }
+  }
+  @media (min-width: 601px) and (max-width: 959px) { body { --stageH: max(240px, 48dvh); } }
+  body.stage-expanded { --stageH: 78dvh; }
+
+  /* phones held sideways: too short to stack, so console left / stage right */
+  @media (max-width: 959px) and (orientation: landscape) and (max-height: 520px) {
+    body { grid-template-columns: minmax(260px, 38%) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+    #stage { grid-row: 1; grid-column: 2; }
+    #panel { grid-row: 1; grid-column: 1; padding-right: 0; }
+    #stage::before, #stage::after, .hudbtn, .hud .xsep { display: none; }
+    #viewport { padding: 92px 12px 12px; padding-right: calc(12px + env(safe-area-inset-right)); }
+    .hud { flex-wrap: wrap; justify-content: center; row-gap: 4px; height: auto; padding: 4px; white-space: normal; width: max-content; }
+    .hud .stat { flex: 1 1 100%; justify-content: center; min-width: 0; }
+    .hud .stat + .sep { display: none; }
+    #stats { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .hud input[type=range] { width: 60px; }
+  }
+
+  /* narrow phones: no rulers, two-line HUD, nothing overflowing sideways */
+  @media (max-width: 600px) {
+    #stage::before, #stage::after { display: none; }
+    #viewport { padding: 100px 10px 12px; }
+    .hud {
+      flex-wrap: wrap; justify-content: center; row-gap: 4px; height: auto; padding: 4px; white-space: normal;
+      width: max-content; max-width: calc(100% - 12px);
+    }
+    .hud .stat { flex: 1 1 calc(100% - 104px); justify-content: flex-start; min-width: 0; }
+    .hud .stat + .sep, .hud .xsep { display: none; }
+    .hudbtn { order: 1; }                                 /* row 1: status + Expand */
+    .hud .pill, .hud .sep, .hud .seg, .hud input[type=range], #zoomVal { order: 2; }   /* row 2: view controls */
+    #stats { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .hud .pill { padding: 0 6px 0 4px; }
+    .hud input[type=range] { width: 60px; margin: 0 2px; }
+    .hud .seg.sm button { padding: 3px 8px; }
+    #zoomVal { width: 32px; padding-right: 4px; }
+    .brand { padding: 18px 16px 14px; }
+    .modebar, .looks, .lookbank { padding-left: 16px; padding-right: 16px; }
+    .block { padding: 20px 16px; }
+    .styles { gap: 5px; }
+    .row2 > *, .row3 > *, .colors > *, .hudcolors > * { min-width: 0; }
+    .fld { grid-template-columns: 72px minmax(0, 1fr); }
+  }
+
+  /* smallest phones (≤360 px): the Compare switch keeps its tooltip but drops the words */
+  @media (max-width: 360px) { #compareLbl { display: none; } .hud .seg.sm button { padding: 3px 7px; } }
+
+  /* touch: comfortable targets, wide slider hit areas, no stuck hover */
+  @media (pointer: coarse) {
+    .chip, .look, .pal, .act, .btn, .cpick, .seg button { min-height: 40px; }
+    .card { min-height: 64px; }
+    .sw-row { min-height: 42px; }
+    .hud { height: auto; min-height: 44px; }
+    .hud .seg.sm button, .hud .pill, .hudbtn { min-height: 34px; }
+    input[type=range] {
+      height: 28px; margin: 2px 0;
+      background-size: 100% 2px; background-position: center; background-repeat: no-repeat;
+    }
+    input[type=range]::-webkit-slider-thumb { width: 20px; height: 20px; }
+    input[type=range]::-moz-range-thumb { width: 20px; height: 20px; }
+    .sl { margin-bottom: 10px; }
+  }
+  #art.orbit { touch-action: none; }
+  @media (hover: none) {
+    .sheen::before, .sheen::after { display: none; }
+    .hud .pill:hover { background: transparent; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -733,13 +855,16 @@
 </div>
 
 <aside id="panel">
+  <nav class="jump" id="jumpBar" aria-label="Jump to section">
+    <button type="button" data-t="secSource"><b>01</b>Source</button><button type="button" data-t="secStyle"><b>02</b>Style</button><button type="button" data-t="secColor"><b>03</b>Color</button><button type="button" data-t="secAdjust"><b>04</b>Adjust</button><button type="button" data-t="fxBlock"><b>05</b>FX</button><button type="button" data-t="secExport"><b>06</b>Export</button>
+  </nav>
   <div class="brand">
     <div class="mark" id="mark" aria-hidden="true"></div>
     <div>
       <div class="word" id="word">ASCII STUDIO</div>
       <div class="sub">Images, video &amp; 3D models, drawn in type</div>
     </div>
-    <span class="tag">R10</span>
+    <span class="tag">R11</span>
   </div>
 
   <div class="modebar">
@@ -755,7 +880,7 @@
   <div class="lookbank"><button class="act" id="bankExport" title="Download your saved looks as JSON">Export JSON</button><button class="act" id="bankImport" title="Load looks from a JSON file">Import JSON</button><input id="bankFile" type="file" accept=".json,application/json" hidden></div>
 
   <!-- 01 SOURCE -->
-  <div class="block">
+  <div class="block" id="secSource">
     <div class="label"><span><span class="n">01 //</span>Source</span><button class="act hidden" id="resetView">Reset view</button></div>
     <div class="drop" id="dropzone" tabindex="0" role="button" aria-label="Choose a file">
       <div class="ico" aria-hidden="true">
@@ -774,7 +899,10 @@
 
     <div id="paneVideo" class="pane hidden">
       <div class="chips"><button class="chip" id="demoClip">CCTV Corridor · demo</button><button class="chip" id="liveCam" title="Use your webcam as a live source"><span class="dot" id="liveCamDot"></span><span id="liveCamLbl">Live Cam</span></button></div>
-      <label class="sw-row hidden" id="camMirrorRow" style="margin-top:6px">Mirror<input id="camMirror" type="checkbox" checked><span class="tr"></span></label>
+      <div class="camctl hidden" id="camMirrorRow">
+        <label class="sw-row">Mirror<input id="camMirror" type="checkbox" checked><span class="tr"></span></label>
+        <button class="chip hidden" id="camFlip" type="button" title="Switch between the front and rear cameras">Flip camera <b id="camFlipLbl">FRONT</b></button>
+      </div>
       <div class="vidname" id="vidName"></div>
       <div class="vidctl">
         <button class="btn play sheen" id="vidPlay" style="width:100%"><span class="dot" id="vidDot"></span><span id="vidPlayLbl">Play</span></button>
@@ -810,7 +938,7 @@
   </div>
 
   <!-- 02 STYLE -->
-  <div class="block">
+  <div class="block" id="secStyle">
     <div class="label"><span><span class="n">02 //</span>Style</span></div>
     <div class="seg sm" id="renderSeg" style="margin-bottom:10px"><span class="ind"></span>
       <button data-v="ascii">ASCII</button><button data-v="raw">Raw</button>
@@ -845,7 +973,7 @@
   </div>
 
   <!-- 03 COLOR -->
-  <div class="block">
+  <div class="block" id="secColor">
     <div class="label"><span><span class="n">03 //</span>Color</span></div>
     <div class="seg" id="colorSeg"><span class="ind"></span>
       <button data-v="mono">Monochrome</button><button data-v="color">Original</button><button data-v="palette">Palette</button>
@@ -873,7 +1001,7 @@
   </div>
 
   <!-- 04 ADJUST -->
-  <div class="block">
+  <div class="block" id="secAdjust">
     <div class="label"><span><span class="n">04 //</span>Adjust</span><button class="act" id="resetBtn">Reset</button></div>
     <div class="sl"><div class="h"><span>Width</span><span class="v" id="colsVal"></span></div>
       <input id="cols" type="range" min="40" max="240" step="1" value="120"></div>
@@ -983,7 +1111,7 @@
   </div>
 
   <!-- 06 EXPORT -->
-  <div class="block">
+  <div class="block" id="secExport">
     <div class="label"><span><span class="n">06 //</span>Export</span></div>
     <button class="btn primary sheen" id="copyBtn"><span>Copy plain text</span><span class="swp"></span></button>
     <div class="gap"></div>
@@ -1036,11 +1164,13 @@
   <div class="hud" id="hud">
     <span class="stat"><span class="dot" id="hudDot"></span><span class="hlabel" id="hudLabel">2D // CLASSIC</span><span id="stats">-</span></span>
     <span class="sep"></span>
-    <label class="pill"><input id="compare" type="checkbox"><span class="tr"></span><span id="compareLbl">Compare original</span></label>
+    <label class="pill" id="comparePill" title="Compare original"><input id="compare" type="checkbox" aria-label="Compare original"><span class="tr"></span><span id="compareLbl">Compare original</span></label>
     <span class="sep"></span>
     <div class="seg sm" id="fitSeg"><span class="ind"></span><button data-v="fit">Fit</button><button data-v="free">Zoom</button></div>
     <input id="zoom" type="range" min="25" max="400" step="5" value="100" aria-label="Zoom">
     <span id="zoomVal">Fit</span>
+    <span class="sep xsep"></span>
+    <button class="hudbtn" id="stageExpand" type="button" aria-pressed="false" title="Expand the stage"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2H2v4M10 2h4v4M6 14H2v-4M10 14h4v-4"/></svg><span id="stageExpandLbl">Expand</span></button>
   </div>
   <div class="hint" id="hint">Drag to orbit · Scroll to zoom</div>
   <div id="dropOverlay"><div>Drop to convert</div></div>
@@ -1128,7 +1258,7 @@ const state = {
   render: "ascii",
   glitch: { enabled: false, animate: false, seed: 1, rgb: 0, angle: 0, tear: 0, sort: 0, vhs: 0, scan: 0, noise: 0 },
   // Round 6
-  vSpeed: 1, fxTab: "glitch", camMirror: true,
+  vSpeed: 1, fxTab: "glitch", camMirror: true, camFacing: "user",
   crt: { curve: 0, bloom: 0, mask: 0, jitter: 0, roll: 0, flicker: 0, hud: false, hudAuto: true, hudInk: "#e8edf5", hudAccent: "#22c55e", hudRec: "#ff3b30", tl: "CAM_03 // BAD_SECTOR", tr: "REC", bl: "ERR://SECTOR_04F CORRUPTED" },
   arg: { enabled: false, text: "THE KEY IS UNDER SECTOR 7", method: "channel", channel: "b", delta: 6, lift: 5, reveal: false,
          cipher: "plain", shift: 13, hexMode: "hex", layout: "center", strength: 55, font: "mono" },
@@ -2468,6 +2598,8 @@ function updateVideoUi() {
   $("vidPos").classList.toggle("hidden", cam);
   $("vidSpeedRow").classList.toggle("hidden", cam);
   $("camMirrorRow").classList.toggle("hidden", !cam);
+  $("camFlip").classList.toggle("hidden", !(cam && camCount > 1));
+  $("camFlipLbl").textContent = state.camFacing === "environment" ? "REAR" : "FRONT";
   if (!scrubbing && !cam) { $("vidPos").value = Math.round((t / d) * 1000); paintRange($("vidPos")); }
   $("vidPlayLbl").textContent = cam ? (vid.playing ? "Freeze frame" : "Resume live") : vid.playing ? "Pause" : "Play";
   $("vidDot").className = "dot" + (vid.playing ? " live" : "");
@@ -2522,16 +2654,22 @@ function camErrorMessage(e) {
   if (n === "SecurityError") return "This page isn't allowed to use the camera (it may be embedded or opened from file://). Try the https:// version.";
   return "Couldn't start the camera" + (e && e.message ? `: ${e.message}` : ".");
 }
+let camCount = 0;                                   // video inputs seen after permission (Flip shows when > 1)
+async function countCams() {
+  try { camCount = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === "videoinput").length; }
+  catch (e) { camCount = 0; }
+  updateVideoUi();
+}
 async function startCam() {
-  if (recording) return;
-  if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function") { toast(camErrorMessage({ name: "SecurityError" })); return; }
+  if (recording) return false;
+  if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function") { toast(camErrorMessage({ name: "SecurityError" })); return false; }
   $("liveCam").disabled = true; $("liveCamLbl").textContent = "Starting…";
   let stream;
   try {
-    stream = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: state.camFacing, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
   } catch (e) {
     $("liveCam").disabled = false; $("liveCamLbl").textContent = "Live Cam";
-    toast(camErrorMessage(e)); return;
+    toast(camErrorMessage(e)); return false;
   }
   const v = document.createElement("video");
   v.muted = true; v.playsInline = true; v.autoplay = true; v.srcObject = stream;
@@ -2541,7 +2679,7 @@ async function startCam() {
   } catch (e) {
     stream.getTracks().forEach((t) => t.stop());
     $("liveCam").disabled = false; $("liveCamLbl").textContent = "Live Cam";
-    toast(camErrorMessage(e)); return;
+    toast(camErrorMessage(e)); return false;
   }
   // release whatever was playing before
   stopCam();
@@ -2554,8 +2692,28 @@ async function startCam() {
   $("liveCam").disabled = false; $("liveCamLbl").textContent = "Live Cam";
   if (state.mode !== "video") setMode("video");
   else { videoFrameToSource(); setVideoPlaying(true); syncUi(); }
+  // trust what the device actually opened (laptops report no facingMode; keep the request then)
+  const fm = (stream.getVideoTracks()[0]?.getSettings?.() || {}).facingMode;
+  if (fm === "user" || fm === "environment") state.camFacing = fm;
+  countCams();
   if (typeof frameLock === "function") frameLock();
-  toast(`Live Cam · ${v.videoWidth}×${v.videoHeight}`);
+  toast(`Live Cam${camCount > 1 ? (state.camFacing === "environment" ? " · rear" : " · front") : ""} · ${v.videoWidth}×${v.videoHeight}`);
+  return true;
+}
+// Front ↔ rear. Phones usually open one camera at a time, so release the current one first;
+// rear cameras start un-mirrored, selfie cameras mirrored (Mirror stays user-toggleable).
+async function flipCam() {
+  if (vid.kind !== "cam" || recording) return;
+  const prev = state.camFacing, prevMirror = state.camMirror;
+  state.camFacing = prev === "environment" ? "user" : "environment";
+  state.camMirror = state.camFacing === "user";
+  $("camFlip").disabled = true;
+  if (vid.stream) vid.stream.getTracks().forEach((t) => t.stop());
+  let ok = await startCam();
+  if (!ok) { state.camFacing = prev; state.camMirror = prevMirror; ok = await startCam(); }
+  $("camFlip").disabled = false;
+  if (!ok && state.mode === "video" && vid.kind !== "cam") { useDemoClip(); setVideoPlaying(!reduceMotion); }
+  syncUi();
 }
 window.addEventListener("pagehide", stopCam);
 
@@ -3689,6 +3847,9 @@ function videoSupportNote() {
    ===================================================================== */
 const DEFAULT_ADJUST = { cols: 120, brightness: 0, contrast: 0, edge: 22, invert: false, dither: "none" };
 const reduceMotion = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+// Round 11: input-type and layout queries (re-read on every use so hybrid devices stay correct)
+const mq = (q) => (window.matchMedia ? matchMedia(q) : { matches: false, addEventListener() {} });
+const fineHoverMQ = mq("(hover: hover) and (pointer: fine)"), coarseMQ = mq("(pointer: coarse)"), narrowMQ = mq("(max-width: 959px)");
 
 function setPressed(containerId, value) {
   for (const b of $(containerId).querySelectorAll("button[data-v]")) {
@@ -3757,11 +3918,16 @@ function syncUi() {
   $("resetView").classList.toggle("hidden", !is3d);
   $("hint").style.opacity = is3d ? "1" : "0";
   $("art").classList.toggle("orbit", is3d);
-  $("dropT1").textContent = is3d ? "Drop an .obj or .stl model" : isVid ? "Drop a video or click to browse" : "Drop an image or click to browse";
+  const touch = coarseMQ.matches;
+  $("hint").textContent = touch ? "Drag to orbit · Pinch to zoom" : "Drag to orbit · Scroll to zoom";
+  $("dropT1").textContent = touch ? (is3d ? "Tap to choose an .obj or .stl model" : isVid ? "Tap to choose a video" : "Tap to choose an image or take a photo")
+                          : is3d ? "Drop an .obj or .stl model" : isVid ? "Drop a video or click to browse" : "Drop an image or click to browse";
   $("dropT2").innerHTML = is3d ? "OBJ · STL (ASCII &amp; binary) · auto-centred and scaled"
                        : isVid ? "MP4 · WebM · MOV · OGV · or use the demo clip"
-                               : "PNG · JPG · WebP · GIF · or paste <kbd>Ctrl</kbd>/<kbd>⌘</kbd><kbd>V</kbd>";
+                               : touch ? "PNG · JPG · WebP · GIF · HEIC from Photos where supported"
+                                       : "PNG · JPG · WebP · GIF · or paste <kbd>Ctrl</kbd>/<kbd>⌘</kbd><kbd>V</kbd>";
   $("compareLbl").textContent = is3d ? "Shaded render" : "Compare original";
+  $("comparePill").title = $("compare").ariaLabel = $("compareLbl").textContent;
 
   showPane("customBox", state.style === "custom");
   $("rampBox").classList.toggle("hidden", state.textMode !== "ramp");
@@ -4024,18 +4190,34 @@ function init() {
 
   // orbit: drag to rotate, wheel to zoom (3D mode only)
   const art = $("art");
+  // one pointer orbits; two pointers pinch-zoom (touch), tracked by pointerId
+  const ptrs = new Map(); let pinch = null;
+  const spread = () => { const [a, b] = [...ptrs.values()]; return Math.hypot(a.x - b.x, a.y - b.y) || 1; };
   art.addEventListener("pointerdown", (e) => {
     if (state.mode !== "3d" || recording) return;
-    drag.active = true; drag.x = e.clientX; drag.y = e.clientY;
-    art.setPointerCapture(e.pointerId); art.classList.add("dragging");
+    ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    try { art.setPointerCapture(e.pointerId); } catch (err) {}
+    if (ptrs.size === 2) { drag.active = false; pinch = { d: spread(), z: state.camZoom }; }
+    else if (ptrs.size === 1) { drag.active = true; drag.x = e.clientX; drag.y = e.clientY; art.classList.add("dragging"); }
   });
   art.addEventListener("pointermove", (e) => {
+    const p = ptrs.get(e.pointerId); if (!p) return;
+    p.x = e.clientX; p.y = e.clientY;
+    if (pinch && ptrs.size >= 2) {
+      state.camZoom = Math.max(0.4, Math.min(3, pinch.z * spread() / pinch.d));
+      requestRender(); return;
+    }
     if (!drag.active) return;
     view.yaw += (e.clientX - drag.x) * 0.01;
     view.pitch = Math.max(-1.45, Math.min(1.45, view.pitch + (e.clientY - drag.y) * 0.01));
     drag.x = e.clientX; drag.y = e.clientY; requestRender();
   });
-  const endDrag = () => { drag.active = false; art.classList.remove("dragging"); };
+  const endDrag = (e) => {
+    ptrs.delete(e.pointerId);
+    if (ptrs.size < 2) pinch = null;
+    if (ptrs.size === 1) { const [q] = ptrs.values(); drag.active = true; drag.x = q.x; drag.y = q.y; }   // resume orbit without a jump
+    else if (!ptrs.size) { drag.active = false; art.classList.remove("dragging"); }
+  };
   art.addEventListener("pointerup", endDrag);
   art.addEventListener("pointercancel", endDrag);
   art.addEventListener("wheel", (e) => {
@@ -4072,6 +4254,7 @@ function init() {
     if (typeof frameLock === "function") frameLock();
   });
   $("liveCam").addEventListener("click", () => { if (vid.kind === "cam") { if (state.mode !== "video") setMode("video"); return; } startCam(); });
+  $("camFlip").addEventListener("click", flipCam);
   $("camMirror").addEventListener("change", (e) => { state.camMirror = e.target.checked; if (vid.kind === "cam") { videoFrameToSource(); requestRender(); } });
   $("vidPlay").addEventListener("click", () => { setVideoPlaying(!vid.playing); syncUi(); });
   $("vidPos").addEventListener("input", async (e) => {
@@ -4166,7 +4349,41 @@ function init() {
     requestAnimationFrame(() => document.querySelectorAll(".seg .ind").forEach((i) => (i.style.transition = "")));
   });
   initMotion();
+  initResponsive();
   requestAnimationFrame(loop);
+}
+
+/* Round 11: stage-first mobile layout — section jump bar + expand/collapse stage. */
+function initResponsive() {
+  const panel = $("panel"), jump = $("jumpBar"), body = document.body;
+  const secs = [...jump.querySelectorAll("button[data-t]")].map((b) => [b, $(b.dataset.t)]);
+  jump.addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-t]"); if (!b) return;
+    panel.scrollTo({ top: Math.max(0, $(b.dataset.t).offsetTop - jump.offsetHeight - 6), behavior: reduceMotion ? "auto" : "smooth" });
+  });
+  let raf = 0;
+  const mark = () => {
+    raf = 0;
+    if (!jump.offsetParent) return;                      // desktop: bar hidden
+    const y = panel.scrollTop + jump.offsetHeight + 24;
+    let cur = secs[0][0];
+    for (const [b, s] of secs) if (s.offsetTop <= y) cur = b;
+    if (panel.scrollTop + panel.clientHeight >= panel.scrollHeight - 2) cur = secs[secs.length - 1][0];
+    for (const [b] of secs) b.classList.toggle("on", b === cur);
+    if (cur.offsetLeft < jump.scrollLeft || cur.offsetLeft + cur.offsetWidth > jump.scrollLeft + jump.clientWidth)
+      jump.scrollTo({ left: Math.max(0, cur.offsetLeft - 12), behavior: reduceMotion ? "auto" : "smooth" });
+  };
+  panel.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(mark); }, { passive: true });
+  const setExpanded = (on) => {
+    body.classList.toggle("stage-expanded", on);
+    $("stageExpand").setAttribute("aria-pressed", String(on));
+    $("stageExpandLbl").textContent = on ? "Split" : "Expand";
+    $("stageExpand").title = on ? "Back to split view" : "Expand the stage";
+  };
+  $("stageExpand").addEventListener("click", () => setExpanded(!body.classList.contains("stage-expanded")));
+  narrowMQ.addEventListener("change", (e) => { if (!e.matches) setExpanded(false); mark(); });
+  coarseMQ.addEventListener("change", () => syncUi());
+  mark();
 }
 
 /* =====================================================================
@@ -4305,7 +4522,7 @@ function initMotion() {
 
   // cursor-tracking specular sheen
   document.addEventListener("pointermove", (e) => {
-    if (document.body.classList.contains("busy")) return;
+    if (document.body.classList.contains("busy") || !fineHoverMQ.matches || e.pointerType === "touch") return;
     const t = e.target.closest && e.target.closest(".sheen"); if (!t) return;
     const r = t.getBoundingClientRect();
     t.style.setProperty("--mx", (e.clientX - r.left).toFixed(1) + "px");
@@ -4315,7 +4532,7 @@ function initMotion() {
   // restrained magnetic pull (≤3 px) on the export CTA and HUD pills
   for (const m of [$("copyBtn"), ...document.querySelectorAll(".hud .pill"), $("fitSeg")]) {
     m.addEventListener("pointermove", (e) => {
-      if (reduceMotion || document.body.classList.contains("busy")) return;
+      if (reduceMotion || document.body.classList.contains("busy") || !fineHoverMQ.matches || e.pointerType === "touch") { m.style.translate = ""; return; }
       const r = m.getBoundingClientRect();
       const dx = ((e.clientX - r.left) / r.width - 0.5) * 2, dy = ((e.clientY - r.top) / r.height - 0.5) * 2;
       m.style.translate = `${(dx * 3).toFixed(2)}px ${(dy * 2).toFixed(2)}px`;
