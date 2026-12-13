@@ -707,6 +707,37 @@
   #intro.ready .iphase, #intro.ready .icount { color: var(--text); }
   @keyframes ledFlash { 0% { transform: scale(1.8); } 100% { transform: none; } }
 
+  /* ============ Round 12: history, Zen, exports, sequence, audio ============ */
+  .label .hist { display: inline-flex; align-items: center; gap: 14px; }
+  .label .act:disabled { opacity: .32; cursor: default; }
+  .label .act:disabled:hover { color: var(--faint); }
+  .row4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .exprow { margin-top: 0; }
+  .exprow .btn { padding-left: 6px; padding-right: 6px; }
+  .verify button, .argmotion button { padding-left: 4px; padding-right: 4px; }
+  .seqrow .filebadge b { color: var(--signal); font-weight: 600; }
+  .ameter { height: 3px; margin: 10px 0 12px; border-radius: 2px; background: rgba(255,255,255,.06); overflow: hidden; }
+  .ameter i { display: block; height: 100%; width: 0; background: var(--signal); box-shadow: 0 0 8px rgba(34,197,94,.6); transition: width 80ms linear; }
+  #micBtn.on, #audioFileBtn.on { color: var(--text); border-color: rgba(34,197,94,.5); }
+  #micDot { margin-right: 2px; }
+  .hud .zsep, .hud .zenbtn { display: inline-flex; }
+  @media (max-width: 1300px) { .hud .zenbtn span { display: none; } .hud .zenbtn { padding: 0 7px; } }   /* icon-only where the stage is narrower */
+  .zenpill {
+    position: fixed; z-index: 60; top: calc(14px + env(safe-area-inset-top)); left: calc(14px + env(safe-area-inset-left));
+    display: none; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border-radius: 999px; cursor: pointer;
+    background: rgba(18,21,26,.72); border: 1px solid var(--hair); color: var(--label);
+    font: 600 10.5px var(--mono); letter-spacing: .12em; text-transform: uppercase; opacity: .55;
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); transition: opacity var(--fast), color var(--fast);
+  }
+  .zenpill:hover, .zenpill:focus-visible { opacity: 1; color: var(--text); }
+  .zenpill kbd { font: inherit; color: var(--faint); border: 1px solid var(--hair); border-radius: 4px; padding: 0 4px; }
+  body.zen { grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: minmax(0, 1fr) !important; }
+  body.zen #panel { display: none; }
+  body.zen #stage { grid-row: 1; grid-column: 1; }
+  body.zen .hud, body.zen .hint { opacity: 0; pointer-events: none; }
+  body.zen #viewport { padding: 28px; }
+  body.zen .zenpill { display: inline-flex; }
+
   /* ============ Round 11: phones, tablets & touch ============ */
   body { height: 100vh; height: 100dvh; }
   .hud { top: calc(16px + env(safe-area-inset-top)); }
@@ -751,6 +782,7 @@
     #viewport { padding: 62px 16px 18px; }
     .hud { top: calc(10px + env(safe-area-inset-top)); max-width: calc(100% - 16px); }
     .hudbtn, .hud .xsep { display: inline-flex; }
+    .hud .zenbtn, .hud .zsep { display: none; }          /* touch layouts use Expand; F still toggles Zen with a keyboard */
     .hint { left: 14px; bottom: 10px; }
     .jump {
       display: flex; position: sticky; top: 0; z-index: 6; gap: 6px; padding: 8px 12px;
@@ -777,7 +809,7 @@
     body { grid-template-columns: minmax(260px, 38%) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
     #stage { grid-row: 1; grid-column: 2; }
     #panel { grid-row: 1; grid-column: 1; padding-right: 0; }
-    #stage::before, #stage::after, .hudbtn, .hud .xsep { display: none; }
+    #stage::before, #stage::after, .hudbtn, .hud .xsep, .hud .zsep { display: none; }
     #viewport { padding: 92px 12px 12px; padding-right: calc(12px + env(safe-area-inset-right)); }
     .hud { flex-wrap: wrap; justify-content: center; row-gap: 4px; height: auto; padding: 4px; white-space: normal; width: max-content; }
     .hud .stat { flex: 1 1 100%; justify-content: center; min-width: 0; }
@@ -795,7 +827,7 @@
       width: max-content; max-width: calc(100% - 12px);
     }
     .hud .stat { flex: 1 1 calc(100% - 104px); justify-content: flex-start; min-width: 0; }
-    .hud .stat + .sep, .hud .xsep { display: none; }
+    .hud .stat + .sep, .hud .xsep, .hud .zsep, .hud .zenbtn { display: none; }
     .hudbtn { order: 1; }                                 /* row 1: status + Expand */
     .hud .pill, .hud .sep, .hud .seg, .hud input[type=range], #zoomVal { order: 2; }   /* row 2: view controls */
     #stats { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -864,7 +896,7 @@
       <div class="word" id="word">ASCII STUDIO</div>
       <div class="sub">Images, video &amp; 3D models, drawn in type</div>
     </div>
-    <span class="tag">R11</span>
+    <span class="tag">R13</span>
   </div>
 
   <div class="modebar">
@@ -877,7 +909,7 @@
   </div>
 
   <div class="looks" id="looks" aria-label="Quick looks"></div>
-  <div class="lookbank"><button class="act" id="bankExport" title="Download your saved looks as JSON">Export JSON</button><button class="act" id="bankImport" title="Load looks from a JSON file">Import JSON</button><input id="bankFile" type="file" accept=".json,application/json" hidden></div>
+  <div class="lookbank"><button class="act" id="shareLink" title="Copy a link that reopens ASCII Studio with this exact look">Copy link</button><button class="act" id="bankExport" title="Download your saved looks as JSON">Export JSON</button><button class="act" id="bankImport" title="Load looks from a JSON file">Import JSON</button><input id="bankFile" type="file" accept=".json,application/json" hidden></div>
 
   <!-- 01 SOURCE -->
   <div class="block" id="secSource">
@@ -890,11 +922,17 @@
         <div class="t1" id="dropT1">Drop an image or click to browse</div>
         <div class="t2" id="dropT2">PNG · JPG · WebP · GIF · or paste <kbd>Ctrl</kbd>/<kbd>⌘</kbd><kbd>V</kbd></div>
       </div>
-      <input id="file" type="file" accept="image/*,video/*,.mp4,.webm,.mov,.ogv,.m4v,.obj,.stl" hidden>
+      <input id="file" type="file" accept="image/*,video/*,.mp4,.webm,.mov,.ogv,.m4v,.obj,.stl" multiple hidden>
     </div>
 
     <div id="pane2d" class="pane">
       <div class="chips" id="samples"></div>
+      <div id="seqBox" class="hidden">
+        <div class="filerow seqrow"><span class="filebadge" id="seqBadge">SEQ</span><button class="act" id="seqClear" title="Back to a single image">Clear</button></div>
+        <button class="btn play sheen" id="seqPlay" style="width:100%;margin-top:8px"><span class="dot" id="seqDot"></span><span id="seqPlayLbl">Pause</span></button>
+        <div class="sl" style="margin-top:8px"><div class="h"><span>Frame</span><span class="v" id="seqPosVal">1 / 1</span></div><input id="seqPos" type="range" min="0" max="1" step="1" value="0" aria-label="Sequence frame"></div>
+        <div class="seg sm" id="seqFpsSeg"><span class="ind"></span><button data-v="4">4 fps</button><button data-v="8">8 fps</button><button data-v="12">12 fps</button></div>
+      </div>
     </div>
 
     <div id="paneVideo" class="pane hidden">
@@ -1002,7 +1040,7 @@
 
   <!-- 04 ADJUST -->
   <div class="block" id="secAdjust">
-    <div class="label"><span><span class="n">04 //</span>Adjust</span><button class="act" id="resetBtn">Reset</button></div>
+    <div class="label"><span><span class="n">04 //</span>Adjust</span><span class="hist"><button class="act" id="undoBtn" title="Undo (Ctrl/⌘ Z)" disabled>↶ Undo</button><button class="act" id="redoBtn" title="Redo (Ctrl/⌘ Shift Z or Ctrl Y)" disabled>↷ Redo</button><button class="act" id="resetBtn">Reset</button></span></div>
     <div class="sl"><div class="h"><span>Width</span><span class="v" id="colsVal"></span></div>
       <input id="cols" type="range" min="40" max="240" step="1" value="120"></div>
     <div class="sl"><div class="h"><span>Brightness</span><span class="v" id="brightnessVal"></span></div>
@@ -1045,6 +1083,13 @@
         <div class="sl"><div class="h"><span>Signal noise</span><span class="v" id="fxNoiseVal"></span></div><input id="fxNoise" type="range" min="0" max="100" step="1"></div>
       </div>
       <label class="sw-row" style="margin-top:8px">Animate glitch<input id="fxAnim" type="checkbox"><span class="tr"></span></label>
+      <div class="sublabel" style="margin-top:14px">Audio reactive</div>
+      <div class="chips"><button class="chip" id="audioFileBtn" title="Play a music file and let it drive the glitch">Audio file</button><button class="chip" id="micBtn" title="Use your microphone"><span class="dot" id="micDot"></span>Mic</button></div>
+      <input id="audioFile" type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac" hidden>
+      <div class="filerow hidden" id="audioRow"><span class="filebadge" id="audioName"></span><button class="act" id="audioClear" title="Stop the audio input">Stop</button></div>
+      <div class="ameter" aria-hidden="true"><i id="audioMeter"></i></div>
+      <div class="sl"><div class="h"><span>Audio reactivity</span><span class="v" id="fxReactVal"></span></div><input id="fxReact" type="range" min="0" max="100" step="1"></div>
+      <div class="note" id="audioNote">Loudness pushes RGB shift, slice tear, noise, CRT jitter and bloom in real time.</div>
       </div>
       <div id="fxTabCrt" class="hidden">
         <div class="rack">
@@ -1103,7 +1148,12 @@
           </div>
           <div id="argChanWrap" style="margin-top:10px"><div class="seg sm" id="argChanSeg"><span class="ind"></span><button data-v="r">Red channel</button><button data-v="b">Blue channel</button></div></div>
           <div class="sl" id="argAmtWrap" style="margin-top:10px"><div class="h"><span id="argAmtLbl">Stealth delta</span><span class="v" id="argAmtVal"></span></div><input id="argAmt" type="range" min="2" max="24" step="1"></div>
-          <button class="btn sheen" id="argReveal" style="width:100%;margin-top:4px"><span id="argRevealLbl">Preview clue (reveal)</span></button>
+          <div class="sublabel" style="margin-top:12px">Motion</div>
+          <div class="seg sm argmotion" id="argMotionSeg" title="How the clue behaves over time in the live stage, video, GIF and sprite sheets"><span class="ind"></span><button data-v="static" title="Always there (Round 12 behaviour)">Static</button><button data-v="flash" title="Subliminal: on for 1–2 frames every ~2 s, or on audio peaks">Flash</button><button data-v="stream" title="Cycles | separated segments, or compiles from scrambled glyphs">Stream</button><button data-v="split" title="[1/N] chunks spread across the loop: assemble frames to read it">Split</button><button data-v="scan" title="Only visible inside the sweeping scan band">Scan</button></div>
+          <button class="btn sheen" id="argReveal" style="width:100%;margin-top:10px"><span id="argRevealLbl">Preview clue (reveal)</span></button>
+          <div class="sublabel" style="margin-top:12px">Verify as player</div>
+          <div class="seg sm verify" id="argVerifySeg"><span class="ind"></span><button data-v="off">Off</button><button data-v="r">Red</button><button data-v="g">Green</button><button data-v="b">Blue</button><button data-v="gray">Gray</button><button data-v="inv">Invert+</button></div>
+          <div class="note" id="argVerifyNote">Stage only, never exported. Red, Green and Blue isolate a channel and, like Invert+, push faint differences near the background tone about ×5 (the way a player would). Gray is plain luminance.</div>
           <div class="note" id="argNote"></div>
         </div>
       </div>
@@ -1115,10 +1165,11 @@
     <div class="label"><span><span class="n">06 //</span>Export</span></div>
     <button class="btn primary sheen" id="copyBtn"><span>Copy plain text</span><span class="swp"></span></button>
     <div class="gap"></div>
-    <div class="row3">
+    <div class="row3 row4">
       <button class="btn" id="txtBtn">.txt</button>
       <button class="btn" id="htmlBtn">.html</button>
       <button class="btn" id="pngBtn">.png</button>
+      <button class="btn" id="svgBtn" title="Vector SVG: text rows, halftone circles or etched paths">.svg</button>
     </div>
     <label class="sw-row" style="margin-top:10px" title="PNG and sprite sheet exports use a transparent background">Transparent BG<input id="transBg" type="checkbox"><span class="tr"></span></label>
 
@@ -1129,8 +1180,12 @@
         <div class="seg sm" id="sheetColsSeg" title="Columns"><span class="ind"></span><button data-v="4">4 col</button><button data-v="8">8 col</button></div>
       </div>
       <div class="gap"></div>
-      <button class="btn sheen" id="sheetBtn" style="width:100%">Export sprite sheet (.png)</button>
+      <div class="row2 exprow">
+        <button class="btn sheen" id="sheetBtn">Sprite sheet .png</button>
+        <button class="btn sheen" id="gifBtn"><span id="gifLbl">Animated .gif</span></button>
+      </div>
       <div class="note" id="sheetNote"></div>
+      <div class="note" id="gifNote"></div>
     </div>
 
     <div id="videoBox" class="pane hidden">
@@ -1157,6 +1212,7 @@
   </div>
 </aside>
 
+<button class="zenpill" id="zenPill" type="button" title="Show the console (F or Esc)"><span class="dot live"></span>Show controls <kbd>F</kbd></button>
 <main id="stage">
   <div id="viewport">
     <div id="frame"><span class="reg c-tl"></span><span class="reg c-tr"></span><span class="reg c-bl"></span><span class="reg c-br"></span><canvas id="art"></canvas><img id="original" alt="Original image"></div>
@@ -1170,6 +1226,8 @@
     <input id="zoom" type="range" min="25" max="400" step="5" value="100" aria-label="Zoom">
     <span id="zoomVal">Fit</span>
     <span class="sep xsep"></span>
+    <span class="sep zsep"></span>
+    <button class="hudbtn zenbtn" id="zenBtn" type="button" title="Zen mode: hide the console (F)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="1.5"/><path d="M2 6h12"/></svg><span>Zen</span></button>
     <button class="hudbtn" id="stageExpand" type="button" aria-pressed="false" title="Expand the stage"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2H2v4M10 2h4v4M6 14H2v-4M10 14h4v-4"/></svg><span id="stageExpandLbl">Expand</span></button>
   </div>
   <div class="hint" id="hint">Drag to orbit · Scroll to zoom</div>
@@ -1256,14 +1314,15 @@ const state = {
   vMotion: "loop", vDur: 5, vFps: 30, vRes: 720,
   // Round 5: render path + glitch rack
   render: "ascii",
-  glitch: { enabled: false, animate: false, seed: 1, rgb: 0, angle: 0, tear: 0, sort: 0, vhs: 0, scan: 0, noise: 0 },
+  glitch: { enabled: false, animate: false, seed: 1, rgb: 0, angle: 0, tear: 0, sort: 0, vhs: 0, scan: 0, noise: 0, react: 60 },
   // Round 6
   vSpeed: 1, fxTab: "glitch", camMirror: true, camFacing: "user",
   crt: { curve: 0, bloom: 0, mask: 0, jitter: 0, roll: 0, flicker: 0, hud: false, hudAuto: true, hudInk: "#e8edf5", hudAccent: "#22c55e", hudRec: "#ff3b30", tl: "CAM_03 // BAD_SECTOR", tr: "REC", bl: "ERR://SECTOR_04F CORRUPTED" },
   arg: { enabled: false, text: "THE KEY IS UNDER SECTOR 7", method: "channel", channel: "b", delta: 6, lift: 5, reveal: false,
-         cipher: "plain", shift: 13, hexMode: "hex", layout: "center", strength: 55, font: "mono" },
+         cipher: "plain", shift: 13, hexMode: "hex", layout: "center", strength: 55, font: "mono", motion: "static" },
   backdrop: { mode: "solid", fit: "cover", opacity: 100 },
-  transparent: false, sheetFrames: 16, sheetCols: 4
+  transparent: false, sheetFrames: 16, sheetCols: 4,
+  verify: "off"                 // Round 12: stage-only player-view inspection (never exported, never saved)
 };
 let source = null;          // { canvas, w, h, id } : what gets converted to ASCII
 let image2d = null;         // last 2D source, restored when switching back from 3D
@@ -1356,6 +1415,7 @@ async function loadFromBlob(blob) {
   }
 }
 function setSource(drawable, w, h) {
+  if (seq) endSequence();
   const scale = Math.min(1, MAX_SOURCE_DIM / Math.max(w, h));
   const sw = Math.max(1, Math.round(w * scale)), sh = Math.max(1, Math.round(h * scale));
   const c = makeCanvas(sw, sh);
@@ -2300,17 +2360,17 @@ const FX_KEYS = ["rgb", "angle", "tear", "sort", "vhs", "scan", "noise"];       
 
 function glitchActive() {
   const g = state.glitch;
-  return g.enabled && (g.rgb > 0 || g.tear > 0 || g.sort > 0 || g.vhs > 0 || g.scan > 0 || g.noise > 0);
+  return g.enabled && (g.rgb > 0 || g.tear > 0 || g.sort > 0 || g.vhs > 0 || g.scan > 0 || g.noise > 0 || audioBoost() > 0.004);
 }
 function glitchAnimating() { return state.glitch.enabled && state.glitch.animate && (!reduceMotion || !!recording); }
 /* Parameters for time t (seconds). Still images use t = 0 so nothing moves. */
 function glitchParams(t) {
-  const g = state.glitch, anim = glitchAnimating(), tt = anim ? t : 0;
+  const g = state.glitch, anim = glitchAnimating(), tt = anim ? t : 0, b = audioBoost();
   return {
-    seed: (g.seed * 7919 + (anim ? Math.floor(tt * 8) : 0)) | 0,
-    rgb: (g.rgb / 100) * (anim ? 1 + 0.35 * Math.sin(tt * 7.3) : 1),
-    angle: g.angle * DEG, tear: g.tear / 100, sort: g.sort / 100, vhs: g.vhs / 100,
-    scan: g.scan / 100, noise: g.noise / 100, phase: tt * 2.2, grain: anim ? Math.floor(tt * 30) : 0,
+    seed: (g.seed * 7919 + (anim ? Math.floor(tt * 8) : 0) + (b > 0.02 ? Math.floor(audio.level * 24) * 131 : 0)) | 0,
+    rgb: (g.rgb / 100) * (anim ? 1 + 0.35 * Math.sin(tt * 7.3) : 1) + b * 0.55,
+    angle: g.angle * DEG, tear: Math.min(1, g.tear / 100 + b * 0.6), sort: g.sort / 100, vhs: g.vhs / 100,
+    scan: g.scan / 100, noise: Math.min(1, g.noise / 100 + b * 0.45), phase: tt * 2.2, grain: anim ? Math.floor(tt * 30) : (b > 0.02 ? Math.floor(audio.level * 97) : 0),
   };
 }
 function applyGlitch(canvas, p) {
@@ -2722,7 +2782,7 @@ window.addEventListener("pagehide", stopCam);
    The same chain runs on the stage, .png, sprite sheets and video frames.
    The master switch (state.glitch.enabled) bypasses all of it.
    ===================================================================== */
-function crtActive() { const c = state.crt; return state.glitch.enabled && (c.curve > 0 || c.bloom > 0 || c.mask > 0 || c.jitter > 0 || c.roll > 0 || c.flicker > 0); }
+function crtActive() { const c = state.crt; return state.glitch.enabled && (c.curve > 0 || crtAmt("bloom") > 0 || c.mask > 0 || crtAmt("jitter") > 0 || c.roll > 0 || c.flicker > 0); }
 function hudActive() { return state.glitch.enabled && state.crt.hud; }
 function argActive() { return state.glitch.enabled && state.arg.enabled && state.arg.text.trim().length > 0; }
 function argCanvasActive() { return argActive() && state.arg.method !== "inject"; }
@@ -2792,8 +2852,8 @@ function applyCrt(canvas, transparent, clock = 0) {
     ctx.putImageData(img, 0, 0);
   }
   // 3) halation: only highlights bleed into the glass (threshold before the blur), so detail stays crisp
-  if (c.bloom > 0) {
-    const b = c.bloom / 100;
+  if (crtAmt("bloom") > 0) {
+    const b = crtAmt("bloom") / 100;
     const s1 = makeCanvas(Math.max(1, Math.ceil(W / 6)), Math.max(1, Math.ceil(H / 6)));
     const s2 = makeCanvas(Math.max(1, Math.ceil(W / 18)), Math.max(1, Math.ceil(H / 18)));
     const x1 = s1.getContext("2d", { willReadFrequently: true }), x2 = s2.getContext("2d");
@@ -3046,10 +3106,10 @@ function clearClueFont() {
 
 /* CRT screen motion: H-sync jitter, rolling scan bar, phosphor flicker / drift.
    Deterministic in the clock, so video and sprite sheets bake identically. */
-function crtMotionActive() { const c = state.crt; return state.glitch.enabled && (c.jitter > 0 || c.roll > 0 || c.flicker > 0); }
+function crtMotionActive() { const c = state.crt; return state.glitch.enabled && (crtAmt("jitter") > 0 || c.roll > 0 || c.flicker > 0); }
 function applyScreenMotion(canvas, clock) {
   const W = canvas.width, H = canvas.height, ctx = canvas.getContext("2d", { willReadFrequently: true }), c = state.crt;
-  const j = c.jitter / 100, r = c.roll / 100, f = c.flicker / 100, frame = Math.floor(clock * 30);
+  const j = crtAmt("jitter") / 100, r = c.roll / 100, f = c.flicker / 100, frame = Math.floor(clock * 30);
   const src = ctx.getImageData(0, 0, W, H), s32 = new Uint32Array(src.data.buffer);
   const out = new ImageData(W, H), o32 = new Uint32Array(out.data.buffer), d = out.data;
   const rnd = mulberry32(frame * 7919 + 17);
@@ -3130,6 +3190,7 @@ function clueKeyText() {
   if (a.cipher === "morse") lines.push(`ASCII Morse: ${enc.replace(/·/g, ".").replace(/−/g, "-")}`);
   lines.push(`Layout:    ${CLUE_LAYOUTS[a.layout]}`, `Method:    ${CLUE_METHODS[a.method]}` +
     (a.method === "channel" ? ` (${a.channel === "r" ? "red" : "blue"}, +${a.delta})` : a.method === "levels" ? ` (+${a.lift})` : ["squint", "slit", "iso"].includes(a.method) ? ` (strength ${a.strength})` : ""));
+  lines.push(...argMotionKeyLines());
   return lines.join("\n");
 }
 /* Pigpen: a–i in the # grid, j–r the same with a dot, s–v the X, w–z the X with a dot.
@@ -3177,10 +3238,17 @@ function wrapLines(text, max, maxLines) {
 function clueLines(text) { return wrapLines(text, 22, 4); }               // kept for the Centered layout
 const STENCIL_FONT = '"Arial Narrow", "Helvetica Neue Condensed", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif';
 const clueCache = { key: "", mask: null, alpha: null, bbox: null };
-function clueMask(W, H) {
-  const a = state.arg, enc = encodeClue(a.text), layout = a.cipher === "pigpen" ? "pigpen" : a.layout;
+const clueLru = new Map();                       // Round 13: Stream/Split reuse the masks of recent frames
+function clueMask(W, H, encOverride) {
+  const a = state.arg, enc = encOverride != null ? encOverride : encodeClue(a.text), layout = a.cipher === "pigpen" ? "pigpen" : a.layout;
   const F = clueFontFamily(layout);
   const key = [W, H, enc, layout, a.method === "slit" ? "slit" : "", a.text, F].join("|");
+  if (clueCache.key === "") clueLru.clear();     // explicitly invalidated (font change, config restore…)
+  if (clueCache.key !== key && clueLru.has(key)) {
+    const e = clueLru.get(key); clueLru.delete(key); clueLru.set(key, e);
+    clueCache.key = key; clueCache.mask = e.mask; clueCache.alpha = e.alpha; clueCache.bbox = e.bbox;
+    return e.mask;
+  }
   const fit = (x, lines, fp, maxW, weight, fam, sx = 1) => {   // shrink proportional fonts that run wider than mono
     x.font = `${weight} ${fp}px ${fam}`;
     const w = Math.max(...lines.map((l) => x.measureText(l).width)) * sx;
@@ -3274,6 +3342,8 @@ function clueMask(W, H) {
     if (xx < x0) x0 = xx; if (xx > x1) x1 = xx; if (yy < y0b) y0b = yy; if (yy > y1) y1 = yy;
   }
   clueCache.key = key; clueCache.mask = mask; clueCache.alpha = alpha; clueCache.bbox = x1 < 0 ? null : [x0, y0b, x1, y1];
+  clueLru.set(key, { mask, alpha, bbox: clueCache.bbox });
+  while (clueLru.size > 12) clueLru.delete(clueLru.keys().next().value);
   return mask;
 }
 /* separable box blur of the 0/1 mask → 0..1 (used by the squint illusion) */
@@ -3286,13 +3356,16 @@ function blurMask(mask, W, H, r) {
   return out;
 }
 function applyArg(canvas, reveal) {
+  const fr = argFrame();
+  if (!reveal && !fr.visible) return;                          // Flash: an ordinary frame, nothing hidden in it
   const W = canvas.width, H = canvas.height, ctx = canvas.getContext("2d", { willReadFrequently: true });
-  const mask = clueMask(W, H), img = ctx.getImageData(0, 0, W, H), d = img.data, a = state.arg;
+  const mask = clueMask(W, H, fr.text), img = ctx.getImageData(0, 0, W, H), d = img.data, a = state.arg;
   const bb = clueCache.bbox;
   if (reveal || !bb) {
     if (reveal) for (let i = 0, n = W * H; i < n; i++) if (mask[i]) { const o = i * 4; d[o] = 34; d[o + 1] = 197; d[o + 2] = 94; d[o + 3] = 255; }
     ctx.putImageData(img, 0, 0); return;
   }
+  const orig = fr.band ? new Uint8ClampedArray(d) : null;      // Scan: blend the hidden layer back by beam weight
   const nudge = (o, v) => { const x = d[o]; d[o] = x + v <= 255 ? x + v : x - v; };
   const st = a.strength / 100, m = Math.min(W, H);
   if (a.method === "channel" || a.method === "levels") {
@@ -3352,15 +3425,24 @@ function applyArg(canvas, reveal) {
       d[o] = r + sft; d[o + 1] = g - sft * 0.5094; d[o + 2] = b;              // 0.299·1 − 0.587·0.5094 ≈ 0
     }
   }
+  if (orig) {
+    for (let y = 0; y < H; y++) {
+      const w = scanWeight(y / H, fr.band), row = y * W * 4;
+      if (w >= 0.999) continue;
+      for (let o = row, e = row + W * 4; o < e; o++) d[o] = orig[o] + (d[o] - orig[o]) * w;
+    }
+  }
   ctx.putImageData(img, 0, 0);
 }
 /* ASCII Inject: the encoded clue replaces characters on one row of the text buffer,
    so it survives Copy, .txt and .html as well as the canvas. */
 function injectClue(art) {
-  const txt = Array.from(encodeClue(state.arg.text));
+  const fr = argFrame();
   art.injected = [];
-  if (!txt.length) return;
   const row = Math.min(art.rows - 1, Math.floor(art.rows * 0.62));
+  if (!state.arg.reveal && (!fr.visible || (fr.band && scanWeight(row / art.rows, fr.band) < 0.35))) return;   // Flash off / beam elsewhere
+  const txt = Array.from(fr.text);
+  if (!txt.length) return;
   const start = Math.max(0, Math.floor((art.cols - txt.length) / 2));
   for (let k = 0; k < txt.length && start + k < art.cols; k++) {
     const i = row * art.cols + start + k;
@@ -3408,10 +3490,20 @@ function frameSize() {
   const { rows } = gridSize(state.cols), m = cellMetrics(PREVIEW_FONT_PX);
   return [Math.ceil(state.cols * m.w), Math.ceil(rows * m.h)];
 }
-function sheetAvailable() { return state.mode === "3d" || state.mode === "video" || (state.glitch.enabled && state.glitch.animate); }
+function sheetAvailable() { return state.mode === "3d" || state.mode === "video" || (state.glitch.enabled && state.glitch.animate) || seqActive() || crtMotionSet() || argMotionSet(); }
+/* Paint one ASCII/Raw frame (with backdrop) for sheets and GIFs. */
+function paintFrame(frame, fctx, fw, fh, transparent) {
+  if (state.render === "raw") paintRaw(frame, fw, fh, true, transparent);
+  else {
+    const art = buildArt(state.cols);
+    if (transparent) fctx.clearRect(0, 0, fw, fh); else { fctx.fillStyle = art.bg; fctx.fillRect(0, 0, fw, fh); drawBackdrop(fctx, 0, 0, fw, fh); }
+    paintArt(fctx, art, PREVIEW_FONT_PX, 1, 0, 0);
+  }
+}
 async function exportSheet() {
   if (recording || !source || !sheetAvailable()) return;
-  const N = state.sheetFrames, C = Math.min(state.sheetCols, N), R = Math.ceil(N / C);
+  const isSeq = seqActive();
+  const N = isSeq ? Math.min(SEQ_SHEET_MAX, seq.frames.length) : state.sheetFrames, C = Math.min(state.sheetCols, N), R = Math.ceil(N / C);
   const [fw, fh] = frameSize(), transparent = state.transparent;
   const sheet = makeCanvas(fw * C, fh * R), sctx = sheet.getContext("2d");
   const frame = makeCanvas(fw, fh), fctx = frame.getContext("2d", { willReadFrequently: true });
@@ -3419,6 +3511,7 @@ async function exportSheet() {
   const motion = state.motion === "tumble" ? "tumble" : "turntable";
   recording = { cancel: false, sheet: true }; setBusy(true);
   if (mode === "video") setVideoPlaying(false);
+  const sheetLoop = mode === "video" && vid.kind === "cam" ? N * 0.08 : mode === "video" ? vid.duration : isSeq ? N / seq.fps : state.vDur;
   toast(`Rendering ${N} frames…`);
   try {
     for (let k = 0; k < N; k++) {
@@ -3426,12 +3519,9 @@ async function exportSheet() {
       if (mode === "3d") renderScene((k / N) * Math.PI * 2, motion);
       else if (mode === "video" && vid.kind === "cam") { clock = k * 0.08; if (k) await sleep(80); if (wasPlaying) videoFrameToSource(); }
       else if (mode === "video") { clock = (k / N) * vid.duration; await seekVideo(clock); }
-      if (state.render === "raw") paintRaw(frame, fw, fh, true, transparent);
-      else {
-        const art = buildArt(state.cols);
-        if (transparent) fctx.clearRect(0, 0, fw, fh); else { fctx.fillStyle = art.bg; fctx.fillRect(0, 0, fw, fh); drawBackdrop(fctx, 0, 0, fw, fh); }
-        paintArt(fctx, art, PREVIEW_FONT_PX, 1, 0, 0);
-      }
+      else if (isSeq) { useSeqFrame(k); clock = k / seq.fps; }
+      setArgFrame(clock, N / sheetLoop, sheetLoop);
+      paintFrame(frame, fctx, fw, fh, transparent);
       applyPost(frame, state.glitch.animate ? k / 8 : glitchClock.t, { clock, transparent });
       sctx.drawImage(frame, (k % C) * fw, Math.floor(k / C) * fh);
       if (k % 2 === 1) await sleep(0);
@@ -3439,6 +3529,7 @@ async function exportSheet() {
   } finally {
     recording = null; setBusy(false);
     if (mode === "video") { if (vid.kind !== "cam") await seekVideo(keepT); setVideoPlaying(wasPlaying); }
+    if (isSeq && seq) useSeqFrame(seq.idx);
     requestRender();
   }
   sheet.toBlob((b) => b ? download(`ascii-sheet-${N}f-${C}x${R}.png`, b) : toast("Sprite sheet export failed"), "image/png");
@@ -3493,10 +3584,13 @@ function sanitizeBank(list) {
         if (!(k in state[grp]) || typeof v !== typeof state[grp][k]) continue;
         if (grp === "crt" && /^hud(Ink|Accent|Rec)$/.test(k) && !isHex(v)) continue;
         if (grp === "crt" && ["curve", "bloom", "mask", "jitter", "roll", "flicker"].includes(k) && !(v >= 0 && v <= 100)) continue;
+        if (grp === "crt" && ["tl", "tr", "bl"].includes(k) && v.length > 60) continue;
+        if (grp === "glitch" && typeof v === "number" && !(Number.isFinite(v) && v >= 0 && v <= (k === "angle" ? 360 : k === "seed" ? 1e6 : 100))) continue;
         if (grp === "arg") {
-          if (k === "method" && !(v in CLUE_METHODS)) continue;
-          if (k === "cipher" && !(v in CIPHERS)) continue;
-          if (k === "layout" && !(v in CLUE_LAYOUTS)) continue;
+          if (k === "method" && !hasOwn(CLUE_METHODS, v)) continue;
+          if (k === "cipher" && !hasOwn(CIPHERS, v)) continue;
+          if (k === "layout" && !hasOwn(CLUE_LAYOUTS, v)) continue;
+          if (k === "motion" && !hasOwn(ARG_MOTIONS, v)) continue;
           if (k === "hexMode" && !["hex", "bin"].includes(v)) continue;
           if (k === "channel" && !["r", "b"].includes(v)) continue;
           if (k === "shift" && !(Number.isInteger(v) && v >= 1 && v <= 25)) continue;
@@ -3588,15 +3682,25 @@ function loop(ts) {
   if (state.mode === "video") advanceVideo(dt);
   if (glitchAnimating() && glitchActive()) { glitchClock.t += dt; dirty = true; }
   if (crtMotionActive() && !reduceMotion) dirty = true;
+  if (seq && state.mode === "2d" && seq.playing) stepSequence(dt);
+  if (audio.kind) { updateAudioLevel(); if (state.glitch.enabled) dirty = true; }
+  if (argMotionSet() && !reduceMotion) { dirty = true; if (argInjectActive()) baseDirty = true; }   // Round 13
   if (hudActive() && !reduceMotion) { const k = Math.floor(ts / 100); if (k !== hudTick) { hudTick = k; dirty = true; } }
   if (dirty) { dirty = false; render(); }
 }
 
 function render() {
   const t0 = performance.now();
-  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  // Round 12: while a slider or the 3D orbit is being dragged, draw at 1× and skip the 2× supersample;
+  // setBusy(false) asks for a crisp full-resolution frame as soon as the pointer is released.
+  const fullDpr = Math.min(2, window.devicePixelRatio || 1);
+  const lite = !recording && document.body.classList.contains("busy");
+  const dpr = lite ? Math.min(1, fullDpr) : fullDpr;
   const canvas = $("art"), raw = state.render === "raw";
+  setArgFrame(liveClock(), 30, 0);                       // Round 13: the stage runs ARG motion on the live clock
+  if (!baseDirty && !lite && +baseCanvas.dataset.dpr !== dpr) baseDirty = true;
   if (baseDirty) {
+    baseCanvas.dataset.dpr = dpr;
     baseDirty = false;
     if (state.mode === "3d") renderScene(anim.t, state.motion);
     if (!source) return;
@@ -3614,17 +3718,22 @@ function render() {
     }
   }
   if (!source) return;
-  if (canvas.width !== baseCanvas.width) canvas.width = baseCanvas.width;
-  if (canvas.height !== baseCanvas.height) canvas.height = baseCanvas.height;
+  const k = dpr / (+baseCanvas.dataset.dpr || dpr);                       // < 1 when an FX-only drag reuses a 2× base
+  const cw = Math.max(1, Math.round(baseCanvas.width * k)), chh = Math.max(1, Math.round(baseCanvas.height * k));
+  if (canvas.width !== cw) canvas.width = cw;
+  if (canvas.height !== chh) canvas.height = chh;
   const ctx = canvas.getContext("2d", { willReadFrequently: true });
-  ctx.drawImage(baseCanvas, 0, 0);
+  if (k === 1) ctx.drawImage(baseCanvas, 0, 0); else { ctx.clearRect(0, 0, cw, chh); ctx.drawImage(baseCanvas, 0, 0, cw, chh); }
   const fx = postActive() && !state.compare;
   if (fx) applyPost(canvas, glitchClock.t, { clock: liveClock(), reveal: state.arg.reveal, art: raw ? null : lastArt });
+  const verify = verifyActive();
+  if (verify) applyVerify(canvas, state.verify);
+  lastRenderLite = lite;
   canvas.dataset.cssW = canvas.width / dpr;
   canvas.dataset.cssH = canvas.height / dpr;
   layoutPreview();
   const ms = Math.round(performance.now() - t0);
-  $("stats").innerHTML = ` · ${baseCanvas.dataset.info} · ${ms} ms` + (fx ? " · FX" : "") +
+  $("stats").innerHTML = ` · ${baseCanvas.dataset.info} · ${ms} ms` + (fx ? " · FX" : "") + (verify ? ` · VERIFY ${VERIFY_LABELS[state.verify]}` : "") + (argMotionSet() ? ` · ARG ${argMotionStat()}` : "") + (lite ? " · 1×" : "") +
     (state.mode === "3d" ? ` · ${getMesh(state.model).tris.toLocaleString()} tris` : "") +
     (state.mode === "video" && vid.kind ? ` · ${fmtTc(videoTime())}` : "");
 }
@@ -3741,6 +3850,7 @@ async function recordVideo() {
   const H = state.vRes, W = Math.round(H * 16 / 9), fps = state.vFps, N = Math.round(state.vDur * fps);
   const out = makeCanvas(W, H), octx = out.getContext("2d", { willReadFrequently: true });
   const is3d = state.mode === "3d", isVid = state.mode === "video" && !!vid.kind, raw = state.render === "raw", fx = postActive();
+  const isSeq = !is3d && !isVid && seqActive();
   const wasPlaying = vid.playing, keepT = isVid ? videoTime() : 0;
   if (isVid) setVideoPlaying(false);
   const isCam = isVid && vid.kind === "cam";
@@ -3764,11 +3874,15 @@ async function recordVideo() {
       paintArt(fctx, art, PREVIEW_FONT_PX, s, (W - aw * s) / 2, (H - ah * s) / 2);
     }
   };
+  const argBase = argInjectActive() && argMotionSet();           // injected text changes per frame
   const paint = async (i) => {
+    setArgFrame(i / fps, fps, N / fps, isVid ? clipT(i) : i / fps);
     if (is3d) { renderScene((i / N) * Math.PI * 2, motion); paintBase(); }
     else if (isCam) { if (wasPlaying) videoFrameToSource(); paintBase(); }   // live: grab the current camera frame (or keep the frozen one)
     else if (isVid) { await seekVideo(clipT(i)); paintBase(); }
-    else if (i === 0) paintBase();                // 2D base is static; only the glitch moves
+    else if (isSeq) { useSeqFrame(Math.floor((i / fps) * seq.fps) % seq.frames.length); paintBase(); }
+    else if (i === 0 || argBase) paintBase();     // 2D base is static unless an injected clue moves
+    if (audio.kind) updateAudioLevel();           // audio keeps driving the FX while recording
     octx.drawImage(frameBase, 0, 0);
     if (fx) applyPost(out, i / fps, { clock: isVid ? clipT(i) : i / fps, fps });
     if (i % 3 === 0) {                            // keep the stage alive while recording
@@ -3816,11 +3930,12 @@ async function recordVideo() {
   recording = null;
   setRecordingUi(false);
   if (isVid) { if (!isCam) await seekVideo(keepT); setVideoPlaying(wasPlaying); }
+  if (isSeq && seq) useSeqFrame(seq.idx);
   requestRender();
   if (cancelled) { toast("Recording cancelled"); return; }
   const blob = new Blob(chunks, { type: mime || "video/webm" });
   download(is3d ? `ascii-3d-${state.vMotion}-${state.vDur}s-${H}p.${ext}`
-           : isCam ? `ascii-livecam-${state.vDur}s-${H}p.${ext}` : isVid ? `ascii-video-${state.vDur}s-${H}p.${ext}` : `ascii-2d-glitch-${state.vDur}s-${H}p.${ext}`, blob);
+           : isCam ? `ascii-livecam-${state.vDur}s-${H}p.${ext}` : isVid ? `ascii-video-${state.vDur}s-${H}p.${ext}` : isSeq ? `ascii-sequence-${state.vDur}s-${H}p.${ext}` : `ascii-2d-glitch-${state.vDur}s-${H}p.${ext}`, blob);
   toast(late > N * 0.05 && !canPause
     ? `Saved ${ext.toUpperCase()} · this device rendered some frames slower than real time; for smoother motion try 720p or a smaller width`
     : `Saved ${ext.toUpperCase()} video · ${(blob.size / 1e6).toFixed(1)} MB` + (late > N * 0.05 ? " · slow frames were rendered with the recorder paused, so the clip length holds" : ""));
@@ -3898,13 +4013,16 @@ function syncUi() {
   showPane("paneVideo", isVid);
   showPane("pane3d", is3d);
   const g = state.glitch, raw = state.render === "raw";
-  showPane("videoBox", is3d || isVid || (g.enabled && g.animate));
-  $("videoTitle").textContent = is3d ? "Rotating video" : isVid ? "Clip video" : "Glitch loop video";
+  const seqOn = seqActive(), motion2d = !is3d && !isVid && (crtMotionSet() || audioDriven() || argMotionSet());
+  showPane("videoBox", is3d || isVid || (g.enabled && g.animate) || seqOn || motion2d);
+  $("videoTitle").textContent = is3d ? "Rotating video" : isVid ? "Clip video" : seqOn ? "Sequence video" : (g.enabled && g.animate) ? "Glitch loop video" : "Loop video";
   $("vMotionWrap").classList.toggle("hidden", !is3d);
   setPressed("renderSeg", state.render);
   showPane("rawNote", raw);
   for (const id of ["styleSeg", "customBox"]) $(id).classList.toggle("dim", raw);
   for (const id of ["copyBtn", "txtBtn", "htmlBtn"]) { $(id).disabled = raw; $(id).title = raw ? "Text exports need ASCII mode" : ""; }
+  $("svgBtn").disabled = raw; $("svgBtn").title = raw ? "SVG export needs ASCII mode" : "Vector SVG: text rows, halftone circles or etched paths";
+  syncRound12Ui();
   $("fxOn").checked = g.enabled; $("fxLed").classList.toggle("on", g.enabled);
   showPane("fxBody", g.enabled);
   $("fxAnim").checked = g.animate;
@@ -3924,8 +4042,8 @@ function syncUi() {
                           : is3d ? "Drop an .obj or .stl model" : isVid ? "Drop a video or click to browse" : "Drop an image or click to browse";
   $("dropT2").innerHTML = is3d ? "OBJ · STL (ASCII &amp; binary) · auto-centred and scaled"
                        : isVid ? "MP4 · WebM · MOV · OGV · or use the demo clip"
-                               : touch ? "PNG · JPG · WebP · GIF · HEIC from Photos where supported"
-                                       : "PNG · JPG · WebP · GIF · or paste <kbd>Ctrl</kbd>/<kbd>⌘</kbd><kbd>V</kbd>";
+                               : touch ? "PNG · JPG · WebP · GIF · pick several for a frame sequence"
+                                       : "PNG · JPG · WebP · GIF · paste <kbd>Ctrl</kbd>/<kbd>⌘</kbd><kbd>V</kbd> · several files = sequence";
   $("compareLbl").textContent = is3d ? "Shaded render" : "Compare original";
   $("comparePill").title = $("compare").ariaLabel = $("compareLbl").textContent;
 
@@ -4004,12 +4122,19 @@ function syncUi() {
     : a.method === "iso" ? "Red/green hue contrast at matched luminance, feathered into the image with no box. It vanishes in greyscale and shows under colour isolation or a white-balance shift."
     : a.method === "channel" ? `Hidden at +${a.delta} in the ${a.channel === "r" ? "red" : "blue"} channel. Reveal it by isolating that channel or pushing its levels. Survives .png and sprite sheets; video compression usually erases it.`
     : `Lifted +${a.lift} in luminance. Invert or brighten the image to see it. Survives .png and sprite sheets; video compression usually erases it.`;
+  if (state.arg.motion !== "static") $("argNote").textContent += " " + ARG_MOTION_NOTES[state.arg.motion];
   $("transBg").checked = state.transparent;
   showPane("sheetBox", sheetAvailable());
   setPressed("sheetFramesSeg", state.sheetFrames); setPressed("sheetColsSeg", state.sheetCols);
   const [fw, fh] = frameSize(), sc = Math.min(state.sheetCols, state.sheetFrames), sr = Math.ceil(state.sheetFrames / sc);
+  if (seqOn) {
+    const n = Math.min(SEQ_SHEET_MAX, seq.frames.length), c2 = Math.min(state.sheetCols, n), r2 = Math.ceil(n / c2);
+    $("sheetNote").textContent = `Sequence · all ${n} frames of ${fw}×${fh} px → ${fw * c2}×${fh * r2} px sheet` + (state.transparent ? " · transparent" : "");
+  } else
   $("sheetNote").textContent = `${is3d ? "360° turn" : isVid ? "Whole clip" : "Glitch steps"} · ${state.sheetFrames} frames of ${fw}×${fh} px → ${fw * sc}×${fh * sr} px sheet` +
     (state.transparent ? " · transparent" : "");
+  const gp = gifPlan();
+  $("gifNote").textContent = gp ? `GIF · ${gp.w}×${gp.h} px · ${gp.n} frames at ${gp.fps} fps${gp.loopNote}` + (state.transparent ? " · transparent" : "") : "";
   $("frame").classList.toggle("compare2d", state.compare && !is3d);
   $("compare").checked = state.compare;
   requestAnimationFrame(placeIndicators);
@@ -4168,7 +4293,12 @@ function init() {
   };
   dz.addEventListener("click", () => file.click());
   dz.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); file.click(); } });
-  file.addEventListener("change", () => { if (file.files[0]) openFile(file.files[0]); file.value = ""; });
+  const openFiles = (list) => {
+    const files = [...list], imgs = files.filter(isImageFile);
+    if (imgs.length >= 2) loadSequence(imgs);                       // Round 12: several images = a frame sequence
+    else { const f = files.find((f) => isImageFile(f) || isModelFile(f) || isVideoFile(f)) || files[0]; if (f) openFile(f); }
+  };
+  file.addEventListener("change", () => { if (file.files.length) openFiles(file.files); file.value = ""; });
   let dragDepth = 0;
   const hasFiles = (e) => [...(e.dataTransfer?.types || [])].includes("Files");
   window.addEventListener("dragenter", (e) => { if (hasFiles(e)) { dragDepth++; document.body.classList.add("dragging"); } });
@@ -4179,7 +4309,9 @@ function init() {
   window.addEventListener("dragover", (e) => e.preventDefault());
   window.addEventListener("drop", (e) => {
     e.preventDefault(); dragDepth = 0; document.body.classList.remove("dragging");
-    const f = [...(e.dataTransfer?.files || [])].find((f) => isImageFile(f) || isModelFile(f) || isVideoFile(f));
+    const all = [...(e.dataTransfer?.files || [])];
+    if (all.filter(isImageFile).length >= 2) { loadSequence(all.filter(isImageFile)); return; }
+    const f = all.find((f) => isImageFile(f) || isModelFile(f) || isVideoFile(f));
     if (f) openFile(f); else toast("Drop an image (PNG, JPG, WebP, GIF, BMP, AVIF), a video (MP4, WebM, MOV, OGV) or a model (.obj, .stl)");
   });
   window.addEventListener("paste", (e) => {
@@ -4242,6 +4374,8 @@ function init() {
   $("txtBtn").addEventListener("click", exportTxt);
   $("htmlBtn").addEventListener("click", exportHtml);
   $("pngBtn").addEventListener("click", exportPng);
+  $("svgBtn").addEventListener("click", exportSvg);
+  $("gifBtn").addEventListener("click", exportGif);
   $("recBtn").addEventListener("click", recordVideo);
   $("transBg").addEventListener("change", (e) => { state.transparent = e.target.checked; syncUi(); });
   bindChoice("sheetFramesSeg", "sheetFrames", true);
@@ -4331,6 +4465,7 @@ function init() {
   $("argAmt").addEventListener("input", (e) => { const m = state.arg.method; state.arg[["squint", "slit", "iso"].includes(m) ? "strength" : m === "levels" ? "lift" : "delta"] = +e.target.value; syncUi(); postDirty(); });
   $("argReveal").addEventListener("click", () => { state.arg.reveal = !state.arg.reveal; syncUi(); postDirty(); });
 
+  initRound12();
   // custom look bank
   loadBank(); renderBank();
   $("bankExport").addEventListener("click", exportBank);
@@ -4350,7 +4485,658 @@ function init() {
   });
   initMotion();
   initResponsive();
+  applySharedConfig(true);                    // Round 12: #cfg=… links open with their look
+  hist.cur = histKey(); syncHistUi();
   requestAnimationFrame(loop);
+}
+
+/* =====================================================================
+   Round 13: dynamic ARG clue compilation. Every ARG frame is a pure function
+   of (clock, fps, loop): the stage feeds it the live clock; video, GIF and
+   sprite-sheet exports feed each frame's time and the export loop length,
+   so the same frame always hides the same thing and exports loop seamlessly.
+   ===================================================================== */
+const hasOwn = (o, k) => typeof k === "string" && Object.prototype.hasOwnProperty.call(o, k);
+const ARG_MOTIONS = { static: "Static", flash: "Flash", stream: "Stream", split: "Split", scan: "Scan" };
+const ARG_MOTION_NOTES = {
+  flash: "Motion · Flash: the clue exists on only 1–2 frames per ~2 s cycle (or on audio peaks), like a subliminal splice.",
+  stream: "Motion · Stream: segments split by | cycle across the loop; without | the clue compiles from scrambled glyphs and locks.",
+  split: "Motion · Split: the encoded clue is cut into [k/N] chunks on evenly spaced slots; players assemble frames to read it.",
+  scan: "Motion · Scan: only the sweeping scan band shows the clue (locked to the CRT rolling bar when it is on), with a fading trail.",
+};
+const argFx = { clock: 0, fps: 30, loop: 0, crt: 0 };
+/* crt: the clock the CRT rolling bar runs on for this frame (clip time in clip videos), so Scan stays locked to it */
+function setArgFrame(clock, fps, loop, crt) { argFx.clock = clock || 0; argFx.fps = fps > 0 ? fps : 30; argFx.loop = loop > 0 ? loop : 0; argFx.crt = crt != null ? crt : argFx.clock; }
+function argMotionSet() { return argActive() && hasOwn(ARG_MOTIONS, state.arg.motion) && state.arg.motion !== "static"; }
+const ARG_SCRAMBLE = "0123456789ABCDEF#%&$@/\\<>", ARG_SCRAMBLE_PIG = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+function argSegments(a = state.arg) { return a.text.split("|").map((x) => x.trim()).filter(Boolean); }
+function argChunks(enc) {
+  const ch = Array.from(enc);
+  if (ch.length < 2) return [enc];
+  const N = Math.max(2, Math.min(6, Math.ceil(ch.length / 10))), size = Math.ceil(ch.length / N), out = [];
+  for (let i = 0; i < ch.length; i += size) out.push(ch.slice(i, i + size).join("").trim());
+  return out;
+}
+const slotIndex = (t, slot, n) => ((Math.floor(t / slot + 1e-6) % n) + n) % n;
+/* → { visible, text, band?, slot?, slots?, kind } for the current argFx clock */
+function argFrame() {
+  const a = state.arg, mo = argMotionSet() ? a.motion : "static", t = Math.max(0, argFx.clock), L = argFx.loop;
+  const enc = encodeClue(a.text);
+  // prefers-reduced-motion: the stage pauses on the plain clue; exports (recording) still run every motion
+  if (mo !== "static" && reduceMotion && !recording && state.mode !== "video") return { visible: true, text: enc, kind: "paused" };
+  if (mo === "flash") {
+    const P = L > 0 ? L / Math.max(1, Math.round(L / 2)) : 2;            // ~2 s, fitted to the loop so exports cycle cleanly
+    const ph = t - Math.floor(t / P + 1e-9) * P;
+    const on = ph < 2 / argFx.fps - 1e-6 || P - ph < 1e-6;               // two frames at the output frame rate
+    const peak = audioDriven() && !(recording && recording.sheet) && audioBoost() > 0.45;
+    return { visible: on || peak, text: enc, kind: "flash", peak };
+  }
+  if (mo === "stream") {
+    const segs = argSegments(a);
+    if (segs.length >= 2) {
+      const n = segs.length, i = slotIndex(t, L > 0 ? L / n : 1.5, n);
+      return { visible: true, text: encodeClue(segs[i]), slot: i, slots: n, kind: "stream" };
+    }
+    const C = L > 0 ? L : 4, p = (t % C) / C, chars = Array.from(enc), n = chars.length;
+    const locked = Math.min(n, Math.floor(Math.min(1, p / 0.7) * (n + 1)));   // compile over 70% of the cycle, then hold
+    const step = Math.floor(t * 15), pool = a.cipher === "pigpen" ? ARG_SCRAMBLE_PIG : ARG_SCRAMBLE;
+    const text = chars.map((c, i) => (i < locked || c === " " ? c : pool[((Math.imul(i + 1, 2654435761) ^ Math.imul(step + 7, 40503)) >>> 0) % pool.length])).join("");
+    return { visible: true, text, kind: "compile", locked, total: n };
+  }
+  if (mo === "split") {
+    const chunks = argChunks(enc), n = chunks.length;
+    if (n < 2) return { visible: true, text: enc, kind: "split", slot: 0, slots: 1 };
+    const j = slotIndex(t, L > 0 ? L / n : 1.5, n);
+    return { visible: true, text: `[${j + 1}/${n}] ${chunks[j]}`, slot: j, slots: n, kind: "split" };
+  }
+  if (mo === "scan") {
+    const locked = state.glitch.enabled && state.crt.roll > 0;
+    const S = L > 0 ? L : 3;
+    const c = locked ? ((Math.max(0, argFx.crt) * 0.22) % 1) * 1.3 - 0.15 : (t % S) / S * 1.3 - 0.15;   // same path as the CRT rolling bar
+    return { visible: true, text: enc, band: { c, locked }, kind: "scan" };
+  }
+  return { visible: true, text: enc, kind: "static" };
+}
+/* Beam profile: sharp leading edge below the beam, phosphor trail fading above it. */
+function scanWeight(fy, band) {
+  const dy = fy - band.c;
+  return dy >= 0 ? Math.exp(-((dy / 0.045) ** 2)) : Math.exp(dy / 0.11);
+}
+function argMotionStat() {
+  const fr = argFrame();
+  if (fr.kind === "flash") return fr.visible ? "FLASH ●" : "FLASH";
+  if (fr.kind === "stream") return `STREAM ${fr.slot + 1}/${fr.slots}`;
+  if (fr.kind === "compile") return `COMPILE ${fr.locked}/${fr.total}`;
+  if (fr.kind === "split") return `SPLIT ${fr.slot + 1}/${fr.slots}`;
+  if (fr.kind === "scan") return fr.band.locked ? "SCAN · ROLL" : "SCAN";
+  if (fr.kind === "paused") return `${state.arg.motion.toUpperCase()} · PAUSED`;
+  return "STATIC";
+}
+function argMotionKeyLines() {
+  const a = state.arg, mo = a.motion || "static", enc = encodeClue(a.text);
+  if (mo === "flash") return ["Motion:    Flash (subliminal frame: visible on 1–2 frames per ~2 s cycle, fitted to the export loop; also on audio peaks while Audio reactive is on)"];
+  if (mo === "stream") {
+    const segs = argSegments(a);
+    if (segs.length >= 2) return [`Motion:    Stream (${segs.length} segments cycle across the loop, one slot each)`, ...segs.map((x, i) => `  Segment ${i + 1}/${segs.length}: ${x}  →  ${encodeClue(x)}`)];
+    return ["Motion:    Stream (signal compile: scrambled glyphs lock left to right over 70% of each cycle, then hold the final clue)"];
+  }
+  if (mo === "split") {
+    const ch = argChunks(enc);
+    return [`Motion:    Split (${ch.length} chunks on evenly spaced slots across the loop; assemble the frames)`, ...ch.map((x, i) => `  [${i + 1}/${ch.length}] ${x}`)];
+  }
+  if (mo === "scan") return [`Motion:    Scan (visible only inside the sweeping scan band${state.glitch.enabled && state.crt.roll > 0 ? ", locked to the CRT rolling bar" : ", one sweep per loop"}; fades after the beam passes)`];
+  return ["Motion:    Static"];
+}
+
+/* =====================================================================
+   Round 12: share links, undo/redo + shortcuts + Zen, SVG & GIF export,
+   ARG player-view verifier, 2D image sequences, audio-reactive FX.
+   ===================================================================== */
+
+/* ---------- small shared helpers ---------- */
+async function copyToClipboard(text) {
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch {
+    const ta = el("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand("copy"); } catch {}
+    ta.remove(); return ok;
+  }
+}
+const xmlEsc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+function b64urlEncode(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = ""; for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+function b64urlDecode(s) {
+  s = s.replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "=";
+  const bin = atob(s), bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+
+/* ---------- 1. config snapshots: shared by share links and undo/redo ---------- */
+const CFG_EXTRA = ["mode", "cols", "model", "shading", "light", "lightAngle", "motion", "speed", "pitch"];
+function configSnapshot(forShare) {
+  const c = {};
+  for (const k of [...CFG_EXTRA, ...LOOK_FIELDS]) c[k] = state[k];
+  c.glitch = { ...state.glitch }; c.crt = { ...state.crt };
+  const { reveal, ...arg } = state.arg; c.arg = arg;                 // reveal / compare / verify are views, not looks
+  c.backdrop = { ...state.backdrop };
+  if (forShare) {
+    if (!(c.model in MODEL_BUILDERS)) delete c.model;               // uploaded models stay on this device
+    if (c.arg.font === "custom") c.arg.font = "mono";               // so do uploaded fonts…
+    c.backdrop.mode = "solid";                                      // …and backdrop images
+  }
+  return c;
+}
+/* Same guards as the look bank (sanitizeBank) plus range/enum checks for the extra keys. */
+function sanitizeConfig(raw) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) throw new Error("not a config");
+  const [L] = sanitizeBank([{ name: "link", set: raw }]);
+  const out = L ? { ...L.set } : {};
+  const num = (id, v) => typeof v === "number" && Number.isFinite(v) && v >= +$(id).min && v <= +$(id).max;
+  if (["2d", "3d", "video"].includes(raw.mode)) out.mode = raw.mode;
+  if (num("cols", raw.cols)) out.cols = Math.round(raw.cols);
+  if (typeof raw.model === "string" && Object.prototype.hasOwnProperty.call(MODEL_BUILDERS, raw.model)) out.model = raw.model;
+  if (["solid", "wire"].includes(raw.shading)) out.shading = raw.shading;
+  if (typeof raw.light === "string" && Object.prototype.hasOwnProperty.call(LIGHTS, raw.light)) out.light = raw.light;
+  if (["turntable", "orbit", "tumble"].includes(raw.motion)) out.motion = raw.motion;
+  for (const k of ["lightAngle", "speed", "pitch"]) if (num(k, raw[k])) out[k] = raw[k];
+  if (raw.backdrop && typeof raw.backdrop === "object") {
+    const b = {};
+    if (["cover", "contain", "tile"].includes(raw.backdrop.fit)) b.fit = raw.backdrop.fit;
+    if (num("bdOpacity", raw.backdrop.opacity)) b.opacity = Math.round(raw.backdrop.opacity);
+    out.backdrop = b;
+  }
+  return out;
+}
+function applyConfig(c) {
+  if (c.mode && c.mode !== state.mode) setMode(c.mode);
+  for (const k of [...CFG_EXTRA, ...LOOK_FIELDS]) if (k !== "mode" && k in c) state[k] = c[k];
+  for (const grp of ["glitch", "crt", "arg", "backdrop"]) if (c[grp]) Object.assign(state[grp], c[grp]);
+  state.arg.reveal = false; clueCache.key = "";
+  if (state.arg.font === "custom" && !customFont) state.arg.font = "mono";
+  if (state.backdrop.mode === "image" && !bdImage) state.backdrop.mode = "solid";
+  syncUi(); requestRender();
+}
+async function copyShareLink() {
+  const hash = "#cfg=" + b64urlEncode(JSON.stringify({ v: 1, ...configSnapshot(true) }));
+  const url = location.href.split("#")[0] + hash;
+  try { history.replaceState(null, "", hash); } catch (e) {}
+  const ok = await copyToClipboard(url);
+  toast(ok ? "Link copied · it carries the look; your own images, videos, models and fonts stay on this device" : "Copy failed: the link is in the address bar");
+}
+function readHashConfig() {
+  const h = location.hash || "";
+  if (!h.startsWith("#cfg=")) return null;
+  const enc = h.slice(5);
+  if (!enc || enc.length > 8000) throw new Error("bad length");
+  return sanitizeConfig(JSON.parse(b64urlDecode(enc)));
+}
+function applySharedConfig(initial) {
+  let cfg;
+  try { cfg = readHashConfig(); } catch (e) { toast("That share link is damaged or from an incompatible version"); return false; }
+  if (!cfg) return false;
+  hist.restoring = true;
+  try { applyConfig(cfg); } finally { hist.restoring = false; }
+  if (!initial) histCommit();
+  toast("Opened a shared look");
+  return true;
+}
+
+/* ---------- 2. undo / redo (40 snapshots) ---------- */
+const HIST_MAX = 40;
+const hist = { undo: [], redo: [], cur: null, restoring: false };
+const histKey = () => JSON.stringify(configSnapshot(false));
+function histCommit() {
+  if (hist.restoring || hist.cur == null || recording) return;
+  const k = histKey(); if (k === hist.cur) return;
+  hist.undo.push(hist.cur); if (hist.undo.length > HIST_MAX) hist.undo.shift();
+  hist.cur = k; hist.redo.length = 0; syncHistUi();
+}
+function histGo(from, to, label) {
+  if (recording) return;
+  histCommit();                                   // fold in anything not yet committed
+  if (!from.length) { toast(`Nothing to ${label.toLowerCase()}`); return; }
+  to.push(hist.cur); hist.cur = from.pop();
+  hist.restoring = true;
+  try { applyConfig(JSON.parse(hist.cur)); } finally { hist.restoring = false; }
+  syncHistUi(); toast(`${label} · ${from.length} more`);
+}
+function undo() { histGo(hist.undo, hist.redo, "Undo"); }
+function redo() { histGo(hist.redo, hist.undo, "Redo"); }
+function syncHistUi() {
+  const u = $("undoBtn"), r = $("redoBtn");
+  u.disabled = !hist.undo.length; r.disabled = !hist.redo.length;
+  u.title = `Undo (Ctrl/⌘ Z) · ${hist.undo.length} step${hist.undo.length === 1 ? "" : "s"}`;
+  r.title = `Redo (Ctrl/⌘ Shift Z or Ctrl Y) · ${hist.redo.length} step${hist.redo.length === 1 ? "" : "s"}`;
+}
+
+/* ---------- 2b. Zen mode + Space play/pause ---------- */
+function setZen(on) {
+  document.body.classList.toggle("zen", on);
+  $("zenBtn").setAttribute("aria-pressed", String(on));
+  if (on && document.activeElement && $("panel").contains(document.activeElement)) document.activeElement.blur();
+  requestAnimationFrame(() => { layoutPreview(); placeIndicators(); });
+  if (on) toast("Zen mode · F or Esc brings the console back");
+}
+function togglePlayback() {
+  if (recording) return;
+  if (state.mode === "3d") { state.playing = !state.playing; syncUi(); toast(state.playing ? "Turntable playing" : "Turntable paused"); }
+  else if (state.mode === "video") { setVideoPlaying(!vid.playing); syncUi(); }
+  else if (seq) { seq.playing = !seq.playing; seq.acc = 0; syncUi(); toast(seq.playing ? "Sequence playing" : "Sequence paused"); }
+  else toast("Nothing to play on a still image");
+}
+
+/* ---------- 4. ARG player-view verifier (stage only) ---------- */
+const VERIFY_LABELS = { off: "OFF", r: "RED", g: "GREEN", b: "BLUE", gray: "GRAY", inv: "INVERT+" };
+function verifyActive() { return state.verify !== "off" && state.arg.enabled && !state.compare; }
+/* Red/Green/Blue isolate one channel; Gray is plain Rec.709 luma (an isoluminant clue should vanish).
+   Channel views and Invert+ also push faint differences near the dominant (background) tone, the way a
+   player hunts a hidden layer: v + 20·tanh((v − bg)/4), rescaled into 0–255, is about ×5 at the background
+   tone, shifts other tones by at most ±20 and never reverses or clips the picture, so photos stay readable. */
+function applyVerify(canvas, mode) {
+  const W = canvas.width, H = canvas.height; if (!W || !H) return;
+  const ctx = canvas.getContext("2d", { willReadFrequently: true }), img = ctx.getImageData(0, 0, W, H), d = img.data, n = W * H;
+  const val = new Uint8Array(n), hist2 = new Uint32Array(256);
+  for (let i = 0, o = 0; i < n; i++, o += 4) {
+    const v = mode === "r" ? d[o] : mode === "g" ? d[o + 1] : mode === "b" ? d[o + 2] : (0.2126 * d[o] + 0.7152 * d[o + 1] + 0.0722 * d[o + 2] + 0.5) | 0;
+    val[i] = v; hist2[v]++;
+  }
+  const lut = new Uint8Array(256);
+  let bgv = 0; for (let v = 1; v < 256; v++) if (hist2[v] > hist2[bgv]) bgv = v;
+  for (let v = 0; v < 256; v++) {
+    const x = mode === "gray" ? v : Math.max(0, Math.min(255, Math.round((v + 20 * Math.tanh((v - bgv) / 4) + 20) * 255 / 295)));
+    lut[v] = mode === "inv" ? 255 - x : x;
+  }
+  for (let i = 0, o = 0; i < n; i++, o += 4) { const x = lut[val[i]]; d[o] = d[o + 1] = d[o + 2] = x; }
+  ctx.putImageData(img, 0, 0);
+}
+
+/* ---------- 5. 2D image sequence ---------- */
+const SEQ_MAX = 120, SEQ_SHEET_MAX = 64, SEQ_DIM = 1024;
+let seq = null;            // { frames: [{canvas,w,h,id}], fps, idx, playing, acc }
+function seqActive() { return !!seq && state.mode === "2d"; }
+async function decodeImageBlob(blob) {
+  try { return await createImageBitmap(blob); } catch { return await loadWithImageElement(blob); }
+}
+async function loadSequence(files) {
+  if (recording) return;
+  const list = [...files].filter(isImageFile)
+    .sort((a, b) => (a.name || "").localeCompare(b.name || "", undefined, { numeric: true, sensitivity: "base" }));
+  const kept = list.slice(0, SEQ_MAX);
+  toast(`Loading ${kept.length} frames…`);
+  const bmps = [];
+  for (const f of kept) { try { bmps.push(await decodeImageBlob(f)); } catch (e) {} }
+  if (bmps.length < 2) {
+    if (bmps.length === 1) { const b = bmps[0]; if (state.mode !== "2d") setMode("2d"); setSource(b, b.naturalWidth || b.width, b.naturalHeight || b.height); }
+    toast("A sequence needs at least two readable images"); return;
+  }
+  const w0 = bmps[0].naturalWidth || bmps[0].width, h0 = bmps[0].naturalHeight || bmps[0].height;
+  const sc = Math.min(1, SEQ_DIM / Math.max(w0, h0)), W = Math.max(1, Math.round(w0 * sc)), H = Math.max(1, Math.round(h0 * sc));
+  const frames = bmps.map((b) => {                  // every frame is cover-fitted to the first frame's size
+    const c = makeCanvas(W, H), x = c.getContext("2d");
+    x.imageSmoothingEnabled = true; x.imageSmoothingQuality = "high";
+    const bw = b.naturalWidth || b.width, bh = b.naturalHeight || b.height, s = Math.max(W / bw, H / bh);
+    x.drawImage(b, (W - bw * s) / 2, (H - bh * s) / 2, bw * s, bh * s);
+    if (b.close) b.close();
+    return { canvas: c, w: W, h: H, id: ++sourceCounter };
+  });
+  if (state.mode !== "2d") setMode("2d");
+  sampleCache.clear();
+  seq = { frames, fps: 8, idx: 0, playing: !reduceMotion, acc: 0 };
+  useSeqFrame(0);
+  $("original").src = frames[0].canvas.toDataURL("image/png");
+  requestRender(); syncUi();
+  if (typeof frameLock === "function") frameLock();
+  toast(`Sequence · ${frames.length} frames · ${W}×${H}` + (list.length > SEQ_MAX ? ` (first ${SEQ_MAX} kept)` : ""));
+}
+function useSeqFrame(i) { source = image2d = seq.frames[i]; }
+function showSeqFrame(i) {
+  seq.idx = i; useSeqFrame(i);
+  if (state.compare) $("original").src = seq.frames[i].canvas.toDataURL("image/png");
+  const r = $("seqPos"); r.value = i; paintRange(r);
+  $("seqPosVal").textContent = `${i + 1} / ${seq.frames.length}`;
+  requestRender();
+}
+function stepSequence(dt) {
+  seq.acc += dt; const step = 1 / seq.fps;
+  if (seq.acc < step) return;
+  const adv = Math.floor(seq.acc / step); seq.acc -= adv * step;
+  showSeqFrame((seq.idx + adv) % seq.frames.length);
+}
+function endSequence() { seq = null; syncUi(); }
+
+/* ---------- 6. audio-reactive modulation ---------- */
+const audio = { ctx: null, analyser: null, out: null, src: null, el: null, stream: null, url: "", kind: null, name: "", level: 0, buf: null, ui: 0 };
+function audioDriven() { return !!audio.kind && state.glitch.enabled; }
+function audioBoost() { return audio.kind && state.glitch.enabled ? audio.level * (state.glitch.react / 100) : 0; }
+function crtAmt(k) { const v = state.crt[k], b = audioBoost(); return b > 0 ? Math.min(100, v + b * (k === "jitter" ? 70 : 55)) : v; }
+function crtMotionSet() { const c = state.crt; return state.glitch.enabled && (c.jitter > 0 || c.roll > 0 || c.flicker > 0); }
+function updateAudioLevel() {
+  if (!audio.analyser || !audio.kind) return;
+  const buf = audio.buf || (audio.buf = new Float32Array(audio.analyser.fftSize));
+  audio.analyser.getFloatTimeDomainData(buf);
+  let s = 0; for (let i = 0; i < buf.length; i++) s += buf[i] * buf[i];
+  const target = Math.min(1, Math.sqrt(s / buf.length) * 4.2);
+  audio.level += (target - audio.level) * (target > audio.level ? 0.5 : 0.12);      // fast attack, slow release
+  if (audio.level < 0.002) audio.level = 0;
+  const now = performance.now();
+  if (now - audio.ui > 60) { audio.ui = now; $("audioMeter").style.width = (audio.level * 100).toFixed(1) + "%"; }
+}
+function ensureAudioCtx() {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) { toast("This browser has no Web Audio support"); return false; }
+  if (!audio.ctx) {
+    audio.ctx = new AC();
+    audio.analyser = audio.ctx.createAnalyser(); audio.analyser.fftSize = 1024; audio.analyser.smoothingTimeConstant = 0.6;
+    audio.out = audio.ctx.createGain();
+    audio.analyser.connect(audio.out); audio.out.connect(audio.ctx.destination);
+  }
+  return true;
+}
+async function loadAudioFile(f) {
+  if (!f || !ensureAudioCtx()) return;
+  stopAudio();
+  const a = new Audio(); a.loop = true; a.preload = "auto";
+  audio.url = URL.createObjectURL(f); a.src = audio.url;
+  try {
+    audio.src = audio.ctx.createMediaElementSource(a); audio.src.connect(audio.analyser);
+    audio.out.gain.value = 1;                     // you hear the track
+    await audio.ctx.resume(); await a.play();
+  } catch (e) { stopAudio(); syncUi(); toast("Could not play that audio file"); return; }
+  audio.el = a; audio.kind = "file"; audio.name = f.name || "audio";
+  syncUi(); toast(`Audio reactive · ${audio.name}`);
+}
+async function toggleMic() {
+  if (audio.kind === "mic") { stopAudio(); syncUi(); toast("Mic off"); return; }
+  if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function") { toast("The microphone needs the https:// site or localhost"); return; }
+  if (!ensureAudioCtx()) return;
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }, video: false }); }
+  catch (e) {
+    toast(e && e.name === "NotAllowedError" ? "Microphone permission was blocked" : e && e.name === "NotFoundError" ? "No microphone found" : "Could not open the microphone");
+    return;
+  }
+  stopAudio();
+  audio.stream = stream; audio.src = audio.ctx.createMediaStreamSource(stream); audio.src.connect(audio.analyser);
+  audio.out.gain.value = 0;                       // listen only: the mic is never played back (no feedback)
+  try { await audio.ctx.resume(); } catch (e) {}
+  audio.kind = "mic"; audio.name = "Microphone";
+  syncUi(); toast("Mic live · audio reactive");
+}
+function stopAudio() {
+  if (audio.el) { audio.el.pause(); audio.el.removeAttribute("src"); try { audio.el.load(); } catch (e) {} audio.el = null; }
+  if (audio.url) { URL.revokeObjectURL(audio.url); audio.url = ""; }
+  if (audio.src) { try { audio.src.disconnect(); } catch (e) {} audio.src = null; }
+  if (audio.stream) { audio.stream.getTracks().forEach((t) => t.stop()); audio.stream = null; }
+  audio.kind = null; audio.name = ""; audio.level = 0;
+  $("audioMeter").style.width = "0%";
+  dirty = true;
+}
+
+/* ---------- 3a. SVG vector export ---------- */
+function exportSvg() {
+  if (!lastArt || state.render === "raw") return;
+  const art = lastArt, m = cellMetrics(PREVIEW_FONT_PX), cw = m.w, ch = m.h;
+  const f = (v) => +v.toFixed(2);
+  const W = Math.ceil(art.cols * cw), H = Math.ceil(art.rows * ch), n = art.cols * art.rows;   // same pixel size as the PNG canvas
+  const colorAt = (i) => (art.colors ? art.colors[i] : art.fg);
+  const out = ['<?xml version="1.0" encoding="UTF-8"?>',
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">`, "<title>ASCII Studio export</title>"];
+  if (!state.transparent) out.push(`<rect width="${W}" height="${H}" fill="${art.bg}"/>`);
+  const groups = new Map();
+  const add = (col, s) => { let g = groups.get(col); if (!g) groups.set(col, (g = [])); g.push(s); };
+  if (art.render === "halftone") {
+    const maxR = Math.min(cw * 0.6, ch * 0.5);
+    for (let i = 0; i < n; i++) {
+      const d = art.dot[i]; if (d < 0.04) continue;
+      add(colorAt(i), `<circle cx="${f((i % art.cols + 0.5) * cw)}" cy="${f((Math.floor(i / art.cols) + 0.5) * ch)}" r="${f(d * maxR)}"/>`);
+    }
+    for (const [col, list] of groups) out.push(`<g fill="${col}">${list.join("")}</g>`);
+  } else if (art.render === "hatch") {
+    const lw = Math.max(0.6, cw * 0.11);
+    for (let i = 0; i < n; i++) {
+      const s = art.chars[i]; if (s === " ") continue;
+      const x = (i % art.cols) * cw, y = Math.floor(i / art.cols) * ch;
+      let d = "";
+      if (s === ".") d = `M${f(x + cw / 2 + lw)} ${f(y + ch / 2)}a${f(lw)} ${f(lw)} 0 1 0 ${f(-2 * lw)} 0a${f(lw)} ${f(lw)} 0 1 0 ${f(2 * lw)} 0`;
+      else {
+        if (s === "/" || s === "X" || s === "#") d += `M${f(x)} ${f(y + ch)}L${f(x + cw)} ${f(y)}`;
+        if (s === "X" || s === "#") d += `M${f(x)} ${f(y)}L${f(x + cw)} ${f(y + ch)}`;
+        if (s === "#") d += `M${f(x)} ${f(y + ch / 2)}L${f(x + cw)} ${f(y + ch / 2)}`;
+      }
+      if (d) add(colorAt(i), d);
+    }
+    for (const [col, list] of groups) out.push(`<path fill="none" stroke="${col}" stroke-width="${f(lw)}" stroke-linecap="round" d="${list.join("")}"/>`);
+  } else {
+    // every glyph gets its own x so the grid holds even where a fallback font has other advances
+    out.push(`<g font-family='${FONT}' font-size="${PREVIEW_FONT_PX}" xml:space="preserve">`);
+    for (let r = 0; r < art.rows; r++) {
+      let runs = "", cur = null, txt = "", xs = [];
+      const flush = () => { if (txt) runs += `<tspan x="${xs.join(" ")}" fill="${cur}">${xmlEsc(txt)}</tspan>`; txt = ""; xs = []; };
+      for (let c = 0; c < art.cols; c++) {
+        const i = r * art.cols + c, s = art.chars[i];
+        if (s === " " || s === "⠀") { flush(); continue; }
+        const col = colorAt(i);
+        if (col !== cur) { flush(); cur = col; }
+        txt += s; xs.push(f(c * cw));
+      }
+      flush();
+      if (runs) out.push(`<text y="${f(r * ch + m.asc)}">${runs}</text>`);
+    }
+    out.push("</g>");
+  }
+  out.push("</svg>");
+  download("ascii-art.svg", new Blob([out.join("\n")], { type: "image/svg+xml" }));
+  toast(`SVG · ${art.cols}×${art.rows}` + (postActive() ? " · vector export leaves out raster FX (glitch, CRT, HUD, pixel clues)" : ""));
+}
+
+/* ---------- 3b. zero-dependency GIF89a encoder ---------- */
+/* Median-cut palette per frame on a 15-bit histogram (≤ 256 colours, or 255 + a transparent slot). */
+function gifQuantize(d, n, trans) {
+  const cnt = new Uint32Array(32768), rs = new Float64Array(32768), gs = new Float64Array(32768), bs = new Float64Array(32768);
+  const keys = new Uint16Array(n), T = 32768;
+  for (let i = 0, o = 0; i < n; i++, o += 4) {
+    if (trans && d[o + 3] < 128) { keys[i] = T; continue; }
+    const k = ((d[o] >> 3) << 10) | ((d[o + 1] >> 3) << 5) | (d[o + 2] >> 3);
+    keys[i] = k; cnt[k]++; rs[k] += d[o]; gs[k] += d[o + 1]; bs[k] += d[o + 2];
+  }
+  const used = []; for (let k = 0; k < 32768; k++) if (cnt[k]) used.push(k);
+  const maxC = trans ? 255 : 256, off = trans ? 1 : 0;
+  const comp = [(k) => (k >> 10) & 31, (k) => (k >> 5) & 31, (k) => k & 31];
+  const mkBox = (list) => {
+    let total = 0; const lo = [31, 31, 31], hi = [0, 0, 0];
+    for (const k of list) { total += cnt[k]; for (let c = 0; c < 3; c++) { const v = comp[c](k); if (v < lo[c]) lo[c] = v; if (v > hi[c]) hi[c] = v; } }
+    const rng = [hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]], ax = rng[0] >= rng[1] && rng[0] >= rng[2] ? 0 : rng[1] >= rng[2] ? 1 : 2;
+    return { list, total, axis: ax, range: rng[ax] };
+  };
+  let boxes = used.length <= maxC ? used.map((k) => ({ list: [k] })) : [mkBox(used)];
+  while (used.length > maxC && boxes.length < maxC) {
+    let bi = -1, best = 0;
+    for (let i = 0; i < boxes.length; i++) { const b = boxes[i], sc = b.range * b.total; if (b.range > 0 && sc > best) { best = sc; bi = i; } }
+    if (bi < 0) break;
+    const b = boxes[bi], cf = comp[b.axis];
+    b.list.sort((p, q) => cf(p) - cf(q));
+    let acc = 0, m = 1; const half = b.total / 2;
+    for (let i = 0; i < b.list.length; i++) { acc += cnt[b.list[i]]; if (acc >= half) { m = i + 1; break; } }
+    m = Math.max(1, Math.min(b.list.length - 1, m));
+    boxes.splice(bi, 1, mkBox(b.list.slice(0, m)), mkBox(b.list.slice(m)));
+  }
+  const palette = new Uint8Array(768), map = new Uint16Array(32768);
+  boxes.forEach((b, j) => {
+    let c = 0, r = 0, g = 0, bl = 0;
+    for (const k of b.list) { c += cnt[k]; r += rs[k]; g += gs[k]; bl += bs[k]; map[k] = j + off; }
+    const p = (j + off) * 3; palette[p] = Math.round(r / c); palette[p + 1] = Math.round(g / c); palette[p + 2] = Math.round(bl / c);
+  });
+  const idx = new Uint8Array(n);
+  for (let i = 0; i < n; i++) idx[i] = keys[i] === T ? 0 : map[keys[i]];
+  return { palette, idx };
+}
+/* Variable-width LZW (GIF flavour), packed into ≤255-byte sub-blocks. */
+function gifLzw(idx, minCode) {
+  const clear = 1 << minCode, eoi = clear + 1;
+  let size = minCode + 1, next = eoi + 1, dict = new Map();
+  let buf = new Uint8Array(Math.max(256, idx.length * 2 + 64)), len = 0, acc = 0, nb = 0;
+  const emit = (code) => {
+    acc |= code << nb; nb += size;
+    while (nb >= 8) { if (len >= buf.length) { const g = new Uint8Array(buf.length * 2); g.set(buf); buf = g; } buf[len++] = acc & 255; acc >>>= 8; nb -= 8; }
+  };
+  emit(clear);
+  let prefix = idx[0];
+  for (let i = 1; i < idx.length; i++) {
+    const k = idx[i], key = (prefix << 8) | k, hit = dict.get(key);
+    if (hit !== undefined) { prefix = hit; continue; }
+    emit(prefix);
+    if (next === 4096) { emit(clear); next = eoi + 1; size = minCode + 1; dict = new Map(); }
+    else { if (next >= (1 << size)) size++; dict.set(key, next++); }
+    prefix = k;
+  }
+  emit(prefix); emit(eoi);
+  if (nb > 0) buf[len++] = acc & 255;
+  const out = new Uint8Array(len + Math.ceil(len / 255) + 1);
+  let o = 0;
+  for (let p = 0; p < len; p += 255) { const c = Math.min(255, len - p); out[o++] = c; out.set(buf.subarray(p, p + c), o); o += c; }
+  out[o++] = 0;                                    // block terminator
+  return out.subarray(0, o);
+}
+class GifWriter {
+  constructor(w, h, transparent) {
+    this.w = w; this.h = h; this.trans = !!transparent;
+    const ns = Array.from("NETSCAPE2.0", (c) => c.charCodeAt(0));
+    this.parts = [
+      new Uint8Array([0x47, 0x49, 0x46, 0x38, 0x39, 0x61, w & 255, w >> 8, h & 255, h >> 8, 0x00, 0, 0]),   // GIF89a, no global table
+      new Uint8Array([0x21, 0xFF, 0x0B, ...ns, 0x03, 0x01, 0, 0, 0x00]),                                    // loop forever
+    ];
+  }
+  addFrame(rgba, delayCs) {
+    const { palette, idx } = gifQuantize(rgba, this.w * this.h, this.trans);
+    const packed = this.trans ? (2 << 2) | 1 : (1 << 2);           // transparent frames restore to background
+    this.parts.push(
+      new Uint8Array([0x21, 0xF9, 0x04, packed, delayCs & 255, delayCs >> 8, 0, 0]),
+      new Uint8Array([0x2C, 0, 0, 0, 0, this.w & 255, this.w >> 8, this.h & 255, this.h >> 8, 0x80 | 7]),
+      palette, new Uint8Array([8]), gifLzw(idx, 8));
+  }
+  finish() { this.parts.push(new Uint8Array([0x3B])); return new Blob(this.parts, { type: "image/gif" }); }
+}
+const GIF_MAX_W = 480, GIF_FPS = 12, GIF_MAX_FRAMES = 120;
+function gifPlan() {
+  if (!source || !sheetAvailable()) return null;
+  const [fw, fh] = frameSize(); if (!fw || !fh) return null;
+  const w = Math.min(GIF_MAX_W, fw), h = Math.max(1, Math.round(fh * w / fw));
+  const isSeq = seqActive(), fps = isSeq ? seq.fps : GIF_FPS;
+  let n, loopNote;
+  if (isSeq) { n = seq.frames.length; loopNote = " · whole sequence"; }
+  else if (state.mode === "3d") { n = Math.round(state.vDur * fps); loopNote = " · one seamless turn"; }
+  else if (state.mode === "video" && vid.kind && vid.kind !== "cam") {
+    const span = Math.min(vid.duration || state.vDur, state.vDur); n = Math.max(2, Math.round(span * fps)); loopNote = ` · first ${span.toFixed(1)} s of the clip`;
+  } else { n = Math.round(state.vDur * fps); loopNote = ` · ${state.vDur} s`; }
+  return { w, h, fw, fh, fps, n: Math.min(GIF_MAX_FRAMES, n), loopNote };
+}
+async function exportGif() {
+  const plan = gifPlan(); if (recording || !plan) return;
+  const { w, h, fw, fh, fps, n } = plan, transparent = state.transparent;
+  const mode = state.mode, isSeq = seqActive(), isCam = mode === "video" && vid.kind === "cam";
+  const wasPlaying = vid.playing, keepT = vid.kind ? videoTime() : 0;
+  const motion = state.motion === "tumble" ? "tumble" : "turntable";
+  const frame = makeCanvas(fw, fh), fctx = frame.getContext("2d", { willReadFrequently: true });
+  const small = makeCanvas(w, h), sctx = small.getContext("2d", { willReadFrequently: true });
+  sctx.imageSmoothingEnabled = true; sctx.imageSmoothingQuality = "high";
+  const gif = new GifWriter(w, h, transparent), delay = Math.max(2, Math.round(100 / fps));
+  const btn = $("gifBtn"), lbl = $("gifLbl"), lbl0 = lbl.textContent;
+  recording = { cancel: false, sheet: true }; setBusy(true); btn.disabled = true;
+  if (mode === "video") setVideoPlaying(false);
+  try {
+    for (let k = 0; k < n; k++) {
+      const t = k / fps;
+      if (mode === "3d") renderScene((k / n) * Math.PI * 2, motion);
+      else if (isCam) { if (k) await sleep(1000 / fps); if (wasPlaying) videoFrameToSource(); }
+      else if (mode === "video") await seekVideo(Math.min(Math.max(0, (vid.duration || 1) - 1e-3), t));
+      else if (isSeq) useSeqFrame(k % seq.frames.length);
+      setArgFrame(t, fps, n / fps);
+      paintFrame(frame, fctx, fw, fh, transparent);
+      applyPost(frame, state.glitch.animate ? t : glitchClock.t, { clock: t, transparent, fps });
+      sctx.clearRect(0, 0, w, h); sctx.drawImage(frame, 0, 0, w, h);
+      gif.addFrame(sctx.getImageData(0, 0, w, h).data, delay);
+      lbl.textContent = `Encoding ${Math.round(((k + 1) / n) * 100)}%`;
+      await sleep(0);
+    }
+  } finally {
+    recording = null; setBusy(false); btn.disabled = false; lbl.textContent = lbl0;
+    if (mode === "video") { if (!isCam) await seekVideo(keepT); setVideoPlaying(wasPlaying); }
+    if (isSeq && seq) useSeqFrame(seq.idx);
+    requestRender();
+  }
+  const blob = gif.finish();
+  const kind = isSeq ? "sequence" : mode === "3d" ? "3d-loop" : mode === "video" ? (isCam ? "livecam" : "clip") : "loop";
+  download(`ascii-${kind}-${n}f-${w}w.gif`, blob);
+  toast(`GIF · ${w}×${h} · ${n} frames · ${(blob.size / 1e6).toFixed(2)} MB`);
+}
+
+/* ---------- UI sync + wiring ---------- */
+function syncRound12Ui() {
+  const on = !!seq;
+  $("seqBox").classList.toggle("hidden", !on);
+  if (on) {
+    $("seqBadge").innerHTML = `SEQ · <b>${seq.frames.length}</b> frames · ${seq.frames[0].w}×${seq.frames[0].h}`;
+    $("seqPlayLbl").textContent = seq.playing ? "Pause" : "Play";
+    $("seqDot").className = "dot" + (seq.playing ? " live" : "");
+    setPressed("seqFpsSeg", seq.fps);
+    const r = $("seqPos"); r.max = seq.frames.length - 1; r.value = seq.idx; paintRange(r);
+    $("seqPosVal").textContent = `${seq.idx + 1} / ${seq.frames.length}`;
+  }
+  $("audioRow").classList.toggle("hidden", !audio.kind);
+  $("audioName").textContent = audio.kind === "mic" ? "Microphone · live" : audio.name;
+  $("micBtn").classList.toggle("on", audio.kind === "mic");
+  $("micDot").className = "dot" + (audio.kind === "mic" ? " live" : "");
+  $("audioFileBtn").classList.toggle("on", audio.kind === "file");
+  const rr = $("fxReact"); rr.value = state.glitch.react; paintRange(rr); $("fxReactVal").textContent = state.glitch.react;
+  setPressed("argVerifySeg", state.verify);
+  setPressed("argMotionSeg", state.arg.motion);
+}
+function initRound12() {
+  $("shareLink").addEventListener("click", copyShareLink);
+  $("undoBtn").addEventListener("click", undo);
+  $("redoBtn").addEventListener("click", redo);
+  $("zenBtn").addEventListener("click", () => setZen(!document.body.classList.contains("zen")));
+  $("zenPill").addEventListener("click", () => setZen(false));
+  $("argVerifySeg").addEventListener("click", (e) => { const b = e.target.closest("button[data-v]"); if (b) { state.verify = b.dataset.v; syncUi(); dirty = true; } });
+  $("argMotionSeg").addEventListener("click", (e) => { const b = e.target.closest("button[data-v]"); if (b) { state.arg.motion = b.dataset.v; syncUi(); requestRender(); } });
+  $("seqPlay").addEventListener("click", () => { if (!seq) return; seq.playing = !seq.playing; seq.acc = 0; syncUi(); });
+  $("seqClear").addEventListener("click", () => { endSequence(); toast("Back to a single image"); });
+  $("seqPos").addEventListener("input", (e) => { if (!seq) return; seq.playing = false; showSeqFrame(+e.target.value); syncUi(); });
+  $("seqFpsSeg").addEventListener("click", (e) => { const b = e.target.closest("button[data-v]"); if (b && seq) { seq.fps = +b.dataset.v; seq.acc = 0; syncUi(); } });
+  $("audioFileBtn").addEventListener("click", () => $("audioFile").click());
+  $("audioFile").addEventListener("change", (e) => { const f = e.target.files[0]; if (f) loadAudioFile(f); e.target.value = ""; });
+  $("micBtn").addEventListener("click", toggleMic);
+  $("audioClear").addEventListener("click", () => { stopAudio(); syncUi(); toast("Audio input stopped"); });
+  $("fxReact").addEventListener("input", (e) => { state.glitch.react = +e.target.value; syncUi(); dirty = true; });
+
+  // history: every deliberate change ends in a click or a change event (sliders commit on release)
+  const later = () => setTimeout(histCommit, 0);
+  document.addEventListener("click", later);
+  document.addEventListener("change", later);
+  window.addEventListener("hashchange", () => applySharedConfig(false));
+
+  // shortcuts
+  window.addEventListener("keydown", (e) => {
+    if (e.defaultPrevented || document.body.classList.contains("intro")) return;
+    const t = e.target instanceof Element ? e.target : document.body;
+    const typing = t.matches("input:not([type=range]):not([type=checkbox]):not([type=color]), textarea, select, [contenteditable=''], [contenteditable=true]");
+    const mod = e.metaKey || e.ctrlKey, key = e.key && e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    if (mod && !e.altKey && key === "z") { if (typing) return; e.preventDefault(); if (e.shiftKey) redo(); else undo(); return; }
+    if (mod && !e.altKey && key === "y") { if (typing) return; e.preventDefault(); redo(); return; }
+    if (mod || e.altKey || typing) return;
+    const zen = document.body.classList.contains("zen");
+    if (key === " ") {
+      if (t.matches("button, [role=button], input[type=checkbox], a, summary, label")) return;   // keep Space for focused controls
+      e.preventDefault(); togglePlayback();
+    } else if (key === "f") { e.preventDefault(); setZen(!zen); }
+    else if (key === "Tab" && !e.shiftKey && (t === document.body || t === document.documentElement || t.id === "art")) { e.preventDefault(); setZen(!zen); }
+    else if (key === "Escape" && zen) setZen(false);
+  });
 }
 
 /* Round 11: stage-first mobile layout — section jump bar + expand/collapse stage. */
@@ -4426,7 +5212,12 @@ function exportSweep() {
   b.classList.remove("sweep"); void b.offsetWidth; b.classList.add("sweep");
   clearTimeout(exportSweep._t); exportSweep._t = setTimeout(() => b.classList.remove("sweep"), 700);
 }
-function setBusy(on) { document.body.classList.toggle("busy", !!on || !!recording); }
+let lastRenderLite = false;
+function setBusy(on) {
+  const b = !!on || !!recording;
+  document.body.classList.toggle("busy", b);
+  if (!b && lastRenderLite && !recording) requestRender();   // Round 12: crisp full-dpr frame after a lite drag
+}
 
 /* Opening intro: counter 00→100 on an eased curve, wordmark decode and a
    calibration scanline, then the shutter splits and hands off to the boot
